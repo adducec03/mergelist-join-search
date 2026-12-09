@@ -1,9 +1,9 @@
 # CLAUDE.md — Regole del progetto
 
-Progetto: **Joinable Table Search con MergeList** (Homework 5, Ingegneria dei Dati, Roma Tre).
-Implementazione in Java + Apache Lucene, valutata sul dataset "tables" del progetto Mentor.
+> Progetto: **Joinable Table Search con MergeList** (Homework 5, Ingegneria dei Dati, Roma Tre).
+> Implementazione in Java + Apache Lucene, valutata sul dataset "tables" del progetto Mentor.
 
-## Metodo: Spec Driven Development
+## Documenti per lo sviluppo
 
 I documenti in `docs/` guidano il lavoro. **Leggerli prima di iniziare qualsiasi task.**
 
