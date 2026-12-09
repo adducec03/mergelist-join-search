@@ -1,0 +1,88 @@
+# TASKS — Stato del lavoro
+
+> Elenco dei task con checkbox. Si spunta un task **solo** quando è finito e verificato (test verdi / output prodotto).
+> Ogni task rimanda alla fase di PLAN.md. Nuovi task scoperti strada facendo vanno aggiunti nella fase giusta.
+> Scadenza consegna: **13/12/2026 ore 18:00**.
+
+## F0 — Setup
+- [x] Scrivere CLAUDE.md, SPEC.md (intervista), PLAN.md (modalità plan), TASKS.md
+- [x] Creare gli scheletri dei documenti di resoconto in `docs/report/`
+- [ ] Inizializzare il progetto Gradle (Java 21, Lucene 10.x, Jackson, picocli, XChart, JUnit 5) con wrapper `./gradlew`
+- [ ] Aggiornare `.gitignore` (`data/` tranne `data/toy/`, `data/sample/`, `index/`, `build/`, `.gradle/`)
+- [ ] Scaricare `tables.tar.gz` (Git LFS) in `data/` ed estrarlo; annotare dimensione e numero di righe
+- [ ] Ispezionare alcune tabelle reali: header multipli, celle mancanti, colspan, valori tipici
+- [ ] Comando CLI `sample`: sottoinsiemi 10/25/50% (prime N tabelle) in `data/sample/`
+
+## F1 — Lettura e modello
+- [ ] `model`: `Table`, `Column`, `SearchResult`, `SearchStats`
+- [ ] `Normalizer` + test unitari (maiuscole, spazi, NFKC, accenti mantenuti, valori nulli)
+- [ ] `TableReader` in streaming che ricostruisce le colonne da `Coordinates` + test su tabelle d'esempio
+- [ ] Gestione tabelle malformate e conteggio anomalie
+- [ ] Report: aggiornare `docs/report/CHALLENGES.md` con le sfide affrontate nella fase; decisioni nuove in `DECISIONS.md`
+
+## F2 — Statistiche del dataset (SPEC §7.1)
+- [ ] `DatasetStats`: n. tabelle, media righe, media colonne, media valori nulli per tabella
+- [ ] Distribuzioni: n. righe, n. colonne, valori distinti per colonna
+- [ ] Statistiche extra — frequenza valori: distribuzione lunghezze posting list, top valori più frequenti
+- [ ] Statistiche extra — tipi di colonna: quota numeriche / testuali / date
+- [ ] Comando CLI `stats`, export CSV in `results/stats/`
+- [ ] Grafici con XChart (istogrammi, scala log) → `results/figures/`
+- [ ] Report: compilare `docs/report/DATASET.md` (tabelle, grafici, anomalie, implicazioni)
+
+## F3 — Indicizzazione
+- [ ] `IndexFields` e `ColumnIndexer` (un doc per colonna, `values` con `IndexOptions.DOCS`, `values_stored`)
+- [ ] Salvare versione/config del `Normalizer` nei commit user data dell'indice e verificarle all'apertura
+- [ ] Comando CLI `index` (input, output, limite tabelle opzionale)
+- [ ] Indicizzare il sottoinsieme 10%
+- [ ] Indicizzare il dataset completo; registrare tempo, dimensione, n. documenti, n. termini
+- [ ] Report: aggiornare `CHALLENGES.md` con le sfide affrontate nella fase; sezione Ambiente in `EXPERIMENTS.md`
+
+## F4 — Ricerca
+- [ ] `ColumnLookup`: valori di una colonna dato `table_id` + `col_idx`
+- [ ] Interfaccia `JoinSearcher` (valori della colonna query, k, tabella da escludere)
+- [ ] `MergeListSearcher` (seekExact + PostingsEnum + set2count, ordinamento deterministico, contatori di costo)
+- [ ] `BruteForceSearcher` (oracolo, colonne del 10% in memoria)
+- [ ] `LuceneBooleanSearcher` (BooleanQuery SHOULD di ConstantScoreQuery, MUST_NOT su table_id, maxClauseCount alzato)
+- [ ] Comando CLI `search` (tabella + colonna del dataset, k)
+- [ ] Report: aggiornare `CHALLENGES.md` con le sfide affrontate nella fase
+
+## F5 — Correttezza (E1, E2)
+- [ ] Costruire il dataset giocattolo in `data/toy/` (stesso formato JSONL) (~12 tabelle) con risultati attesi calcolati a mano
+- [ ] Test E1: top-k attesi, overlap 0, pareggi, duplicati nella query, normalizzazione, valori nulli, k > candidati, esclusione tabella della query
+- [ ] Test E1: MergeList == BruteForce == BooleanQuery sul giocattolo
+- [ ] E2: comando `bench`, MergeList vs brute force su 200 query casuali del 10% (seme 42); salvare esito in `results/e2/`
+- [ ] Report: schede E1 ed E2 in `docs/report/EXPERIMENTS.md`
+
+## F6 — Efficienza e scalabilità (E3, E4)
+- [ ] Campionamento query per fasce di cardinalità 1–10, 11–50, 51–200, >200 (50 per fascia, seme 42) → `results/queries.csv`
+- [ ] Harness `bench`: 5 run di warm-up, latenze (media, p50, p95), posting letti, candidati
+- [ ] E3: MergeList vs BooleanQuery sull'indice completo; brute force solo sul 10% → `results/e3/`
+- [ ] E4: indicizzazione e query su 10/25/50/100% → `results/e4/`
+- [ ] Grafici E3/E4 (latenza vs |Q|, latenza vs posting letti, scalabilità)
+- [ ] Report: schede E3 ed E4 in `EXPERIMENTS.md`; aggiornare `CHALLENGES.md` con le sfide affrontate nella fase
+
+## F7 — Efficacia (E5a manuale, E5b automatica)
+- [ ] Scrivere i criteri di rilevanza **prima** di guardare i risultati
+- [ ] Scegliere 30 colonne query (entità + alcune numeriche) e salvarle
+- [ ] Generare i top-10 e il foglio di giudizio (`results/e5a/judgments.csv`)
+- [ ] E5a: giudizio dei 3 membri, decisione a maggioranza
+- [ ] E5a: comando `eval`, calcolare P@5, P@10, MAP; classificare i falsi positivi (numeri, anni, categorie…)
+- [ ] E5b: fissare la regola prima di vedere i risultati (Jaccard sui token degli header ≥ 0.5)
+- [ ] E5b: campione ampio (500 query, seme 42) → P@5, P@10, MAP in `results/e5b/`
+- [ ] Confronto E5a vs E5b: concordanza sulle 30 query comuni
+- [ ] Report: schede E5a ed E5b in `EXPERIMENTS.md`; aggiornare `CHALLENGES.md` con le sfide affrontate nella fase
+
+## F8 — Demo
+- [ ] Comando `demo`: CLI interattiva (input tabella + colonna, k = 10 di default) con overlap, header, pagina, tempo
+- [ ] Preparare 4–5 query d'esempio significative (un buon join, un falso positivo numerico, una query lunga)
+- [ ] Prova completa della demo su indice completo
+
+## F9 — Presentazione e consegna
+- [ ] Revisione finale di `docs/report/` (nessun `_da compilare_` rimasto, sintesi dei risultati compilata)
+- [ ] Slide: problema e MergeList (con esempio della teoria)
+- [ ] Slide: caratteristiche del dataset con grafici (da `report/DATASET.md`)
+- [ ] Slide: sfide tecniche e metodologiche (da `report/CHALLENGES.md`)
+- [ ] Slide: esperimenti E1–E5b, ognuno con obiettivo, metriche, risultati (da `report/EXPERIMENTS.md`)
+- [ ] Slide: limiti dell'overlap e sviluppi futuri (JOSIE, DesJoin)
+- [ ] Prova della presentazione cronometrata (~20')
+- [ ] Inviare la relazione tramite il modulo entro le 18:00 del 13/12/2026
