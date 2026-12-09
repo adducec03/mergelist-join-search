@@ -18,7 +18,7 @@
 ## 2. Architettura
 
 ```
-tables.jsonl ─► TableReader ─► Table/Column ─► Normalizer ─► ColumnIndexer ─► indice Lucene (index/)
+tables.json  ─► TableReader ─► Table/Column ─► Normalizer ─► ColumnIndexer ─► indice Lucene (index/)
  (streaming)                                                                       │
                                                                                    ▼
 query (table_id, col) ─► ColumnLookup (valori della colonna dall'indice) ─► MergeListSearcher ─► top-k
@@ -29,26 +29,46 @@ query (table_id, col) ─► ColumnLookup (valori della colonna dall'indice) ─
 
 | Pacchetto | Contenuto |
 |---|---|
+| `config` | `AppConfig`: legge i percorsi con la precedenza di §2 "Configurazione" |
 | `model` | `Table`, `Column` (id tabella, indice, header, insieme dei valori distinti normalizzati), `SearchResult`, `SearchStats` |
-| `io` | `TableReader`: legge il JSONL in streaming e ricostruisce le colonne da `cells[].Coordinates` |
+| `io` | `TableReader`: legge il file JSON Lines in streaming e ricostruisce le colonne da `cells[].Coordinates` |
 | `normalize` | `Normalizer`: unica funzione di normalizzazione (indice **e** query) |
 | `index` | `ColumnIndexer`, `IndexFields`, `ColumnLookup` (valori di una colonna dato `table_id` + `col_idx`) |
 | `search` | interfaccia `JoinSearcher`; `MergeListSearcher`, `BruteForceSearcher`, `LuceneBooleanSearcher` |
-| `stats` | `DatasetStats` (incluse frequenza valori e tipi di colonna) → CSV; `Charts` (XChart) |
+| `stats` | `DatasetStats` (lettura del dataset: tabelle, righe, colonne, nulli, valori distinti, tipi di colonna); `IndexStats` (dall'indice: frequenza dei valori, dizionario); `Charts` (XChart) |
 | `eval` | harness E2–E5b, campionamento query, metriche (P@k, MAP, concordanza) |
 | `cli` | `Main` picocli con i sottocomandi di §9 |
 
 ### Cartelle
 
 ```
-data/            dataset scaricato ed estratto (NON versionato)
 data/toy/        dataset giocattolo scritto a mano (versionato)
-data/sample/     sottoinsiemi 10/25/50% (NON versionati)
-index/           indici Lucene (NON versionati)
-results/         CSV di statistiche ed esperimenti; grafici in results/figures/
-docs/            SPEC, PLAN, TASKS; docs/report/ con i documenti di resoconto
+data/sample/     sottoinsiemi 10/25/50% (default di sample.dir, NON versionati)
+index/           indici Lucene (default di index.dir, NON versionati)
+results/         CSV di statistiche ed esperimenti; grafici in results/figures/ (versionati)
+docs/            SPEC, PLAN, TASKS; docs/report/ (resoconto); docs/notes/ (note di sviluppo)
 teoria/          materiale del corso
+config.example.properties   modello di configurazione (versionato)
+config.local.properties     percorsi della macchina (NON versionato)
 ```
+
+Il dataset completo (`tables.json`, ~15 GB) **non** sta nel repository: ognuno lo tiene dove vuole e ne indica
+il percorso nella configurazione.
+
+### Configurazione
+
+| Chiave | Variabile d'ambiente | Default | Uso |
+|---|---|---|---|
+| `dataset.path` | `JOINSEARCH_DATASET_PATH` | nessuno (obbligatoria) | file `tables.json` estratto |
+| `index.dir` | `JOINSEARCH_INDEX_DIR` | `index` | cartella degli indici (`full/`, `p10/`, `p25/`, `p50/`, `toy/`) |
+| `sample.dir` | `JOINSEARCH_SAMPLE_DIR` | `data/sample` | sottoinsiemi generati da `sample` |
+| `results.dir` | `JOINSEARCH_RESULTS_DIR` | `results` | output CSV e grafici |
+
+- **Precedenza:** argomento CLI > variabile d'ambiente > `config.local.properties` > default.
+- I percorsi relativi si risolvono rispetto alla radice del repository.
+- `AppConfig` è l'unico punto del codice che conosce i percorsi; i comandi lo ricevono già risolto.
+- Se `dataset.path` manca o il file non esiste, il comando termina con un messaggio che indica cosa impostare.
+- Ogni comando stampa all'avvio i percorsi effettivi usati (e li scrive nei metadati dei risultati).
 
 ## 3. Ricostruzione delle colonne
 
@@ -118,10 +138,11 @@ Nessun pruning né early termination (è la definizione di MergeList).
 
 | Comando | Funzione |
 |---|---|
-| `index` | costruisce un indice da un JSONL (input, output, limite opzionale) |
+| `index` | costruisce l'indice `<index.dir>/<name>` (input di default `dataset.path`, `--input` per sottoinsiemi o toy, limite opzionale) |
 | `sample` | estrae i sottoinsiemi 10/25/50% (prime N tabelle) |
-| `stats` | statistiche del dataset → `results/stats/` + grafici |
-| `search` | `--table --column --k` → top-k |
+| `stats` | statistiche lette dal dataset (`dataset.path`) → `results/stats/` + grafici |
+| `index-stats` | statistiche lette dall'indice completo (frequenza valori, dizionario) → `results/stats/` + grafici; richiede F3 |
+| `search` | `--name --table --column --k` → top-k |
 | `bench` | esperimenti E2, E3, E4 |
 | `eval` | esperimenti E5a (calcolo metriche dai giudizi) ed E5b |
 | `demo` | loop interattivo: tabella + colonna (k = 10) → top-k con overlap, header, pagina, tempo in ms |
@@ -165,7 +186,9 @@ Nessun pruning né early termination (è la definizione di MergeList).
 | D6 | Query solo come colonna del dataset | lista di valori / CSV esterno | scelta del gruppo (SPEC §4) |
 | D7 | Si indicizzano tutti i valori | filtri su colonne numeriche | MergeList puro; i falsi positivi si studiano in E5 |
 | D8 | picocli per la CLI | parsing manuale degli argomenti | sottocomandi e help senza codice ad hoc |
-| D9 | Valori della colonna anche come stored field | rileggere il JSONL per costruire la query | query istantanea in demo ed esperimenti |
+| D9 | Valori della colonna anche come stored field | rileggere il dataset per costruire la query | query istantanea in demo ed esperimenti |
+| D10 | Percorsi in configurazione esterna (CLI > env > `config.local.properties` > default) | dataset dentro il repository | il dataset pesa ~15 GB e ognuno lo tiene in un posto diverso |
+| D11 | Frequenza dei valori calcolata dall'indice (`docFreq` dei termini) | contarla leggendo il dataset | contare milioni di valori distinti in memoria è costoso; Lucene li ha già contati |
 
 ## 12. Rischi
 
@@ -173,6 +196,6 @@ Nessun pruning né early termination (è la definizione di MergeList).
 |---|---|
 | Dataset grande (memoria/disco) | streaming, `RAMBufferSizeMB` configurato, commit periodici, prove prima su un sottoinsieme |
 | Valori molto frequenti (anni, numeri piccoli, "yes") con posting list enormi | misurati nelle statistiche; discussi come falsi positivi in E5; nessun filtro (D7) |
-| Tabelle malformate (celle mancanti, colspan) | il reader tollera e conta le anomalie |
+| Tabelle malformate: ~5% con celle unite o mancanti, outlier fino a 28.999 colonne (vedi `docs/notes/dataset-exploration.md`) | il reader tollera e conta le anomalie; **trattamento di celle unite e outlier da decidere** (prossima decisione in `docs/report/DECISIONS.md`) |
 | Nessun ground truth per l'efficacia | criteri di rilevanza e soglie scritti prima di guardare i risultati |
 

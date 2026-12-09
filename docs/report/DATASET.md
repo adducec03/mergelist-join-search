@@ -1,13 +1,15 @@
 # Caratteristiche del dataset "tables"
 
 > Sezione 1 della presentazione (traccia: *caratteristiche del dataset*).
-> Ogni numero deve provenire da `results/stats/` (comando `stats`); ogni grafico da `results/figures/`.
+> Ogni numero deve provenire da `results/stats/` (comandi `stats` e `index-stats`); ogni grafico da `results/figures/`.
+> I numeri di `docs/notes/dataset-exploration.md` servono solo come controllo, non vanno copiati qui.
 > Stato: **da compilare** (fase F2).
 
 ## Provenienza e formato
 
 - Fonte: progetto Mentor, https://gitlab.com/Rm3UofA/Mentor/Datasets, file `tables.tar.gz` (Git LFS).
 - Origine: tabelle Wikipedia dal dump DBpedia 2016-10 (`raw_tables_en`).
+- File: `tables.json` (estratto da `tables.tar.gz`), tenuto fuori dal repository (`dataset.path`).
 - Formato: JSON Lines, una tabella per riga (`cells[]` con `cleanedText`, `isHeader`, `Coordinates`;
   `maxDimensions`, `headersCleaned`, `referenceContext`, `keyColumn`).
 - Dimensione su disco (compresso / estratto): _da compilare_
@@ -30,7 +32,7 @@
 
 ## Statistiche extra (scelte dal gruppo)
 
-### Frequenza dei valori (lunghezza delle posting list)
+### Frequenza dei valori (lunghezza delle posting list) — comando `index-stats`, dopo F3
 
 | Statistica | Valore |
 |---|---|

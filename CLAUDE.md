@@ -51,33 +51,49 @@ Regole:
 - Pacchetto base: `it.uniroma3.idd.joinsearch` (sottopacchetti come in PLAN.md §2).
 - Codice e identificatori in **inglese**; documentazione (`docs/`, README, slide) in **italiano**.
 - Il dataset si legge **in streaming**: mai caricare l'intero file in memoria.
-- Niente percorsi assoluti nel codice: percorsi da argomenti CLI o da configurazione.
+- Niente percorsi assoluti nel codice: i percorsi passano **solo** da `AppConfig` (PLAN §2 "Configurazione").
 - Ogni numero che finisce nella presentazione deve essere prodotto da codice del repo e salvato in `results/`.
 - Esperimenti con semi casuali fissati e dichiarati nell'output.
 
+## Configurazione
+
+Il dataset (`tables.json`, ~15 GB) **non** sta nel repository. Prima di lanciare i comandi:
+
+```bash
+cp config.example.properties config.local.properties   # poi impostare dataset.path
+```
+
+Precedenza: argomento CLI > variabile d'ambiente (`JOINSEARCH_DATASET_PATH`, …) > `config.local.properties` > default.
+`config.local.properties` non si committa mai. Dettagli e chiavi: PLAN §2 "Configurazione".
+
 ## Comandi (da aggiornare quando esistono davvero)
+
+I percorsi vengono dalla configurazione; gli argomenti servono solo a sovrascriverli.
 
 ```bash
 ./gradlew build                     # compila ed esegue i test
 ./gradlew test                      # solo test (E1 correttezza)
-./gradlew run --args="sample --input data/tables.jsonl --output data/sample"   # 10/25/50%
-./gradlew run --args="index  --input data/tables.jsonl --output index/full"
-./gradlew run --args="search --index index/full --table <id> --column <n> --k 10"
-./gradlew run --args="stats  --input data/tables.jsonl --output results/stats"
-./gradlew run --args="bench  --index index/full --queries results/queries.csv --output results/e3"   # E2–E4
-./gradlew run --args="eval   --index index/full --output results/e5b"   # E5a/E5b
-./gradlew run --args="demo   --index index/full"
+./gradlew run --args="sample"                              # sottoinsiemi 10/25/50% in sample.dir
+./gradlew run --args="index --name full"                   # indice completo in <index.dir>/full
+./gradlew run --args="stats"                               # statistiche dal dataset → results/stats
+./gradlew run --args="index-stats --name full"             # frequenza valori dall'indice (dopo F3)
+./gradlew run --args="search --name full --table <id> --column <n> --k 10"
+./gradlew run --args="bench --name full --queries results/queries.csv"   # E2–E4
+./gradlew run --args="eval  --name full"                   # E5a/E5b
+./gradlew run --args="demo  --name full"
 ```
 
 ## File e cartelle
 
 - `teoria/`: materiale del corso (sola lettura).
-- `data/`: dataset (non versionato), tranne `data/toy/` (dataset giocattolo, versionato).
-- `index/`: indici Lucene (non versionati).
-- `results/`: output di statistiche ed esperimenti (CSV) e grafici (`results/figures/`).
+- `data/`: non versionata, tranne `data/toy/` (dataset giocattolo). Il dataset completo sta fuori dal repo (`dataset.path`).
+- `index/`: indici Lucene, default di `index.dir` (non versionati).
+- `results/`: output di statistiche ed esperimenti (CSV) e grafici (`results/figures/`), versionati.
+- `docs/notes/`: note di sviluppo (es. `dataset-exploration.md`): riferimento, **non** fonte di numeri per il report.
+- `config.example.properties` (versionato) / `config.local.properties` (locale, non versionato).
 
 ## Git
 
 - Messaggi di commit brevi, in inglese, con riferimento alla fase (es. `F4: MergeListSearcher`).
-- Non committare dataset, indici, `build/`, ambienti virtuali.
+- Non committare dataset, indici, `build/`, `config.local.properties`.
 - Commit solo su richiesta dell'utente.

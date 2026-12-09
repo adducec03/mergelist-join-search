@@ -1,1 +1,23 @@
+# Materiale del corso
 teoria
+
+# Configurazione locale (percorsi della singola macchina)
+config.local.properties
+
+# Dati e indici (pesanti): resta versionato solo il dataset giocattolo
+data/*
+!data/toy/
+index/
+
+# Build
+build/
+.gradle/
+out/
+*.class
+
+# IDE e sistema
+.idea/
+.vscode/
+*.iml
+.DS_Store
+._*

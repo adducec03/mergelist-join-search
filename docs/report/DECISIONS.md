@@ -18,4 +18,21 @@
 
 ## Decisioni
 
-_Nessuna decisione registrata finora._
+### D10 — Percorsi in configurazione esterna (09/12/2026, fase F0)
+- Contesto: il dataset estratto pesa ~15 GB e non sta nel repository; ogni membro lo tiene in un percorso diverso.
+- Decisione: i percorsi (`dataset.path`, `index.dir`, `sample.dir`, `results.dir`) si leggono con precedenza
+  argomento CLI > variabile d'ambiente `JOINSEARCH_*` > `config.local.properties` (non versionato) > default.
+  Modello versionato: `config.example.properties`.
+- Alternative scartate: dataset dentro `data/` (troppo pesante, diverso per ciascuno); percorsi solo da argomenti
+  (scomodo, comandi lunghi).
+- Effetto misurato: —
+- Collegamenti: PLAN §2 "Configurazione", PLAN §11.
+
+### D11 — Frequenza dei valori calcolata dall'indice (09/12/2026, fase F0)
+- Contesto: la statistica sulla frequenza dei valori (lunghezza delle posting list) richiede di contare milioni di
+  valori distinti su 43M celle.
+- Decisione: le statistiche si dividono in `stats` (lettura del dataset) e `index-stats` (dall'indice Lucene,
+  `docFreq` di ciascun termine del campo `values`), eseguito dopo F3.
+- Alternative scartate: conteggio in memoria durante la lettura del dataset (memoria elevata, lavoro duplicato).
+- Effetto misurato: —
+- Collegamenti: PLAN §2 (pacchetto `stats`), PLAN §9 (`index-stats`).

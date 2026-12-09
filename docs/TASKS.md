@@ -8,8 +8,11 @@
 - [x] Scrivere CLAUDE.md, SPEC.md (intervista), PLAN.md (modalità plan), TASKS.md
 - [x] Creare gli scheletri dei documenti di resoconto in `docs/report/`
 - [ ] Inizializzare il progetto Gradle (Java 21, Lucene 10.x, Jackson, picocli, XChart, JUnit 5) con wrapper `./gradlew`
-- [ ] Aggiornare `.gitignore` (`data/` tranne `data/toy/`, `data/sample/`, `index/`, `build/`, `.gradle/`)
-- [ ] Scaricare `tables.tar.gz` (Git LFS) in `data/` ed estrarlo; annotare dimensione e numero di righe
+- [x] Aggiornare `.gitignore` (`data/` tranne `data/toy/`, `index/`, `build/`, `.gradle/`, `config.local.properties`)
+- [x] Creare `config.example.properties` (versionato) e `config.local.properties` (locale)
+- [ ] Ognuno: impostare `dataset.path` nel proprio `config.local.properties`
+- [ ] `AppConfig` (precedenza CLI > env `JOINSEARCH_*` > `config.local.properties` > default; errore chiaro se `dataset.path` manca) + test unitari
+- [x] Spostare l'analisi esplorativa in `docs/notes/dataset-exploration.md`
 - [ ] Ispezionare alcune tabelle reali: header multipli, celle mancanti, colspan, valori tipici
 - [ ] Comando CLI `sample`: sottoinsiemi 10/25/50% (prime N tabelle) in `data/sample/`
 
@@ -21,18 +24,19 @@
 - [ ] Report: aggiornare `docs/report/CHALLENGES.md` con le sfide affrontate nella fase; decisioni nuove in `DECISIONS.md`
 
 ## F2 — Statistiche del dataset (SPEC §7.1)
-- [ ] `DatasetStats`: n. tabelle, media righe, media colonne, media valori nulli per tabella
+- [ ] `DatasetStats` (comando `stats`, lettura del dataset): n. tabelle, media righe, media colonne, media valori nulli per tabella
 - [ ] Distribuzioni: n. righe, n. colonne, valori distinti per colonna
-- [ ] Statistiche extra — frequenza valori: distribuzione lunghezze posting list, top valori più frequenti
-- [ ] Statistiche extra — tipi di colonna: quota numeriche / testuali / date
-- [ ] Comando CLI `stats`, export CSV in `results/stats/`
+- [ ] Statistiche extra — tipi di colonna: quota numeriche / testuali / date (usando il campo `type` delle celle)
+- [ ] Statistiche extra — frequenza valori (`IndexStats`, comando `index-stats`, **dopo F3**): distribuzione lunghezze posting list, top valori più frequenti, dimensione del dizionario
+- [ ] Controllo incrociato con `docs/notes/dataset-exploration.md` (550.271 tabelle, 43.452.478 celle); spiegare eventuali differenze
+- [ ] Export CSV in `results/stats/` (con i percorsi effettivi usati nei metadati)
 - [ ] Grafici con XChart (istogrammi, scala log) → `results/figures/`
 - [ ] Report: compilare `docs/report/DATASET.md` (tabelle, grafici, anomalie, implicazioni)
 
 ## F3 — Indicizzazione
 - [ ] `IndexFields` e `ColumnIndexer` (un doc per colonna, `values` con `IndexOptions.DOCS`, `values_stored`)
 - [ ] Salvare versione/config del `Normalizer` nei commit user data dell'indice e verificarle all'apertura
-- [ ] Comando CLI `index` (input, output, limite tabelle opzionale)
+- [ ] Comando CLI `index` (`--name`, input di default `dataset.path`, limite tabelle opzionale)
 - [ ] Indicizzare il sottoinsieme 10%
 - [ ] Indicizzare il dataset completo; registrare tempo, dimensione, n. documenti, n. termini
 - [ ] Report: aggiornare `CHALLENGES.md` con le sfide affrontate nella fase; sezione Ambiente in `EXPERIMENTS.md`
