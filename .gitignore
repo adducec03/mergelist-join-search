@@ -2,7 +2,7 @@
 teoria
 
 # Configurazione locale (percorsi della singola macchina)
-config.local.properties
+config.properties
 
 # Dati e indici (pesanti): resta versionato solo il dataset giocattolo
 data/*

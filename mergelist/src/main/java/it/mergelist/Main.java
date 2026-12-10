@@ -1,53 +1,48 @@
 package it.mergelist;
 
-import it.mergelist.cli.BenchCommand;
-import it.mergelist.cli.DemoCommand;
-import it.mergelist.cli.EvalCommand;
-import it.mergelist.cli.IndexCommand;
-import it.mergelist.cli.IndexStatsCommand;
-import it.mergelist.cli.SampleCommand;
-import it.mergelist.cli.SearchCommand;
-import it.mergelist.cli.StatsCommand;
-import picocli.CommandLine;
-import picocli.CommandLine.Command;
-import picocli.CommandLine.Model.CommandSpec;
-import picocli.CommandLine.Spec;
+import java.nio.file.Files;
 
 /**
- * Entry point: dispatches to the subcommands listed in PLAN.md §9.
- * Without a subcommand it prints the usage.
+ * Entry point: java -jar mergelist/target/mergelist.jar <comando>.
+ * A command is added to the switch when it is implemented.
  */
-@Command(
-        name = "mergelist",
-        mixinStandardHelpOptions = true,
-        version = "mergelist 1.0-SNAPSHOT",
-        description = "Joinable Table Search con MergeList (Apache Lucene) sul dataset \"tables\".",
-        subcommands = {
-                SampleCommand.class,
-                IndexCommand.class,
-                StatsCommand.class,
-                IndexStatsCommand.class,
-                SearchCommand.class,
-                BenchCommand.class,
-                EvalCommand.class,
-                DemoCommand.class
-        })
-public class Main implements Runnable {
-
-    @Spec
-    CommandSpec spec;
-
-    @Override
-    public void run() {
-        spec.commandLine().usage(System.out);
-    }
-
-    public static CommandLine commandLine() {
-        // Enum options accept any case: --experiment e2, --algorithm boolean, ...
-        return new CommandLine(new Main()).setCaseInsensitiveEnumValuesAllowed(true);
-    }
+public class Main {
 
     public static void main(String[] args) {
-        System.exit(commandLine().execute(args));
+        if (args.length == 0) {
+            printUsage();
+            return;
+        }
+        try {
+            Config config = Config.load();
+            switch (args[0]) {
+                case "check" -> check(config);
+                default -> {
+                    System.err.println("Comando sconosciuto: " + args[0]);
+                    printUsage();
+                    System.exit(1);
+                }
+            }
+        } catch (IllegalStateException e) {
+            System.err.println("Errore: " + e.getMessage());
+            System.exit(1);
+        }
+    }
+
+    /** Prints the configured paths and checks that the dataset is reachable. */
+    private static void check(Config config) {
+        System.out.println("dataset.path = " + config.datasetPath);
+        System.out.println("index.dir    = " + config.indexDir);
+        if (Files.isRegularFile(config.datasetPath)) {
+            System.out.println("OK: dataset trovato.");
+        } else {
+            System.out.println("ATTENZIONE: il dataset non esiste (disco non collegato o percorso sbagliato).");
+        }
+    }
+
+    private static void printUsage() {
+        System.out.println("Uso: java -jar mergelist/target/mergelist.jar <comando>");
+        System.out.println("Comandi:");
+        System.out.println("  check   mostra i percorsi di config.properties e controlla che il dataset esista");
     }
 }

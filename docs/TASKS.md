@@ -8,15 +8,13 @@
 - [x] Scrivere CLAUDE.md, SPEC.md (intervista), PLAN.md (modalità plan), TASKS.md
 - [x] Creare gli scheletri dei documenti di resoconto in `docs/report/`
 - [x] Inizializzare il progetto Maven in `mergelist/` (Java 17, Lucene 9.12.1)
-- [x] Aggiungere al `pom.xml` Jackson, picocli, XChart, JUnit 5 e i plugin surefire, exec, shade (`mvn package` verificato)
-- [x] Aggiornare `.gitignore` (`data/` tranne `data/toy/`, `index/`, `target/`, `config.local.properties`)
-- [x] Creare `config.example.properties` (versionato) e `config.local.properties` (locale)
-- [ ] Ognuno: impostare `dataset.path` nel proprio `config.local.properties`
-- [ ] `AppConfig` (precedenza CLI > env `JOINSEARCH_*` > `config.local.properties` > default; errore chiaro se `dataset.path` manca) + test unitari
+- [x] Aggiungere al `pom.xml` Jackson, XChart, JUnit 5 e i plugin surefire e shade (`mvn package` verificato)
+- [x] Aggiornare `.gitignore` (`data/` tranne `data/toy/`, `index/`, `target/`, `config.properties`)
+- [x] `config.example.properties` (versionato) e classe `Config` che legge `config.properties` + test (`ConfigTest`, 4 test verdi)
+- [x] `Main` con `switch` sui comandi e comando `check` (percorsi + esistenza del dataset)
+- [ ] Ognuno: creare il proprio `config.properties` con `dataset.path` e verificarlo con `check`
 - [x] Spostare l'analisi esplorativa in `docs/notes/dataset-exploration.md`
-- [x] Scheletro CLI: `Main` picocli + 8 sottocomandi vuoti in `it.mergelist.cli` con le opzioni del PLAN, test `MainTest` (9 test verdi)
 - [ ] Ispezionare alcune tabelle reali: header multipli, celle mancanti, colspan, valori tipici
-- [ ] Comando CLI `sample`: sottoinsiemi 10/25/50% (prime N tabelle) in `data/sample/`
 
 ## F1 — Lettura e modello
 - [ ] `model`: `Table`, `Column`, `SearchResult`, `SearchStats`
@@ -38,8 +36,8 @@
 ## F3 — Indicizzazione
 - [ ] `IndexFields` e `ColumnIndexer` (un doc per colonna, `values` con `IndexOptions.DOCS`, `values_stored`)
 - [ ] Salvare versione/config del `Normalizer` nei commit user data dell'indice e verificarle all'apertura
-- [ ] Comando CLI `index` (`--name`, input di default `dataset.path`, limite tabelle opzionale)
-- [ ] Indicizzare il sottoinsieme 10%
+- [ ] Comando `index <nome> [n]` (prime `n` tabelle del dataset; tutte se omesso)
+- [ ] Indicizzare il sottoinsieme 10% (`index p10 55027`)
 - [ ] Indicizzare il dataset completo; registrare tempo, dimensione, n. documenti, n. termini
 - [ ] Report: aggiornare `CHALLENGES.md` con le sfide affrontate nella fase; sezione Ambiente in `EXPERIMENTS.md`
 
@@ -49,7 +47,7 @@
 - [ ] `MergeListSearcher` (seekExact + PostingsEnum + set2count, ordinamento deterministico, contatori di costo)
 - [ ] `BruteForceSearcher` (oracolo, colonne del 10% in memoria)
 - [ ] `LuceneBooleanSearcher` (BooleanQuery SHOULD di ConstantScoreQuery, MUST_NOT su table_id, maxClauseCount alzato)
-- [ ] Comando CLI `search` (tabella + colonna del dataset, k)
+- [ ] Comando `search <nome> <tableId> <colonna> [k]`
 - [ ] Report: aggiornare `CHALLENGES.md` con le sfide affrontate nella fase
 
 ## F5 — Correttezza (E1, E2)

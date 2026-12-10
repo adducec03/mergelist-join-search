@@ -17,7 +17,6 @@
 
         <lucene.version>9.12.1</lucene.version>
         <jackson.version>2.23.0</jackson.version>
-        <picocli.version>4.7.7</picocli.version>
         <xchart.version>4.0.4</xchart.version>
         <junit.version>5.14.5</junit.version>
     </properties>
@@ -40,13 +39,6 @@
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
             <version>${jackson.version}</version>
-        </dependency>
-
-        <!-- CLI con sottocomandi -->
-        <dependency>
-            <groupId>info.picocli</groupId>
-            <artifactId>picocli</artifactId>
-            <version>${picocli.version}</version>
         </dependency>
 
         <!-- Grafici PNG per statistiche ed esperimenti -->
@@ -72,16 +64,6 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.6.1</version>
-            </plugin>
-
-            <!-- Esecuzione da sorgente: mvn exec:java -Dexec.args="stats" -->
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>exec-maven-plugin</artifactId>
-                <version>3.8.0</version>
-                <configuration>
-                    <mainClass>${main.class}</mainClass>
-                </configuration>
             </plugin>
 
             <!-- Jar eseguibile con tutte le dipendenze: target/mergelist.jar -->
