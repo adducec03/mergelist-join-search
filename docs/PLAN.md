@@ -32,9 +32,8 @@ Struttura indicativa: le classi si creano solo quando servono a un task.
 | Pacchetto | Contenuto |
 |---|---|
 | (radice) | `Main` (switch sui comandi di §9), `Config` (percorsi da `config.properties`) |
-| `model` | `Table`, `Column` (id tabella, indice, header, insieme dei valori distinti normalizzati), `SearchResult`, `SearchStats` |
-| `io` | `TableReader`: legge il file JSON Lines in streaming e ricostruisce le colonne da `cells[].Coordinates` |
-| `normalize` | `Normalizer`: unica funzione di normalizzazione (indice **e** query) |
+| `models` | `TableColumn`: una colonna (id `<tableId>:<indice>`, tabella, header, valori distinti, celle, celle vuote) |
+| `importer` | `Parser`: una riga del dataset → lista di `TableColumn` (colonne ricostruite da `cells[].Coordinates`); `Normalizer`: unica funzione di normalizzazione (indice **e** query) |
 | `index` | `ColumnIndexer`, `IndexFields`, `ColumnLookup` (valori di una colonna dato `table_id` + `col_idx`) |
 | `search` | interfaccia `JoinSearcher`; `MergeListSearcher`, `BruteForceSearcher`, `LuceneBooleanSearcher` |
 | `stats` | `DatasetStats` (lettura del dataset: tabelle, righe, colonne, nulli, valori distinti, tipi di colonna); `IndexStats` (dall'indice: frequenza dei valori, dizionario); `Charts` (XChart) |
@@ -82,8 +81,8 @@ Gli output vanno sempre in `results/` (cartella fissa del repository).
 
 `trim` → Unicode NFKC → minuscolo → collasso degli spazi. Accenti e punteggiatura mantenuti.
 Valori nulli scartati: `""`, `-`, `–`, `—`, `n/a`, `na`, `null`, `none`, `?`.
-Versione e configurazione del normalizer sono scritte nei *commit user data* dell'indice e verificate
-all'apertura: se non coincidono con quelle in uso, errore (stessa normalizzazione per documenti e query).
+Il `Parser` restituisce i valori così come sono nel dataset (le statistiche li contano grezzi); la normalizzazione
+si applica con `Normalizer.normalizeAll` quando si indicizza una colonna e quando si prepara una query.
 
 ## 5. Schema dell'indice Lucene (un documento per colonna)
 

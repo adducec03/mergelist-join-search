@@ -17,10 +17,10 @@
 - [x] Ispezionare alcune tabelle reali: header multipli, celle mancanti, colspan, valori tipici
 
 ## F1 — Lettura e modello
-- [ ] `model`: `Table`, `Column`, `SearchResult`, `SearchStats`
-- [ ] `Normalizer` + test unitari (maiuscole, spazi, NFKC, accenti mantenuti, valori nulli)
-- [ ] `TableReader` in streaming che ricostruisce le colonne da `Coordinates` + test su tabelle d'esempio
-- [ ] Gestione tabelle malformate e conteggio anomalie
+- [x] `TableColumn` (`it.mergelist.models`): una colonna con id, tabella, header, valori distinti, celle e celle vuote
+- [x] `Parser` (`it.mergelist.importer`): una riga del dataset → lista di `TableColumn`, ricostruita da `Coordinates` (`ParserTest`)
+- [x] `Normalizer` (`it.mergelist.importer`): NFKC, minuscolo, trim, spazi collassati, scarto dei valori nulli; accenti mantenuti (`NormalizerTest`, 6 test)
+- [x] Righe JSON non valide saltate e contate (in `Main.readStats`)
 - [ ] Report: aggiornare `docs/report/CHALLENGES.md` con le sfide affrontate nella fase; decisioni nuove in `DECISIONS.md`
 
 ## F2 — Statistiche del dataset (SPEC §7.1)
@@ -37,7 +37,6 @@
 
 ## F3 — Indicizzazione
 - [ ] `IndexFields` e `ColumnIndexer` (un doc per colonna, `values` con `IndexOptions.DOCS`, `values_stored`)
-- [ ] Salvare versione/config del `Normalizer` nei commit user data dell'indice e verificarle all'apertura
 - [ ] Comando `index <nome> [n]` (prime `n` tabelle del dataset; tutte se omesso)
 - [ ] Indicizzare il sottoinsieme 10% (`index p10 55027`)
 - [ ] Indicizzare il dataset completo; registrare tempo, dimensione, n. documenti, n. termini
