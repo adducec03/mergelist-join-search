@@ -81,6 +81,7 @@ java -jar mergelist/target/mergelist.jar check     # mostra i percorsi e control
 java -jar mergelist/target/mergelist.jar stats     # statistiche del dataset → results/stats, results/figures (~2 min)
 java -Xmx4g -jar mergelist/target/mergelist.jar index p10 55027   # indice del 10% in <index.dir>/p10
 java -Xmx4g -jar mergelist/target/mergelist.jar index full        # indice completo in <index.dir>/full
+java -jar mergelist/target/mergelist.jar search full "<tableId>" <colonna> [k]   # top-k con MergeList (tableId tra virgolette)
 ```
 
 ## File e cartelle

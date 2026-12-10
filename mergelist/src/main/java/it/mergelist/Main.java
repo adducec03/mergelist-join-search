@@ -3,6 +3,9 @@ package it.mergelist;
 import it.mergelist.importer.Parser;
 import it.mergelist.index.ColumnIndexer;
 import it.mergelist.models.TableColumn;
+import it.mergelist.search.MergeListSearcher;
+import it.mergelist.search.MergeListSearcher.Result;
+import it.mergelist.search.MergeListSearcher.SearchResult;
 import it.mergelist.stats.DatasetStats;
 import it.mergelist.stats.StatsCharts;
 import java.io.BufferedReader;
@@ -36,13 +39,20 @@ public class Main {
                     }
                     index(config, args[1], args.length > 2 ? Long.parseLong(args[2]) : Long.MAX_VALUE);
                 }
+                case "search" -> {
+                    if (args.length < 4) {
+                        throw new IllegalStateException("uso: search <nome> <tableId> <colonna> [k]");
+                    }
+                    int k = args.length > 4 ? Integer.parseInt(args[4]) : 10;
+                    search(existingIndex(config, args[1]), args[2] + ":" + args[3], k);
+                }
                 default -> {
                     System.err.println("Comando sconosciuto: " + args[0]);
                     printUsage();
                     System.exit(1);
                 }
             }
-        } catch (IllegalStateException | IOException | UncheckedIOException e) {
+        } catch (IllegalStateException | IllegalArgumentException | IOException | UncheckedIOException e) {
             System.err.println("Errore: " + e.getMessage());
             System.exit(1);
         }
@@ -161,6 +171,38 @@ public class Main {
         return lines - badLines;
     }
 
+    /** Folder of the index name; fails if it has not been built (Lucene would create an empty folder). */
+    private static Path existingIndex(Config config, String name) {
+        Path dir = config.indexDir.resolve(name);
+        if (!Files.isDirectory(dir)) {
+            throw new IllegalStateException("indice non trovato: " + dir + " (costruiscilo con: index " + name + ")");
+        }
+        return dir;
+    }
+
+    /** Prints the top-k columns joinable with the column columnId ("tableId:index"), with the time taken. */
+    static void search(Path indexDir, String columnId, int k) throws IOException {
+        try (MergeListSearcher searcher = new MergeListSearcher(indexDir)) {
+            long start = System.nanoTime();
+            SearchResult result = searcher.search(columnId, k);
+            double millis = (System.nanoTime() - start) / 1_000_000.0;
+
+            System.out.println("Query: " + columnId + " (" + result.queryValues() + " valori)");
+            System.out.println();
+            int rank = 1;
+            for (Result r : result.results()) {
+                System.out.printf("%2d. overlap %4d   %s   [%s]%n       %s%n",
+                        rank++, r.overlap(), r.page(), r.header(), r.id());
+            }
+            if (result.results().isEmpty()) {
+                System.out.println("Nessuna colonna con valori in comune.");
+            }
+            System.out.println();
+            System.out.printf("Tempo: %.1f ms   posting list lette: %d   posting letti: %d   candidati: %d%n",
+                    millis, result.postingListsRead(), result.postingsRead(), result.candidates());
+        }
+    }
+
     /** Total size in bytes of the files in a folder. */
     private static long folderSize(Path dir) throws IOException {
         try (Stream<Path> files = Files.walk(dir)) {
@@ -174,5 +216,8 @@ public class Main {
         System.out.println("  check              mostra i percorsi di config.properties e controlla che il dataset esista");
         System.out.println("  stats [n]          statistiche delle prime n tabelle (tutte se omesso) -> results/stats, results/figures");
         System.out.println("  index <nome> [n]   indicizza le prime n tabelle (tutte se omesso) in <index.dir>/<nome>");
+        System.out.println("  search <nome> <tableId> <colonna> [k]");
+        System.out.println("                     top-k colonne (default 10) con piu' valori in comune con la colonna indicata;");
+        System.out.println("                     tableId tra virgolette, es. \"http://dbpedia.org/resource/...&ref=4_2\"");
     }
 }
