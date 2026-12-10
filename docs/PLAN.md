@@ -143,7 +143,7 @@ Nessun pruning né early termination (è la definizione di MergeList).
 | Comando | Funzione | Stato |
 |---|---|---|
 | `check` | mostra i percorsi di `config.properties` e controlla che il dataset esista | fatto |
-| `index <nome> [n]` | indicizza le prime `n` tabelle (tutte se omesso) in `<index.dir>/<nome>`; es. `index full`, `index p10 55027` | F3 |
+| `index <nome> [n]` | indicizza le prime `n` tabelle (tutte se omesso) in `<index.dir>/<nome>`; es. `index full`, `index p10 55027`; riepilogo in `results/index/<nome>.csv` | fatto |
 | `stats [n]` | statistiche delle prime `n` tabelle (tutte se omesso) → `results/stats/` + grafici | fatto |
 | `index-stats <nome>` | frequenza dei valori letta dall'indice → `results/stats/` + grafici (dopo F3) | F2 |
 | `search <nome> <tableId> <colonna> [k]` | top-k con MergeList (k = 10 di default) | F4 |

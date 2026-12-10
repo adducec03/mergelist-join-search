@@ -37,9 +37,9 @@
 
 ## F3 — Indicizzazione
 - [x] `ColumnIndexer` (un documento per colonna: `id`, `table_id`, `header`, `page`, `values`) + test (`ColumnIndexerTest`, 4 test)
-- [ ] Comando `index <nome> [n]` (prime `n` tabelle del dataset; tutte se omesso)
-- [ ] Indicizzare il sottoinsieme 10% (`index p10 55027`)
-- [ ] Indicizzare il dataset completo; registrare tempo, dimensione, n. documenti, n. termini
+- [x] Comando `index <nome> [n]` (prime `n` tabelle del dataset; tutte se omesso) → riepilogo in `results/index/<nome>.csv` (test in `MainTest`)
+- [x] Indicizzare il sottoinsieme 10% (`index p10 55027`): 234.545 colonne, 18 s, 88,5 MB (`results/index/p10.csv`)
+- [x] Indicizzare il dataset completo (`index full`): 2.342.919 colonne indicizzate su 2.378.526, 206 s, 672 MB (`results/index/full.csv`); n. termini → `index-stats`
 - [ ] Report: aggiornare `CHALLENGES.md` con le sfide affrontate nella fase; sezione Ambiente in `EXPERIMENTS.md`
 
 ## F4 — Ricerca
