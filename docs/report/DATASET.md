@@ -44,9 +44,11 @@ Grafico: `results/figures/posting_length_hist.png` (scala log-log).
 
 ### Tipi di colonna
 
+Grafico: `results/figures/column_types.png`.
+
 | Tipo | % colonne | Criterio di classificazione |
 |---|---|---|
-| Numerica | | _da definire (es. ≥ 80% dei valori numerici)_ |
+| Numerica | | tipo più frequente tra i valori distinti della colonna (numero / data / testo) |
 | Data | | |
 | Testuale | | |
 

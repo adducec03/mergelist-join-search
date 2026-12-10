@@ -7,11 +7,11 @@
 
 | Ambito | Scelta |
 |---|---|
-| Linguaggio | **Java 21** (tutto il progetto, nessun Python: D5) |
-| Build | **Gradle 8** con wrapper `./gradlew`, plugin `application` |
-| Indicizzazione | **Apache Lucene 10.x** (`lucene-core`; `lucene-queries` se serve) |
+| Linguaggio | **Java 17** (tutto il progetto, nessun Python: D5) |
+| Build | **Maven**, modulo in `mergelist/` (`pom.xml`): surefire (test), shade (jar unico eseguibile `target/mergelist.jar`) |
+| Indicizzazione | **Apache Lucene 9.12.1** (`lucene-core`, `lucene-analysis-common`) |
 | Parsing JSON | **Jackson** (`jackson-databind`), lettura riga per riga |
-| CLI | **picocli** (sottocomandi) |
+| Riga di comando | `Main` con uno `switch` sul primo argomento (nessuna libreria) |
 | Grafici | **XChart**, export PNG in `results/figures/` |
 | Test | **JUnit 5** |
 
@@ -25,11 +25,13 @@ query (table_id, col) ─► ColumnLookup (valori della colonna dall'indice) ─
                                                        baseline: BruteForceSearcher, LuceneBooleanSearcher
 ```
 
-### Pacchetti (`src/main/java/it/uniroma3/idd/joinsearch/`)
+### Pacchetti (`mergelist/src/main/java/it/mergelist/`)
+
+Struttura indicativa: le classi si creano solo quando servono a un task.
 
 | Pacchetto | Contenuto |
 |---|---|
-| `config` | `AppConfig`: legge i percorsi con la precedenza di §2 "Configurazione" |
+| (radice) | `Main` (switch sui comandi di §9), `Config` (percorsi da `config.properties`) |
 | `model` | `Table`, `Column` (id tabella, indice, header, insieme dei valori distinti normalizzati), `SearchResult`, `SearchStats` |
 | `io` | `TableReader`: legge il file JSON Lines in streaming e ricostruisce le colonne da `cells[].Coordinates` |
 | `normalize` | `Normalizer`: unica funzione di normalizzazione (indice **e** query) |
@@ -37,19 +39,18 @@ query (table_id, col) ─► ColumnLookup (valori della colonna dall'indice) ─
 | `search` | interfaccia `JoinSearcher`; `MergeListSearcher`, `BruteForceSearcher`, `LuceneBooleanSearcher` |
 | `stats` | `DatasetStats` (lettura del dataset: tabelle, righe, colonne, nulli, valori distinti, tipi di colonna); `IndexStats` (dall'indice: frequenza dei valori, dizionario); `Charts` (XChart) |
 | `eval` | harness E2–E5b, campionamento query, metriche (P@k, MAP, concordanza) |
-| `cli` | `Main` picocli con i sottocomandi di §9 |
 
 ### Cartelle
 
 ```
+mergelist/       progetto Maven (pom.xml, src/main/java, src/test/java); target/ NON versionato
 data/toy/        dataset giocattolo scritto a mano (versionato)
-data/sample/     sottoinsiemi 10/25/50% (default di sample.dir, NON versionati)
 index/           indici Lucene (default di index.dir, NON versionati)
 results/         CSV di statistiche ed esperimenti; grafici in results/figures/ (versionati)
 docs/            SPEC, PLAN, TASKS; docs/report/ (resoconto); docs/notes/ (note di sviluppo)
 teoria/          materiale del corso
 config.example.properties   modello di configurazione (versionato)
-config.local.properties     percorsi della macchina (NON versionato)
+config.properties           percorsi della macchina (NON versionato)
 ```
 
 Il dataset completo (`tables.json`, ~15 GB) **non** sta nel repository: ognuno lo tiene dove vuole e ne indica
@@ -57,18 +58,16 @@ il percorso nella configurazione.
 
 ### Configurazione
 
-| Chiave | Variabile d'ambiente | Default | Uso |
-|---|---|---|---|
-| `dataset.path` | `JOINSEARCH_DATASET_PATH` | nessuno (obbligatoria) | file `tables.json` estratto |
-| `index.dir` | `JOINSEARCH_INDEX_DIR` | `index` | cartella degli indici (`full/`, `p10/`, `p25/`, `p50/`, `toy/`) |
-| `sample.dir` | `JOINSEARCH_SAMPLE_DIR` | `data/sample` | sottoinsiemi generati da `sample` |
-| `results.dir` | `JOINSEARCH_RESULTS_DIR` | `results` | output CSV e grafici |
+Un file `config.properties` nella radice del repository (non versionato; modello: `config.example.properties`),
+letto dalla classe `Config`. Il programma si lancia dalla radice del repository.
 
-- **Precedenza:** argomento CLI > variabile d'ambiente > `config.local.properties` > default.
-- I percorsi relativi si risolvono rispetto alla radice del repository.
-- `AppConfig` è l'unico punto del codice che conosce i percorsi; i comandi lo ricevono già risolto.
-- Se `dataset.path` manca o il file non esiste, il comando termina con un messaggio che indica cosa impostare.
-- Ogni comando stampa all'avvio i percorsi effettivi usati (e li scrive nei metadati dei risultati).
+| Chiave | Obbligatoria | Default | Uso |
+|---|---|---|---|
+| `dataset.path` | sì | — | file `tables.json` estratto |
+| `index.dir` | no | `index` | cartella degli indici (`full/`, `p10/`, `p25/`, `p50/`) |
+
+Se il file manca o `dataset.path` non è impostato, il programma si ferma con un messaggio che dice cosa fare.
+Gli output vanno sempre in `results/` (cartella fissa del repository).
 
 ## 3. Ricostruzione delle colonne
 
@@ -134,24 +133,29 @@ Nessun pruning né early termination (è la definizione di MergeList).
 | E5a | 30 colonne query scelte a mano (entità + alcune numeriche) | `results/e5a/judgments.csv`, 3 giudici, decisione a maggioranza (rilevante = stessa entità e join utile); P@5, P@10, MAP; categorie di falsi positivi |
 | E5b | 500 query casuali (seme 42) | rilevante se Jaccard sui token degli header ≥ 0.5 (soglia fissata prima di vedere i risultati); P@5, P@10, MAP; concordanza con E5a sulle 30 query comuni → `results/e5b/` |
 
-## 9. CLI (picocli)
+## 9. Comandi
 
-| Comando | Funzione |
-|---|---|
-| `index` | costruisce l'indice `<index.dir>/<name>` (input di default `dataset.path`, `--input` per sottoinsiemi o toy, limite opzionale) |
-| `sample` | estrae i sottoinsiemi 10/25/50% (prime N tabelle) |
-| `stats` | statistiche lette dal dataset (`dataset.path`) → `results/stats/` + grafici |
-| `index-stats` | statistiche lette dall'indice completo (frequenza valori, dizionario) → `results/stats/` + grafici; richiede F3 |
-| `search` | `--name --table --column --k` → top-k |
-| `bench` | esperimenti E2, E3, E4 |
-| `eval` | esperimenti E5a (calcolo metriche dai giudizi) ed E5b |
-| `demo` | loop interattivo: tabella + colonna (k = 10) → top-k con overlap, header, pagina, tempo in ms |
+`java -jar mergelist/target/mergelist.jar <comando> [argomenti]`. Elenco previsto: ogni comando si aggiunge allo
+`switch` di `Main` quando viene implementato.
+
+| Comando | Funzione | Stato |
+|---|---|---|
+| `check` | mostra i percorsi di `config.properties` e controlla che il dataset esista | fatto |
+| `index <nome> [n]` | indicizza le prime `n` tabelle (tutte se omesso) in `<index.dir>/<nome>`; es. `index full`, `index p10 55027` | F3 |
+| `stats` | statistiche lette dal dataset → `results/stats/` + grafici | F2 |
+| `index-stats <nome>` | frequenza dei valori letta dall'indice → `results/stats/` + grafici (dopo F3) | F2 |
+| `search <nome> <tableId> <colonna> [k]` | top-k con MergeList (k = 10 di default) | F4 |
+| `bench <e2\|e3\|e4>` | esperimenti di correttezza ed efficienza → `results/<esp>/` | F5–F6 |
+| `eval <e5a\|e5b>` | esperimenti di efficacia → `results/<esp>/` | F7 |
+| `demo <nome>` | loop interattivo: tabella + colonna → top-k con overlap, header, pagina, tempo | F8 |
+
+I sottoinsiemi per E2 ed E4 non sono file separati: sono indici costruiti sulle prime `n` tabelle (`index p10 55027`).
 
 ## 10. Fasi e calendario (9/12 → consegna 13/12 ore 18:00)
 
 | Fase | Obiettivo |
 |---|---|
-| F0 | Setup: progetto Gradle, dipendenze, dataset scaricato, `.gitignore` |
+| F0 | Setup: progetto Maven, dipendenze, configurazione, dataset scaricato, `.gitignore` |
 | F1 | `TableReader`, `Normalizer`, modello, test unitari |
 | F2 | Statistiche del dataset e grafici |
 | F3 | Indicizzazione (sottoinsieme, poi completo) |
@@ -185,10 +189,11 @@ Nessun pruning né early termination (è la definizione di MergeList).
 | D5 | Tutto in Java, grafici con XChart | Python per i grafici | scelta del gruppo (SPEC §4) |
 | D6 | Query solo come colonna del dataset | lista di valori / CSV esterno | scelta del gruppo (SPEC §4) |
 | D7 | Si indicizzano tutti i valori | filtri su colonne numeriche | MergeList puro; i falsi positivi si studiano in E5 |
-| D8 | picocli per la CLI | parsing manuale degli argomenti | sottocomandi e help senza codice ad hoc |
+| D8 | `Main` con `switch` sul primo argomento | libreria CLI (picocli) | pochi comandi con pochi argomenti: più semplice da scrivere e spiegare |
 | D9 | Valori della colonna anche come stored field | rileggere il dataset per costruire la query | query istantanea in demo ed esperimenti |
-| D10 | Percorsi in configurazione esterna (CLI > env > `config.local.properties` > default) | dataset dentro il repository | il dataset pesa ~15 GB e ognuno lo tiene in un posto diverso |
+| D10 | Percorsi in `config.properties` locale (non versionato) | dataset dentro il repository; configurazione a più livelli | il dataset pesa ~15 GB e ognuno lo tiene in un posto diverso; un file basta |
 | D11 | Frequenza dei valori calcolata dall'indice (`docFreq` dei termini) | contarla leggendo il dataset | contare milioni di valori distinti in memoria è costoso; Lucene li ha già contati |
+| D12 | Maven, Java 17, Lucene 9.12.1 (come nel `pom.xml`) | Gradle, Java 21, Lucene 10.x | scelta del gruppo all'inizializzazione del progetto |
 
 ## 12. Rischi
 

@@ -47,40 +47,37 @@ Regole:
 
 ## Stack e convenzioni
 
-- Java 21, Gradle (`./gradlew`), Apache Lucene 10.x, Jackson, picocli (CLI), JUnit 5, XChart per i grafici. **Tutto in Java** (niente Python).
-- Pacchetto base: `it.uniroma3.idd.joinsearch` (sottopacchetti come in PLAN.md §2).
+- Java 17, **Maven** (progetto in `mergelist/`, `mergelist/pom.xml`), Apache Lucene 9.12.1, Jackson, JUnit 5, XChart per i grafici. **Tutto in Java** (niente Python).
+- Versioni di Java e Lucene fissate nel `pom.xml`: non cambiarle senza l'ok del gruppo.
+- Pacchetto base: `it.mergelist` (sottopacchetti come in PLAN.md §2).
+- **Semplicità prima di tutto**: è un progetto piccolo. Scrivere solo ciò che serve al task corrente, nel modo più
+  diretto; niente astrazioni o opzioni "per il futuro". Ogni pezzo deve poter essere spiegato in una frase.
 - Codice e identificatori in **inglese**; documentazione (`docs/`, README, slide) in **italiano**.
 - Il dataset si legge **in streaming**: mai caricare l'intero file in memoria.
-- Niente percorsi assoluti nel codice: i percorsi passano **solo** da `AppConfig` (PLAN §2 "Configurazione").
+- Niente percorsi assoluti nel codice: i percorsi si leggono da `Config` (file `config.properties`).
 - Ogni numero che finisce nella presentazione deve essere prodotto da codice del repo e salvato in `results/`.
 - Esperimenti con semi casuali fissati e dichiarati nell'output.
 
 ## Configurazione
 
-Il dataset (`tables.json`, ~15 GB) **non** sta nel repository. Prima di lanciare i comandi:
+Il dataset (`tables.json`, ~15 GB) **non** sta nel repository. Ognuno crea il proprio `config.properties`
+(non versionato) nella radice del repo:
 
 ```bash
-cp config.example.properties config.local.properties   # poi impostare dataset.path
+cp config.example.properties config.properties   # poi impostare dataset.path (e, se serve, index.dir)
 ```
 
-Precedenza: argomento CLI > variabile d'ambiente (`JOINSEARCH_DATASET_PATH`, …) > `config.local.properties` > default.
-`config.local.properties` non si committa mai. Dettagli e chiavi: PLAN §2 "Configurazione".
+## Comandi
 
-## Comandi (da aggiornare quando esistono davvero)
-
-I percorsi vengono dalla configurazione; gli argomenti servono solo a sovrascriverli.
+Il programma si lancia dalla **radice del repository** (dove sta `config.properties`).
+`Main` è uno `switch` sul primo argomento: un comando si aggiunge quando lo si implementa (elenco previsto: PLAN §9).
 
 ```bash
-./gradlew build                     # compila ed esegue i test
-./gradlew test                      # solo test (E1 correttezza)
-./gradlew run --args="sample"                              # sottoinsiemi 10/25/50% in sample.dir
-./gradlew run --args="index --name full"                   # indice completo in <index.dir>/full
-./gradlew run --args="stats"                               # statistiche dal dataset → results/stats
-./gradlew run --args="index-stats --name full"             # frequenza valori dall'indice (dopo F3)
-./gradlew run --args="search --name full --table <id> --column <n> --k 10"
-./gradlew run --args="bench --name full --queries results/queries.csv"   # E2–E4
-./gradlew run --args="eval  --name full"                   # E5a/E5b
-./gradlew run --args="demo  --name full"
+mvn -f mergelist/pom.xml package               # compila, esegue i test, crea mergelist/target/mergelist.jar
+mvn -f mergelist/pom.xml test                  # solo i test
+
+java -jar mergelist/target/mergelist.jar           # elenco dei comandi disponibili
+java -jar mergelist/target/mergelist.jar check     # mostra i percorsi e controlla che il dataset esista
 ```
 
 ## File e cartelle
@@ -90,10 +87,10 @@ I percorsi vengono dalla configurazione; gli argomenti servono solo a sovrascriv
 - `index/`: indici Lucene, default di `index.dir` (non versionati).
 - `results/`: output di statistiche ed esperimenti (CSV) e grafici (`results/figures/`), versionati.
 - `docs/notes/`: note di sviluppo (es. `dataset-exploration.md`): riferimento, **non** fonte di numeri per il report.
-- `config.example.properties` (versionato) / `config.local.properties` (locale, non versionato).
+- `config.example.properties` (versionato) / `config.properties` (locale, non versionato).
 
 ## Git
 
 - Messaggi di commit brevi, in inglese, con riferimento alla fase (es. `F4: MergeListSearcher`).
-- Non committare dataset, indici, `build/`, `config.local.properties`.
+- Non committare dataset, indici, `mergelist/target/`, `config.properties`.
 - Commit solo su richiesta dell'utente.
