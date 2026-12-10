@@ -10,7 +10,7 @@ data/*
 index/
 
 # Build
-target/
+mergelist/target/
 out/
 *.class
 
