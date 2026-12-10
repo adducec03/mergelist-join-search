@@ -47,8 +47,9 @@ Regole:
 
 ## Stack e convenzioni
 
-- Java 21, Gradle (`./gradlew`), Apache Lucene 10.x, Jackson, picocli (CLI), JUnit 5, XChart per i grafici. **Tutto in Java** (niente Python).
-- Pacchetto base: `it.uniroma3.idd.joinsearch` (sottopacchetti come in PLAN.md §2).
+- Java 17, **Maven** (progetto in `mergelist/`, `mergelist/pom.xml`), Apache Lucene 9.12.1, Jackson, picocli (CLI), JUnit 5, XChart per i grafici. **Tutto in Java** (niente Python).
+- Versioni di Java e Lucene fissate nel `pom.xml`: non cambiarle senza l'ok del gruppo.
+- Pacchetto base: `it.mergelist` (sottopacchetti come in PLAN.md §2).
 - Codice e identificatori in **inglese**; documentazione (`docs/`, README, slide) in **italiano**.
 - Il dataset si legge **in streaming**: mai caricare l'intero file in memoria.
 - Niente percorsi assoluti nel codice: i percorsi passano **solo** da `AppConfig` (PLAN §2 "Configurazione").
@@ -68,19 +69,25 @@ Precedenza: argomento CLI > variabile d'ambiente (`JOINSEARCH_DATASET_PATH`, …
 
 ## Comandi (da aggiornare quando esistono davvero)
 
-I percorsi vengono dalla configurazione; gli argomenti servono solo a sovrascriverli.
+Tutti i comandi si lanciano dalla **radice del repository**. I percorsi vengono dalla configurazione;
+gli argomenti servono solo a sovrascriverli.
 
 ```bash
-./gradlew build                     # compila ed esegue i test
-./gradlew test                      # solo test (E1 correttezza)
-./gradlew run --args="sample"                              # sottoinsiemi 10/25/50% in sample.dir
-./gradlew run --args="index --name full"                   # indice completo in <index.dir>/full
-./gradlew run --args="stats"                               # statistiche dal dataset → results/stats
-./gradlew run --args="index-stats --name full"             # frequenza valori dall'indice (dopo F3)
-./gradlew run --args="search --name full --table <id> --column <n> --k 10"
-./gradlew run --args="bench --name full --queries results/queries.csv"   # E2–E4
-./gradlew run --args="eval  --name full"                   # E5a/E5b
-./gradlew run --args="demo  --name full"
+mvn -f mergelist/pom.xml package          # compila, esegue i test, crea mergelist/target/mergelist.jar
+mvn -f mergelist/pom.xml test             # solo test (E1 correttezza)
+
+# Esecuzione dal jar (consigliata per indicizzazione, esperimenti e demo: permette -Xmx)
+java -jar mergelist/target/mergelist.jar sample                    # sottoinsiemi 10/25/50% in sample.dir
+java -jar mergelist/target/mergelist.jar index --name full         # indice completo in <index.dir>/full
+java -jar mergelist/target/mergelist.jar stats                     # statistiche dal dataset → results/stats
+java -jar mergelist/target/mergelist.jar index-stats --name full   # frequenza valori dall'indice (dopo F3)
+java -jar mergelist/target/mergelist.jar search --name full --table <id> --column <n> --k 10
+java -jar mergelist/target/mergelist.jar bench --name full --queries results/queries.csv   # E2–E4
+java -jar mergelist/target/mergelist.jar eval  --name full         # E5a/E5b
+java -jar mergelist/target/mergelist.jar demo  --name full
+
+# In sviluppo, senza creare il jar
+mvn -f mergelist/pom.xml -q compile exec:java -Dexec.args="stats"
 ```
 
 ## File e cartelle
@@ -95,5 +102,5 @@ I percorsi vengono dalla configurazione; gli argomenti servono solo a sovrascriv
 ## Git
 
 - Messaggi di commit brevi, in inglese, con riferimento alla fase (es. `F4: MergeListSearcher`).
-- Non committare dataset, indici, `build/`, `config.local.properties`.
+- Non committare dataset, indici, `mergelist/target/`, `config.local.properties`.
 - Commit solo su richiesta dell'utente.

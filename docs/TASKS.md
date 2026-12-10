@@ -7,8 +7,9 @@
 ## F0 — Setup
 - [x] Scrivere CLAUDE.md, SPEC.md (intervista), PLAN.md (modalità plan), TASKS.md
 - [x] Creare gli scheletri dei documenti di resoconto in `docs/report/`
-- [ ] Inizializzare il progetto Gradle (Java 21, Lucene 10.x, Jackson, picocli, XChart, JUnit 5) con wrapper `./gradlew`
-- [x] Aggiornare `.gitignore` (`data/` tranne `data/toy/`, `index/`, `build/`, `.gradle/`, `config.local.properties`)
+- [x] Inizializzare il progetto Maven in `mergelist/` (Java 17, Lucene 9.12.1)
+- [x] Aggiungere al `pom.xml` Jackson, picocli, XChart, JUnit 5 e i plugin surefire, exec, shade (`mvn package` verificato)
+- [x] Aggiornare `.gitignore` (`data/` tranne `data/toy/`, `index/`, `target/`, `config.local.properties`)
 - [x] Creare `config.example.properties` (versionato) e `config.local.properties` (locale)
 - [ ] Ognuno: impostare `dataset.path` nel proprio `config.local.properties`
 - [ ] `AppConfig` (precedenza CLI > env `JOINSEARCH_*` > `config.local.properties` > default; errore chiaro se `dataset.path` manca) + test unitari

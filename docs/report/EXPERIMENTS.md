@@ -10,8 +10,8 @@
 |---|---|
 | Macchina | _da compilare (modello, CPU, RAM, disco)_ |
 | Sistema operativo | macOS _versione_ |
-| JVM | OpenJDK 21 _versione esatta, opzioni -Xmx_ |
-| Lucene | _versione_ |
+| JVM | OpenJDK _versione esatta (target Java 17), opzioni -Xmx_ |
+| Lucene | 9.12.1 (`mergelist/pom.xml`) |
 | Seme casuale | 42 |
 
 ## Metriche (definizioni)
@@ -37,7 +37,7 @@
 - Ipotesi:
 - Dati e parametri: (sottoinsieme, n. query, k, seme)
 - Metriche:
-- Comando: ./gradlew run --args="…"
+- Comando: java -jar mergelist/target/mergelist.jar …
 - Commit: <hash>
 - Output: results/en/…
 - Risultati: tabella + grafico
@@ -53,7 +53,7 @@
 - **Dati e parametri:** `data/toy/` (~12 tabelle scritte a mano).
 - **Metriche:** test superati / test totali; coincidenza top-k.
 - **Casi limite:** overlap 0, pareggi, duplicati nella query, maiuscole/spazi, nulli, k > candidati, esclusione della tabella query.
-- **Comando / commit / output:** `./gradlew test` · _hash_ · report JUnit
+- **Comando / commit / output:** `mvn -f mergelist/pom.xml test` · _hash_ · report JUnit
 - **Risultati:** _da compilare_
 - **Interpretazione:** _da compilare_
 

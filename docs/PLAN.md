@@ -7,9 +7,9 @@
 
 | Ambito | Scelta |
 |---|---|
-| Linguaggio | **Java 21** (tutto il progetto, nessun Python: D5) |
-| Build | **Gradle 8** con wrapper `./gradlew`, plugin `application` |
-| Indicizzazione | **Apache Lucene 10.x** (`lucene-core`; `lucene-queries` se serve) |
+| Linguaggio | **Java 17** (tutto il progetto, nessun Python: D5) |
+| Build | **Maven**, modulo in `mergelist/` (`pom.xml`): surefire (test), exec (sviluppo), shade (jar eseguibile `target/mergelist.jar`) |
+| Indicizzazione | **Apache Lucene 9.12.1** (`lucene-core`, `lucene-analysis-common`) |
 | Parsing JSON | **Jackson** (`jackson-databind`), lettura riga per riga |
 | CLI | **picocli** (sottocomandi) |
 | Grafici | **XChart**, export PNG in `results/figures/` |
@@ -25,7 +25,7 @@ query (table_id, col) ─► ColumnLookup (valori della colonna dall'indice) ─
                                                        baseline: BruteForceSearcher, LuceneBooleanSearcher
 ```
 
-### Pacchetti (`src/main/java/it/uniroma3/idd/joinsearch/`)
+### Pacchetti (`mergelist/src/main/java/it/mergelist/`)
 
 | Pacchetto | Contenuto |
 |---|---|
@@ -42,6 +42,7 @@ query (table_id, col) ─► ColumnLookup (valori della colonna dall'indice) ─
 ### Cartelle
 
 ```
+mergelist/       progetto Maven (pom.xml, src/main/java, src/test/java); target/ NON versionato
 data/toy/        dataset giocattolo scritto a mano (versionato)
 data/sample/     sottoinsiemi 10/25/50% (default di sample.dir, NON versionati)
 index/           indici Lucene (default di index.dir, NON versionati)
@@ -65,7 +66,8 @@ il percorso nella configurazione.
 | `results.dir` | `JOINSEARCH_RESULTS_DIR` | `results` | output CSV e grafici |
 
 - **Precedenza:** argomento CLI > variabile d'ambiente > `config.local.properties` > default.
-- I percorsi relativi si risolvono rispetto alla radice del repository.
+- I percorsi relativi si risolvono rispetto alla radice del repository (non rispetto a `mergelist/`):
+  `AppConfig` individua la radice risalendo dalla cartella corrente fino a quella che contiene `config.example.properties`.
 - `AppConfig` è l'unico punto del codice che conosce i percorsi; i comandi lo ricevono già risolto.
 - Se `dataset.path` manca o il file non esiste, il comando termina con un messaggio che indica cosa impostare.
 - Ogni comando stampa all'avvio i percorsi effettivi usati (e li scrive nei metadati dei risultati).
@@ -151,7 +153,7 @@ Nessun pruning né early termination (è la definizione di MergeList).
 
 | Fase | Obiettivo |
 |---|---|
-| F0 | Setup: progetto Gradle, dipendenze, dataset scaricato, `.gitignore` |
+| F0 | Setup: progetto Maven, dipendenze, configurazione, dataset scaricato, `.gitignore` |
 | F1 | `TableReader`, `Normalizer`, modello, test unitari |
 | F2 | Statistiche del dataset e grafici |
 | F3 | Indicizzazione (sottoinsieme, poi completo) |
@@ -189,6 +191,7 @@ Nessun pruning né early termination (è la definizione di MergeList).
 | D9 | Valori della colonna anche come stored field | rileggere il dataset per costruire la query | query istantanea in demo ed esperimenti |
 | D10 | Percorsi in configurazione esterna (CLI > env > `config.local.properties` > default) | dataset dentro il repository | il dataset pesa ~15 GB e ognuno lo tiene in un posto diverso |
 | D11 | Frequenza dei valori calcolata dall'indice (`docFreq` dei termini) | contarla leggendo il dataset | contare milioni di valori distinti in memoria è costoso; Lucene li ha già contati |
+| D12 | Maven, Java 17, Lucene 9.12.1 (come nel `pom.xml`) | Gradle, Java 21, Lucene 10.x | scelta del gruppo all'inizializzazione del progetto |
 
 ## 12. Rischi
 

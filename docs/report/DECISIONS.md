@@ -36,3 +36,13 @@
 - Alternative scartate: conteggio in memoria durante la lettura del dataset (memoria elevata, lavoro duplicato).
 - Effetto misurato: —
 - Collegamenti: PLAN §2 (pacchetto `stats`), PLAN §9 (`index-stats`).
+
+### D12 — Maven, Java 17, Lucene 9.12.1 (10/12/2026, fase F0)
+- Contesto: il progetto è stato inizializzato dal gruppo con Maven in `mergelist/` (Java 17, Lucene 9.12.1),
+  mentre il PLAN prevedeva Gradle, Java 21 e Lucene 10.x.
+- Decisione: si adottano le scelte del `pom.xml`; i documenti sono stati allineati. Aggiunte al pom le dipendenze
+  previste (Jackson, picocli, XChart, JUnit 5) e i plugin surefire, exec, shade (jar `target/mergelist.jar`).
+- Alternative scartate: riportare il progetto a Gradle / Java 21 / Lucene 10.x.
+- Effetto misurato: `mvn package` completato, `java -jar mergelist/target/mergelist.jar` si avvia.
+  Le API usate da MergeList (`TermsEnum.seekExact`, `PostingsEnum`, `BooleanQuery`) sono presenti anche in Lucene 9.
+- Collegamenti: PLAN §1, PLAN §11.

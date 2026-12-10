@@ -10,8 +10,7 @@ data/*
 index/
 
 # Build
-build/
-.gradle/
+target/
 out/
 *.class
 
