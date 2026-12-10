@@ -110,9 +110,12 @@ per ogni valore distinto v di Q:
             postings = termsEnum.postings(null, PostingsEnum.NONE)
             per ogni doc della posting list (saltando i cancellati, liveDocs):
                 set2count[docBase + doc] += 1      // lettura COMPLETA della posting list
-escludi i doc con table_id = tabella della query
-top-k con min-heap su (overlap desc, docId asc)
+escludi i doc con table_id = tabella della query   // trovati con una TermQuery su table_id
+ordina i candidati per (overlap desc, docId asc) e prendi i primi k
 ```
+
+La query si indica con l'id della colonna (`<tableId>:<indice>`): i suoi valori si rileggono dai campi memorizzati
+del documento, quindi non serve rileggere il dataset.
 
 Restituisce anche i contatori di costo: posting letti, valori trovati nel dizionario, candidati.
 Nessun pruning né early termination (è la definizione di MergeList).

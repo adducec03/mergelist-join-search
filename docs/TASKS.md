@@ -43,9 +43,7 @@
 - [ ] Report: aggiornare `CHALLENGES.md` con le sfide affrontate nella fase; sezione Ambiente in `EXPERIMENTS.md`
 
 ## F4 — Ricerca
-- [ ] `ColumnLookup`: valori di una colonna dato `table_id` + `col_idx`
-- [ ] Interfaccia `JoinSearcher` (valori della colonna query, k, tabella da escludere)
-- [ ] `MergeListSearcher` (seekExact + PostingsEnum + set2count, ordinamento deterministico, contatori di costo)
+- [x] `MergeListSearcher` (`it.mergelist.search`): valori della query letti dall'indice per id colonna, seekExact + PostingsEnum + set2count, esclusione della tabella, ordinamento deterministico, contatori di costo (`MergeListSearcherTest`, 6 test con l'esempio delle slide; provato sull'indice completo)
 - [ ] `BruteForceSearcher` (oracolo, colonne del 10% in memoria)
 - [ ] `LuceneBooleanSearcher` (BooleanQuery SHOULD di ConstantScoreQuery, MUST_NOT su table_id, maxClauseCount alzato)
 - [ ] Comando `search <nome> <tableId> <colonna> [k]`
