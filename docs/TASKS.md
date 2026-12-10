@@ -31,7 +31,7 @@
 - [ ] Controllo incrociato con `docs/notes/dataset-exploration.md` (550.271 tabelle, 43.452.478 celle); spiegare eventuali differenze
 - [x] Export CSV (`DatasetStats.writeCsv`): `summary.csv`, tre distribuzioni, `column_types.csv`
 - [ ] Comando `stats`: leggere il dataset con il reader di F1 e passare ogni `TableColumn` a `DatasetStats.addColumn` (serve `TableColumn` con `cellCount` e `nullCount`)
-- [ ] Grafici con XChart (istogrammi, scala log) → `results/figures/`
+- [x] Grafici con XChart (`StatsCharts.write`): `rows_hist`, `cols_hist`, `distinct_hist` (punti, asse Y log; asse X log se i valori coprono > 2 ordini di grandezza) e `column_types` (barre) — provati su dati finti
 - [ ] Report: compilare `docs/report/DATASET.md` (tabelle, grafici, anomalie, implicazioni)
 
 ## F3 — Indicizzazione

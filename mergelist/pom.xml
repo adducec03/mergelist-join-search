@@ -64,6 +64,10 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.6.1</version>
+                <configuration>
+                    <!-- i test dei grafici disegnano immagini senza aprire finestre -->
+                    <argLine>-Djava.awt.headless=true</argLine>
+                </configuration>
             </plugin>
 
             <!-- Jar eseguibile con tutte le dipendenze: target/mergelist.jar -->
