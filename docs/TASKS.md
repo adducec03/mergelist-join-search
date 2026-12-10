@@ -12,9 +12,9 @@
 - [x] Aggiornare `.gitignore` (`data/` tranne `data/toy/`, `index/`, `target/`, `config.properties`)
 - [x] `config.example.properties` (versionato) e classe `Config` che legge `config.properties` + test (`ConfigTest`, 4 test verdi)
 - [x] `Main` con `switch` sui comandi e comando `check` (percorsi + esistenza del dataset)
-- [ ] Ognuno: creare il proprio `config.properties` con `dataset.path` e verificarlo con `check`
+- [x] Ognuno: creare il proprio `config.properties` con `dataset.path` e verificarlo con `check`
 - [x] Spostare l'analisi esplorativa in `docs/notes/dataset-exploration.md`
-- [ ] Ispezionare alcune tabelle reali: header multipli, celle mancanti, colspan, valori tipici
+- [x] Ispezionare alcune tabelle reali: header multipli, celle mancanti, colspan, valori tipici
 
 ## F1 — Lettura e modello
 - [ ] `model`: `Table`, `Column`, `SearchResult`, `SearchStats`
@@ -24,12 +24,13 @@
 - [ ] Report: aggiornare `docs/report/CHALLENGES.md` con le sfide affrontate nella fase; decisioni nuove in `DECISIONS.md`
 
 ## F2 — Statistiche del dataset (SPEC §7.1)
-- [ ] `DatasetStats` (comando `stats`, lettura del dataset): n. tabelle, media righe, media colonne, media valori nulli per tabella
-- [ ] Distribuzioni: n. righe, n. colonne, valori distinti per colonna
-- [ ] Statistiche extra — tipi di colonna: quota numeriche / testuali / date (usando il campo `type` delle celle)
+- [x] `DatasetStats` (`it.mergelist.stats`): n. tabelle, media righe, media colonne, media valori nulli per tabella — testato su dati di prova
+- [x] Distribuzioni: n. righe, n. colonne, valori distinti per colonna — testato su dati di prova
+- [x] Statistiche extra — tipi di colonna: quota numeriche / testuali / date (tipo più frequente tra i valori distinti, perché `TableColumn` non espone il campo `type` delle celle)
 - [ ] Statistiche extra — frequenza valori (`IndexStats`, comando `index-stats`, **dopo F3**): distribuzione lunghezze posting list, top valori più frequenti, dimensione del dizionario
 - [ ] Controllo incrociato con `docs/notes/dataset-exploration.md` (550.271 tabelle, 43.452.478 celle); spiegare eventuali differenze
-- [ ] Export CSV in `results/stats/` (con i percorsi effettivi usati nei metadati)
+- [x] Export CSV (`DatasetStats.writeCsv`): `summary.csv`, tre distribuzioni, `column_types.csv`
+- [ ] Comando `stats`: leggere il dataset con il reader di F1 e passare ogni `TableColumn` a `DatasetStats.addColumn` (serve `TableColumn` con `cellCount` e `nullCount`)
 - [ ] Grafici con XChart (istogrammi, scala log) → `results/figures/`
 - [ ] Report: compilare `docs/report/DATASET.md` (tabelle, grafici, anomalie, implicazioni)
 
