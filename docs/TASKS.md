@@ -28,11 +28,12 @@
 - [x] Distribuzioni: n. righe, n. colonne, valori distinti per colonna — testato su dati di prova
 - [x] Statistiche extra — tipi di colonna: quota numeriche / testuali / date (tipo più frequente tra i valori distinti, perché `TableColumn` non espone il campo `type` delle celle)
 - [ ] Statistiche extra — frequenza valori (`IndexStats`, comando `index-stats`, **dopo F3**): distribuzione lunghezze posting list, top valori più frequenti, dimensione del dizionario
-- [ ] Controllo incrociato con `docs/notes/dataset-exploration.md` (550.271 tabelle, 43.452.478 celle); spiegare eventuali differenze
+- [x] Controllo incrociato con `docs/notes/dataset-exploration.md`: tabelle identiche (550.271); differenze su righe (17,05 vs 18,2) e colonne massime (1.000 vs 28.999) dovute al conteggio (noi: solo celle di dati; note: `maxDimensions`)
 - [x] Export CSV (`DatasetStats.writeCsv`): `summary.csv`, tre distribuzioni, `column_types.csv`
-- [ ] Comando `stats`: leggere il dataset con il reader di F1 e passare ogni `TableColumn` a `DatasetStats.addColumn` (serve `TableColumn` con `cellCount` e `nullCount`)
+- [x] `TableColumn` + `Parser`: aggiunti `tableId`, `cellCount`, `nullCount`; restituite anche le colonne tutte vuote (`ParserTest`)
+- [x] Comando `stats [n]`: legge il dataset riga per riga con il `Parser` → `results/stats/*.csv`, `results/figures/*.png` (dataset completo: 1 min 43 s)
 - [x] Grafici con XChart (`StatsCharts.write`): `rows_hist`, `cols_hist`, `distinct_hist` (punti, asse Y log; asse X log se i valori coprono > 2 ordini di grandezza) e `column_types` (barre) — provati su dati finti
-- [ ] Report: compilare `docs/report/DATASET.md` (tabelle, grafici, anomalie, implicazioni)
+- [ ] Report: compilare `docs/report/DATASET.md` — fatte statistiche richieste e tipi di colonna; mancano frequenza dei valori (dopo F3), anomalie e implicazioni
 
 ## F3 — Indicizzazione
 - [ ] `IndexFields` e `ColumnIndexer` (un doc per colonna, `values` con `IndexOptions.DOCS`, `values_stored`)

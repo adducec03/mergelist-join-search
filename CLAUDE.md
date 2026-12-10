@@ -78,6 +78,7 @@ mvn -f mergelist/pom.xml test                  # solo i test
 
 java -jar mergelist/target/mergelist.jar           # elenco dei comandi disponibili
 java -jar mergelist/target/mergelist.jar check     # mostra i percorsi e controlla che il dataset esista
+java -jar mergelist/target/mergelist.jar stats     # statistiche del dataset → results/stats, results/figures (~2 min)
 ```
 
 ## File e cartelle

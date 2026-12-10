@@ -45,3 +45,15 @@
 - Effetto misurato: `mvn package` completato, `java -jar mergelist/target/mergelist.jar` si avvia.
   Le API usate da MergeList (`TermsEnum.seekExact`, `PostingsEnum`, `BooleanQuery`) sono presenti anche in Lucene 9.
 - Collegamenti: PLAN §1, PLAN §11.
+
+### D13 — Come si contano celle, colonne e valori nulli (10/12/2026, fase F1–F2)
+- Contesto: servono righe e valori nulli per tabella (statistiche obbligatorie); il `Parser` restituiva solo le
+  colonne con almeno un valore e non contava le celle.
+- Decisione: `TableColumn` ha `cellCount` (celle non di header) e `nullCount` (di queste, quelle con testo vuoto);
+  il `Parser` restituisce anche le colonne con sole celle vuote. Header = celle di header della riga 0.
+  Le celle assenti dal file (celle unite o mancanti) non vengono ricostruite né contate. Le tabelle molto grandi
+  non vengono filtrate.
+- Alternative scartate: ricostruire la matrice completa da `maxDimensions` (più complesso, inventa celle vuote).
+- Effetto misurato: 23.146 colonne senza valori ora contate (`results/stats/column_types.csv`); colonne massime
+  1.000 invece delle 28.999 di `maxDimensions` (`results/stats/columns_distribution.csv`).
+- Collegamenti: `docs/report/DATASET.md`.
