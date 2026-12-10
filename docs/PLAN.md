@@ -86,15 +86,18 @@ si applica con `Normalizer.normalizeAll` quando si indicizza una colonna e quand
 
 ## 5. Schema dell'indice Lucene (un documento per colonna)
 
+Scritto da `ColumnIndexer` (pacchetto `index`). Per ogni `TableColumn` i valori vengono normalizzati con
+`Normalizer.normalizeAll`; le colonne che restano senza valori non vengono indicizzate (non possono avere overlap).
+
 | Campo | Tipo Lucene | Uso |
 |---|---|---|
-| `table_id` | `StringField`, stored | identifica la tabella; esclusione della tabella query |
-| `col_idx` | `StoredField` | indice della colonna |
+| `id` | `StringField`, memorizzato | `<tableId>:<indiceColonna>`: identifica la colonna (si può cercare per id) |
+| `table_id` | `StringField`, memorizzato | esclusione della tabella della query |
 | `header` | `StoredField` | mostrato nei risultati; similarità header (E5b) |
-| `context` | `StoredField` | `referenceContext` (pagina Wikipedia) |
-| `n_values` | `StoredField` | cardinalità dell'insieme |
-| `values` | `StringField` non stored, multivalore, `IndexOptions.DOCS` | un termine per valore distinto: dizionario + posting list di MergeList |
-| `values_stored` | `StoredField` (valori uniti da separatore) | ricostruire la query da (`table_id`, `col_idx`) senza rileggere il JSONL (D9) |
+| `page` | `StoredField` | titolo della pagina Wikipedia, mostrato nei risultati |
+| `values` | `StringField`, memorizzato, uno per valore distinto | indicizzato: dizionario + posting list di MergeList (solo presenza, niente frequenze); memorizzato: ricostruire la query dall'id della colonna senza rileggere il dataset (D9) |
+
+Un valore più lungo del limite di Lucene per un termine (32.766 byte) viene saltato.
 
 ## 6. MergeList (`MergeListSearcher`)
 

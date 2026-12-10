@@ -36,7 +36,7 @@
 - [ ] Report: compilare `docs/report/DATASET.md` — fatte statistiche richieste e tipi di colonna; mancano frequenza dei valori (dopo F3), anomalie e implicazioni
 
 ## F3 — Indicizzazione
-- [ ] `IndexFields` e `ColumnIndexer` (un doc per colonna, `values` con `IndexOptions.DOCS`, `values_stored`)
+- [x] `ColumnIndexer` (un documento per colonna: `id`, `table_id`, `header`, `page`, `values`) + test (`ColumnIndexerTest`, 4 test)
 - [ ] Comando `index <nome> [n]` (prime `n` tabelle del dataset; tutte se omesso)
 - [ ] Indicizzare il sottoinsieme 10% (`index p10 55027`)
 - [ ] Indicizzare il dataset completo; registrare tempo, dimensione, n. documenti, n. termini
