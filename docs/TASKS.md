@@ -14,6 +14,7 @@
 - [ ] Ognuno: impostare `dataset.path` nel proprio `config.local.properties`
 - [ ] `AppConfig` (precedenza CLI > env `JOINSEARCH_*` > `config.local.properties` > default; errore chiaro se `dataset.path` manca) + test unitari
 - [x] Spostare l'analisi esplorativa in `docs/notes/dataset-exploration.md`
+- [x] Scheletro CLI: `Main` picocli + 8 sottocomandi vuoti in `it.mergelist.cli` con le opzioni del PLAN, test `MainTest` (9 test verdi)
 - [ ] Ispezionare alcune tabelle reali: header multipli, celle mancanti, colspan, valori tipici
 - [ ] Comando CLI `sample`: sottoinsiemi 10/25/50% (prime N tabelle) in `data/sample/`
 

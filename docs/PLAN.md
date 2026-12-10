@@ -37,7 +37,7 @@ query (table_id, col) ─► ColumnLookup (valori della colonna dall'indice) ─
 | `search` | interfaccia `JoinSearcher`; `MergeListSearcher`, `BruteForceSearcher`, `LuceneBooleanSearcher` |
 | `stats` | `DatasetStats` (lettura del dataset: tabelle, righe, colonne, nulli, valori distinti, tipi di colonna); `IndexStats` (dall'indice: frequenza dei valori, dizionario); `Charts` (XChart) |
 | `eval` | harness E2–E5b, campionamento query, metriche (P@k, MAP, concordanza) |
-| `cli` | `Main` picocli con i sottocomandi di §9 |
+| `cli` | un sottocomando picocli per classe (`SampleCommand`, `IndexCommand`, …), mixin `PathOptions` (override dei percorsi), enum `Algorithm`; `Main` (in `it.mergelist`) li registra |
 
 ### Cartelle
 
@@ -144,9 +144,9 @@ Nessun pruning né early termination (è la definizione di MergeList).
 | `sample` | estrae i sottoinsiemi 10/25/50% (prime N tabelle) |
 | `stats` | statistiche lette dal dataset (`dataset.path`) → `results/stats/` + grafici |
 | `index-stats` | statistiche lette dall'indice completo (frequenza valori, dizionario) → `results/stats/` + grafici; richiede F3 |
-| `search` | `--name --table --column --k` → top-k |
-| `bench` | esperimenti E2, E3, E4 |
-| `eval` | esperimenti E5a (calcolo metriche dai giudizi) ed E5b |
+| `search` | `--name --table --column --k --algorithm` (`mergelist` default, `boolean`, `bruteforce`) → top-k |
+| `bench` | `--experiment e2\|e3\|e4`, `--seed 42`, `--warmup 5`, `--queries` opzionale |
+| `eval` | `--experiment e5a\|e5b`; E5a legge `--judgments`, E5b usa `--queries 500 --threshold 0.5 --seed 42` |
 | `demo` | loop interattivo: tabella + colonna (k = 10) → top-k con overlap, header, pagina, tempo in ms |
 
 ## 10. Fasi e calendario (9/12 → consegna 13/12 ore 18:00)

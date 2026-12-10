@@ -50,6 +50,8 @@ Regole:
 - Java 17, **Maven** (progetto in `mergelist/`, `mergelist/pom.xml`), Apache Lucene 9.12.1, Jackson, picocli (CLI), JUnit 5, XChart per i grafici. **Tutto in Java** (niente Python).
 - Versioni di Java e Lucene fissate nel `pom.xml`: non cambiarle senza l'ok del gruppo.
 - Pacchetto base: `it.mergelist` (sottopacchetti come in PLAN.md §2).
+- Un sottocomando = una classe in `it.mergelist.cli`; in `Main` si aggiunge solo la registrazione. Gli override dei percorsi
+  stanno nel mixin `PathOptions`. Un comando non ancora implementato termina con codice 2.
 - Codice e identificatori in **inglese**; documentazione (`docs/`, README, slide) in **italiano**.
 - Il dataset si legge **in streaming**: mai caricare l'intero file in memoria.
 - Niente percorsi assoluti nel codice: i percorsi passano **solo** da `AppConfig` (PLAN §2 "Configurazione").
@@ -81,10 +83,11 @@ java -jar mergelist/target/mergelist.jar sample                    # sottoinsiem
 java -jar mergelist/target/mergelist.jar index --name full         # indice completo in <index.dir>/full
 java -jar mergelist/target/mergelist.jar stats                     # statistiche dal dataset → results/stats
 java -jar mergelist/target/mergelist.jar index-stats --name full   # frequenza valori dall'indice (dopo F3)
-java -jar mergelist/target/mergelist.jar search --name full --table <id> --column <n> --k 10
-java -jar mergelist/target/mergelist.jar bench --name full --queries results/queries.csv   # E2–E4
-java -jar mergelist/target/mergelist.jar eval  --name full         # E5a/E5b
+java -jar mergelist/target/mergelist.jar search --name full --table <id> --column <n> --k 10   # --algorithm mergelist|boolean|bruteforce
+java -jar mergelist/target/mergelist.jar bench --experiment e3 --name full   # e2 | e3 | e4
+java -jar mergelist/target/mergelist.jar eval  --experiment e5b --name full  # e5a | e5b
 java -jar mergelist/target/mergelist.jar demo  --name full
+java -jar mergelist/target/mergelist.jar <comando> --help   # opzioni di ogni comando
 
 # In sviluppo, senza creare il jar
 mvn -f mergelist/pom.xml -q compile exec:java -Dexec.args="stats"
