@@ -5,9 +5,9 @@ teoria
 config.properties
 
 # Dati e indici (pesanti): resta versionato solo il dataset giocattolo
-data/*
-!data/toy/
-index/
+/data/*
+!/data/toy/
+/index/
 
 # Build
 mergelist/target/
