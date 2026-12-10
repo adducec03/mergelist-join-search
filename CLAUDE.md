@@ -78,6 +78,10 @@ mvn -f mergelist/pom.xml test                  # solo i test
 
 java -jar mergelist/target/mergelist.jar           # elenco dei comandi disponibili
 java -jar mergelist/target/mergelist.jar check     # mostra i percorsi e controlla che il dataset esista
+java -jar mergelist/target/mergelist.jar stats     # statistiche del dataset → results/stats, results/figures (~2 min)
+java -Xmx4g -jar mergelist/target/mergelist.jar index p10 55027   # indice del 10% in <index.dir>/p10
+java -Xmx4g -jar mergelist/target/mergelist.jar index full        # indice completo in <index.dir>/full
+java -jar mergelist/target/mergelist.jar search full "<tableId>" <colonna> [k]   # top-k con MergeList (tableId tra virgolette)
 ```
 
 ## File e cartelle

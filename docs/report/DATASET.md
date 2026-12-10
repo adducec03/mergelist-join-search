@@ -17,18 +17,24 @@
 
 ## Statistiche richieste dalla traccia
 
+Comando: `java -jar mergelist/target/mergelist.jar stats` (dataset completo, 1 min 43 s), commit: _da compilare dopo il commit_.
+
 | Statistica | Valore | Fonte |
 |---|---|---|
-| Numero di tabelle | | `results/stats/summary.csv` |
-| Numero medio di righe | | |
-| Numero medio di colonne | | |
-| Numero medio di valori nulli per tabella | | |
+| Numero di tabelle | 550.271 | `results/stats/summary.csv` |
+| Numero di colonne (con almeno una cella di dati) | 2.378.526 | `results/stats/summary.csv` |
+| Numero medio di righe (righe di dati, header escluso) | 17,05 | `results/stats/summary.csv` |
+| Numero medio di colonne | 4,32 | `results/stats/summary.csv` |
+| Numero medio di valori nulli (celle di dati vuote) per tabella | 7,15 | `results/stats/summary.csv` |
+
+Come si contano: righe di una tabella = numero massimo di celle di dati in una sua colonna; colonne = colonne con
+almeno una cella non di header; valore nullo = cella di dati con testo vuoto (le celle assenti dal file non sono contate).
 
 | Distribuzione | Grafico | Osservazioni |
 |---|---|---|
-| Numero di righe per tabella | `results/figures/rows_hist.png` | |
-| Numero di colonne per tabella | `results/figures/cols_hist.png` | |
-| Valori distinti per colonna | `results/figures/distinct_hist.png` | |
+| Numero di righe per tabella | `results/figures/rows_hist.png` | dati: `results/stats/rows_distribution.csv`; massimo 6.101 righe |
+| Numero di colonne per tabella | `results/figures/cols_hist.png` | dati: `results/stats/columns_distribution.csv`; massimo 1.000 colonne |
+| Valori distinti per colonna | `results/figures/distinct_hist.png` | dati: `results/stats/distinct_values_distribution.csv`; 23.146 colonne senza valori |
 
 ## Statistiche extra (scelte dal gruppo)
 
@@ -48,9 +54,12 @@ Grafico: `results/figures/column_types.png`.
 
 | Tipo | % colonne | Criterio di classificazione |
 |---|---|---|
-| Numerica | | tipo più frequente tra i valori distinti della colonna (numero / data / testo) |
-| Data | | |
-| Testuale | | |
+| Numerica | 16,12% (383.467) | tipo più frequente tra i valori distinti della colonna (numero / data / testo) |
+| Data | 0,40% (9.551) | |
+| Testuale | 82,50% (1.962.362) | |
+| Vuota (nessun valore) | 0,97% (23.146) | |
+
+Fonte: `results/stats/column_types.csv`.
 
 ## Anomalie riscontrate
 

@@ -17,10 +17,10 @@
 - [x] Ispezionare alcune tabelle reali: header multipli, celle mancanti, colspan, valori tipici
 
 ## F1 — Lettura e modello
-- [ ] `model`: `Table`, `Column`, `SearchResult`, `SearchStats`
-- [ ] `Normalizer` + test unitari (maiuscole, spazi, NFKC, accenti mantenuti, valori nulli)
-- [ ] `TableReader` in streaming che ricostruisce le colonne da `Coordinates` + test su tabelle d'esempio
-- [ ] Gestione tabelle malformate e conteggio anomalie
+- [x] `TableColumn` (`it.mergelist.models`): una colonna con id, tabella, header, valori distinti, celle e celle vuote
+- [x] `Parser` (`it.mergelist.importer`): una riga del dataset → lista di `TableColumn`, ricostruita da `Coordinates` (`ParserTest`)
+- [x] `Normalizer` (`it.mergelist.importer`): NFKC, minuscolo, trim, spazi collassati, scarto dei valori nulli; accenti mantenuti (`NormalizerTest`, 6 test)
+- [x] Righe JSON non valide saltate e contate (in `Main.readStats`)
 - [ ] Report: aggiornare `docs/report/CHALLENGES.md` con le sfide affrontate nella fase; decisioni nuove in `DECISIONS.md`
 
 ## F2 — Statistiche del dataset (SPEC §7.1)
@@ -28,27 +28,25 @@
 - [x] Distribuzioni: n. righe, n. colonne, valori distinti per colonna — testato su dati di prova
 - [x] Statistiche extra — tipi di colonna: quota numeriche / testuali / date (tipo più frequente tra i valori distinti, perché `TableColumn` non espone il campo `type` delle celle)
 - [ ] Statistiche extra — frequenza valori (`IndexStats`, comando `index-stats`, **dopo F3**): distribuzione lunghezze posting list, top valori più frequenti, dimensione del dizionario
-- [ ] Controllo incrociato con `docs/notes/dataset-exploration.md` (550.271 tabelle, 43.452.478 celle); spiegare eventuali differenze
+- [x] Controllo incrociato con `docs/notes/dataset-exploration.md`: tabelle identiche (550.271); differenze su righe (17,05 vs 18,2) e colonne massime (1.000 vs 28.999) dovute al conteggio (noi: solo celle di dati; note: `maxDimensions`)
 - [x] Export CSV (`DatasetStats.writeCsv`): `summary.csv`, tre distribuzioni, `column_types.csv`
-- [ ] Comando `stats`: leggere il dataset con il reader di F1 e passare ogni `TableColumn` a `DatasetStats.addColumn` (serve `TableColumn` con `cellCount` e `nullCount`)
+- [x] `TableColumn` + `Parser`: aggiunti `tableId`, `cellCount`, `nullCount`; restituite anche le colonne tutte vuote (`ParserTest`)
+- [x] Comando `stats [n]`: legge il dataset riga per riga con il `Parser` → `results/stats/*.csv`, `results/figures/*.png` (dataset completo: 1 min 43 s)
 - [x] Grafici con XChart (`StatsCharts.write`): `rows_hist`, `cols_hist`, `distinct_hist` (punti, asse Y log; asse X log se i valori coprono > 2 ordini di grandezza) e `column_types` (barre) — provati su dati finti
-- [ ] Report: compilare `docs/report/DATASET.md` (tabelle, grafici, anomalie, implicazioni)
+- [ ] Report: compilare `docs/report/DATASET.md` — fatte statistiche richieste e tipi di colonna; mancano frequenza dei valori (dopo F3), anomalie e implicazioni
 
 ## F3 — Indicizzazione
-- [ ] `IndexFields` e `ColumnIndexer` (un doc per colonna, `values` con `IndexOptions.DOCS`, `values_stored`)
-- [ ] Salvare versione/config del `Normalizer` nei commit user data dell'indice e verificarle all'apertura
-- [ ] Comando `index <nome> [n]` (prime `n` tabelle del dataset; tutte se omesso)
-- [ ] Indicizzare il sottoinsieme 10% (`index p10 55027`)
-- [ ] Indicizzare il dataset completo; registrare tempo, dimensione, n. documenti, n. termini
+- [x] `ColumnIndexer` (un documento per colonna: `id`, `table_id`, `header`, `page`, `values`) + test (`ColumnIndexerTest`, 4 test)
+- [x] Comando `index <nome> [n]` (prime `n` tabelle del dataset; tutte se omesso) → riepilogo in `results/index/<nome>.csv` (test in `MainTest`)
+- [x] Indicizzare il sottoinsieme 10% (`index p10 55027`): 234.545 colonne, 18 s, 88,5 MB (`results/index/p10.csv`)
+- [x] Indicizzare il dataset completo (`index full`): 2.342.919 colonne indicizzate su 2.378.526, 206 s, 672 MB (`results/index/full.csv`); n. termini → `index-stats`
 - [ ] Report: aggiornare `CHALLENGES.md` con le sfide affrontate nella fase; sezione Ambiente in `EXPERIMENTS.md`
 
 ## F4 — Ricerca
-- [ ] `ColumnLookup`: valori di una colonna dato `table_id` + `col_idx`
-- [ ] Interfaccia `JoinSearcher` (valori della colonna query, k, tabella da escludere)
-- [ ] `MergeListSearcher` (seekExact + PostingsEnum + set2count, ordinamento deterministico, contatori di costo)
+- [x] `MergeListSearcher` (`it.mergelist.search`): valori della query letti dall'indice per id colonna, seekExact + PostingsEnum + set2count, esclusione della tabella, ordinamento deterministico, contatori di costo (`MergeListSearcherTest`, 6 test con l'esempio delle slide; provato sull'indice completo)
 - [ ] `BruteForceSearcher` (oracolo, colonne del 10% in memoria)
 - [ ] `LuceneBooleanSearcher` (BooleanQuery SHOULD di ConstantScoreQuery, MUST_NOT su table_id, maxClauseCount alzato)
-- [ ] Comando `search <nome> <tableId> <colonna> [k]`
+- [x] Comando `search <nome> <tableId> <colonna> [k]`: top-k con overlap, pagina, header, tempo e costi; errore chiaro se indice o colonna non esistono (`MainTest`; provato sull'indice completo)
 - [ ] Report: aggiornare `CHALLENGES.md` con le sfide affrontate nella fase
 
 ## F5 — Correttezza (E1, E2)

@@ -32,9 +32,8 @@ Struttura indicativa: le classi si creano solo quando servono a un task.
 | Pacchetto | Contenuto |
 |---|---|
 | (radice) | `Main` (switch sui comandi di §9), `Config` (percorsi da `config.properties`) |
-| `model` | `Table`, `Column` (id tabella, indice, header, insieme dei valori distinti normalizzati), `SearchResult`, `SearchStats` |
-| `io` | `TableReader`: legge il file JSON Lines in streaming e ricostruisce le colonne da `cells[].Coordinates` |
-| `normalize` | `Normalizer`: unica funzione di normalizzazione (indice **e** query) |
+| `models` | `TableColumn`: una colonna (id `<tableId>:<indice>`, tabella, header, valori distinti, celle, celle vuote) |
+| `importer` | `Parser`: una riga del dataset → lista di `TableColumn` (colonne ricostruite da `cells[].Coordinates`); `Normalizer`: unica funzione di normalizzazione (indice **e** query) |
 | `index` | `ColumnIndexer`, `IndexFields`, `ColumnLookup` (valori di una colonna dato `table_id` + `col_idx`) |
 | `search` | interfaccia `JoinSearcher`; `MergeListSearcher`, `BruteForceSearcher`, `LuceneBooleanSearcher` |
 | `stats` | `DatasetStats` (lettura del dataset: tabelle, righe, colonne, nulli, valori distinti, tipi di colonna); `IndexStats` (dall'indice: frequenza dei valori, dizionario); `Charts` (XChart) |
@@ -82,20 +81,23 @@ Gli output vanno sempre in `results/` (cartella fissa del repository).
 
 `trim` → Unicode NFKC → minuscolo → collasso degli spazi. Accenti e punteggiatura mantenuti.
 Valori nulli scartati: `""`, `-`, `–`, `—`, `n/a`, `na`, `null`, `none`, `?`.
-Versione e configurazione del normalizer sono scritte nei *commit user data* dell'indice e verificate
-all'apertura: se non coincidono con quelle in uso, errore (stessa normalizzazione per documenti e query).
+Il `Parser` restituisce i valori così come sono nel dataset (le statistiche li contano grezzi); la normalizzazione
+si applica con `Normalizer.normalizeAll` quando si indicizza una colonna e quando si prepara una query.
 
 ## 5. Schema dell'indice Lucene (un documento per colonna)
 
+Scritto da `ColumnIndexer` (pacchetto `index`). Per ogni `TableColumn` i valori vengono normalizzati con
+`Normalizer.normalizeAll`; le colonne che restano senza valori non vengono indicizzate (non possono avere overlap).
+
 | Campo | Tipo Lucene | Uso |
 |---|---|---|
-| `table_id` | `StringField`, stored | identifica la tabella; esclusione della tabella query |
-| `col_idx` | `StoredField` | indice della colonna |
+| `id` | `StringField`, memorizzato | `<tableId>:<indiceColonna>`: identifica la colonna (si può cercare per id) |
+| `table_id` | `StringField`, memorizzato | esclusione della tabella della query |
 | `header` | `StoredField` | mostrato nei risultati; similarità header (E5b) |
-| `context` | `StoredField` | `referenceContext` (pagina Wikipedia) |
-| `n_values` | `StoredField` | cardinalità dell'insieme |
-| `values` | `StringField` non stored, multivalore, `IndexOptions.DOCS` | un termine per valore distinto: dizionario + posting list di MergeList |
-| `values_stored` | `StoredField` (valori uniti da separatore) | ricostruire la query da (`table_id`, `col_idx`) senza rileggere il JSONL (D9) |
+| `page` | `StoredField` | titolo della pagina Wikipedia, mostrato nei risultati |
+| `values` | `StringField`, memorizzato, uno per valore distinto | indicizzato: dizionario + posting list di MergeList (solo presenza, niente frequenze); memorizzato: ricostruire la query dall'id della colonna senza rileggere il dataset (D9) |
+
+Un valore più lungo del limite di Lucene per un termine (32.766 byte) viene saltato.
 
 ## 6. MergeList (`MergeListSearcher`)
 
@@ -108,9 +110,12 @@ per ogni valore distinto v di Q:
             postings = termsEnum.postings(null, PostingsEnum.NONE)
             per ogni doc della posting list (saltando i cancellati, liveDocs):
                 set2count[docBase + doc] += 1      // lettura COMPLETA della posting list
-escludi i doc con table_id = tabella della query
-top-k con min-heap su (overlap desc, docId asc)
+escludi i doc con table_id = tabella della query   // trovati con una TermQuery su table_id
+ordina i candidati per (overlap desc, docId asc) e prendi i primi k
 ```
+
+La query si indica con l'id della colonna (`<tableId>:<indice>`): i suoi valori si rileggono dai campi memorizzati
+del documento, quindi non serve rileggere il dataset.
 
 Restituisce anche i contatori di costo: posting letti, valori trovati nel dizionario, candidati.
 Nessun pruning né early termination (è la definizione di MergeList).
@@ -141,10 +146,10 @@ Nessun pruning né early termination (è la definizione di MergeList).
 | Comando | Funzione | Stato |
 |---|---|---|
 | `check` | mostra i percorsi di `config.properties` e controlla che il dataset esista | fatto |
-| `index <nome> [n]` | indicizza le prime `n` tabelle (tutte se omesso) in `<index.dir>/<nome>`; es. `index full`, `index p10 55027` | F3 |
-| `stats` | statistiche lette dal dataset → `results/stats/` + grafici | F2 |
+| `index <nome> [n]` | indicizza le prime `n` tabelle (tutte se omesso) in `<index.dir>/<nome>`; es. `index full`, `index p10 55027`; riepilogo in `results/index/<nome>.csv` | fatto |
+| `stats [n]` | statistiche delle prime `n` tabelle (tutte se omesso) → `results/stats/` + grafici | fatto |
 | `index-stats <nome>` | frequenza dei valori letta dall'indice → `results/stats/` + grafici (dopo F3) | F2 |
-| `search <nome> <tableId> <colonna> [k]` | top-k con MergeList (k = 10 di default) | F4 |
+| `search <nome> <tableId> <colonna> [k]` | top-k con MergeList (k = 10 di default): overlap, pagina, header, tempo, costi | fatto |
 | `bench <e2\|e3\|e4>` | esperimenti di correttezza ed efficienza → `results/<esp>/` | F5–F6 |
 | `eval <e5a\|e5b>` | esperimenti di efficacia → `results/<esp>/` | F7 |
 | `demo <nome>` | loop interattivo: tabella + colonna → top-k con overlap, header, pagina, tempo | F8 |

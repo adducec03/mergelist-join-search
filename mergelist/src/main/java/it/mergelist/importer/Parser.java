@@ -22,7 +22,9 @@ public class Parser {
         JsonNode cells = table.path("cells");
 
         Map<Integer, String> headers = new HashMap<>();
-        Map<Integer, Set<String>> values = new TreeMap<>();
+        Map<Integer, Set<String>> values = new HashMap<>();
+        Map<Integer, Integer> cellCounts = new TreeMap<>(); // every non-header cell, also empty ones
+        Map<Integer, Integer> nullCounts = new HashMap<>();
 
         for (JsonNode cell : cells) {
             JsonNode coordinates = cell.path("Coordinates");
@@ -45,7 +47,13 @@ public class Parser {
                 headers.put(column, text);
             }
 
-            if (isHeader || text.isBlank()) {
+            if (isHeader) {
+                continue;
+            }
+
+            cellCounts.merge(column, 1, Integer::sum);
+            if (text.isBlank()) {
+                nullCounts.merge(column, 1, Integer::sum);
                 continue;
             }
 
@@ -57,14 +65,17 @@ public class Parser {
 
         List<TableColumn> result = new ArrayList<>();
 
-        for (Map.Entry<Integer, Set<String>> entry: values.entrySet()) {
+        // one TableColumn for every column with at least one non-header cell, also if all cells are empty
+        for (Map.Entry<Integer, Integer> entry : cellCounts.entrySet()) {
 
             int columnIndex = entry.getKey();
 
             String columnName = headers.getOrDefault(columnIndex, "column_" + columnIndex);
             String columnId = tableId + ":" + columnIndex;
 
-            result.add(new TableColumn(columnId,tableName,columnName,entry.getValue()));
+            result.add(new TableColumn(columnId, tableId, tableName, columnName,
+                    values.getOrDefault(columnIndex, Set.of()),
+                    entry.getValue(), nullCounts.getOrDefault(columnIndex, 0)));
         }
         return result;
     }

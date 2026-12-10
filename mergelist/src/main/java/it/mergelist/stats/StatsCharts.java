@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -55,7 +56,7 @@ public final class StatsCharts {
                 y.add(count.doubleValue());
             }
         });
-        boolean logX = !x.isEmpty() && x.get(x.size() - 1) / x.get(0) > 100;
+        boolean logX = !x.isEmpty() && Collections.max(x) / Collections.min(x) > 100;
         XYChart chart = new XYChartBuilder().width(WIDTH).height(HEIGHT)
                 .title(title).xAxisTitle(logX ? xTitle + " (scala log)" : xTitle)
                 .yAxisTitle(yTitle + " (scala log)").build();
