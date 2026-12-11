@@ -1,6 +1,8 @@
 package it.mergelist;
 
-import it.mergelist.eval.Experiments;
+import it.mergelist.eval.E2Correctness;
+import it.mergelist.eval.E3Efficiency;
+import it.mergelist.eval.E4Scalability;
 import it.mergelist.importer.Parser;
 import it.mergelist.index.ColumnIndexer;
 import it.mergelist.models.TableColumn;
@@ -178,7 +180,7 @@ public class Main {
         switch (experiment) {
             case "e2" -> {
                 // E2: 200 random columns of the 10% index, top-10, seed 42 (PLAN.md §8)
-                Experiments.E2Summary s = Experiments.e2(existingIndex(config, "p10"), Path.of("results/e2"),
+                E2Correctness.Summary s = E2Correctness.run(existingIndex(config, "p10"), Path.of("results/e2"),
                         200, 42, 10);
                 System.out.printf("E2: %d query, top-10 identici: %d, stessi overlap: %d%n",
                         s.queries(), s.identical(), s.sameOverlaps());
@@ -186,7 +188,7 @@ public class Main {
             }
             case "e3" -> {
                 // E3: 50 queries per band, seed 42, top-10; full index (MergeList, Lucene) and p10 (+ brute force)
-                List<String> summary = Experiments.e3(existingIndex(config, "full"), existingIndex(config, "p10"),
+                List<String> summary = E3Efficiency.run(existingIndex(config, "full"), existingIndex(config, "p10"),
                         Path.of("results/e3"), 50, 42, 10);
                 summary.forEach(System.out::println);
                 System.out.println("Scritti results/e3/measures.csv, summary.csv e i grafici PNG");
@@ -195,7 +197,7 @@ public class Main {
                 // E4: the same 200 queries (50 per band from p10, seed 42) on p10, p25, p50, full
                 List<String> indexes = List.of("p10", "p25", "p50", "full");
                 indexes.forEach(name -> existingIndex(config, name));
-                List<String> summary = Experiments.e4(config.indexDir, indexes, Path.of("results/index"),
+                List<String> summary = E4Scalability.run(config.indexDir, indexes, Path.of("results/index"),
                         Path.of("results/e4"), 50, 42, 10);
                 summary.forEach(System.out::println);
                 System.out.println("Scritti results/e4/measures.csv, summary.csv e i grafici PNG");
