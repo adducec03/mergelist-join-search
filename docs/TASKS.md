@@ -53,8 +53,8 @@
 - [ ] Costruire il dataset giocattolo in `data/toy/` (stesso formato JSONL) (~12 tabelle) con risultati attesi calcolati a mano
 - [ ] Test E1: top-k attesi, overlap 0, pareggi, duplicati nella query, normalizzazione, valori nulli, k > candidati, esclusione tabella della query
 - [ ] Test E1: MergeList == BruteForce == BooleanQuery sul giocattolo
-- [ ] E2: comando `bench`, MergeList vs brute force su 200 query casuali del 10% (seme 42); salvare esito in `results/e2/`
-- [ ] Report: schede E1 ed E2 in `docs/report/EXPERIMENTS.md`
+- [x] E2: comando `bench e2`, MergeList vs brute force su 200 query casuali del 10% (seme 42) → 200/200 identiche (`results/e2/`)
+- [ ] Report: schede E1 ed E2 in `docs/report/EXPERIMENTS.md` (E2 fatta; manca E1)
 
 ## F6 — Efficienza e scalabilità (E3, E4)
 - [ ] Campionamento query per fasce di cardinalità 1–10, 11–50, 51–200, >200 (50 per fascia, seme 42) → `results/queries.csv`

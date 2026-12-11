@@ -8,9 +8,9 @@
 
 | Voce | Valore |
 |---|---|
-| Macchina | _da compilare (modello, CPU, RAM, disco)_ |
-| Sistema operativo | macOS _versione_ |
-| JVM | OpenJDK _versione esatta (target Java 17), opzioni -Xmx_ |
+| Macchina | MacBook Pro (MacBookPro17,1), Apple M1, 8 GB RAM; dataset e indici su disco esterno USB (SANDISKCAR) |
+| Sistema operativo | macOS 26.6.2 |
+| JVM | OpenJDK 21.0.10 (codice compilato per Java 17), `-Xmx4g` |
 | Lucene | 9.12.1 (`mergelist/pom.xml`) |
 | Seme casuale | 42 |
 
@@ -20,6 +20,7 @@
 |---|---|
 | Overlap | `|Q ∩ X|`: numero di valori distinti normalizzati in comune tra colonna query Q e colonna X |
 | Coincidenza top-k | il top-k di MergeList ha la stessa sequenza di overlap del brute force (i pareggi possono cambiare l'id ma non l'overlap) |
+| Top-k identico | il top-k di MergeList e quello del brute force contengono le stesse colonne, nello stesso ordine, con gli stessi overlap (più forte della coincidenza: vale perché entrambi rompono i pareggi per docId crescente) |
 | Latenza | tempo di una query in ms (`System.nanoTime`), dopo il warm-up; riportate media, p50 (mediana), p95 |
 | Posting letti | `Σ` delle lunghezze delle posting list dei valori di Q presenti nel dizionario (costo di MergeList) |
 | Candidati | numero di colonne con overlap > 0 (dimensione di `set2count`) |
@@ -58,13 +59,28 @@
 - **Interpretazione:** _da compilare_
 
 ## E2 — Correttezza su dati reali
-- **Obiettivo:** confermare la correttezza su query reali.
-- **Ipotesi:** 100% delle query con top-10 coincidente con il brute force.
-- **Dati e parametri:** sottoinsieme 10%, 200 query casuali, k = 10, seme 42.
-- **Metriche:** % di query con top-k coincidente.
-- **Comando / commit / output:** _da compilare_ · `results/e2/`
-- **Risultati:** _da compilare_
-- **Interpretazione:** _da compilare_
+- **Obiettivo:** confermare che MergeList è corretto anche su query reali, non solo sui casi costruiti a mano.
+- **Ipotesi:** 100% delle query con top-10 coincidente con il brute force (l'oracolo).
+- **Dati e parametri:** indice `p10` (prime 55.027 tabelle, 234.545 colonne indicizzate); 200 colonne query estratte
+  a caso dall'indice (seme 42, senza ripetizioni); k = 10; la tabella della query è esclusa dai risultati.
+  Valori per query: da 1 a 108, mediana 6 (`results/e2/queries.csv`).
+- **Metriche:** coincidenza top-k (metrica ufficiale) e top-k identico; tempo medio per query, solo indicativo
+  (nessun warm-up: le misure di efficienza sono in E3).
+- **Comando / commit / output:** `java -Xmx4g -jar mergelist/target/mergelist.jar bench e2` · commit: _da compilare
+  dopo il commit_ · `results/e2/queries.csv` (una riga per query), `results/e2/summary.csv`
+- **Risultati:**
+
+  | Query | Coincidenza top-10 | Top-10 identico | Tempo medio MergeList | Tempo medio brute force |
+  |---|---|---|---|---|
+  | 200 | 200 (100%) | 200 (100%) | 9,9 ms | 66,0 ms |
+
+  Fonte: `results/e2/summary.csv`.
+- **Interpretazione:** l'ipotesi è confermata: su tutte le 200 query MergeList restituisce esattamente le stesse
+  colonne, nello stesso ordine e con gli stessi overlap del brute force, che calcola l'overlap con ogni colonna senza
+  usare l'indice. Insieme a E1 mostra che la lettura delle posting list, l'esclusione della tabella e l'ordinamento
+  sono corretti.
+- **Limiti / minacce alla validità:** query estratte da un solo indice (`p10`); le colonne con un solo valore (molto
+  frequenti) sono query facili; i tempi non sono misure di efficienza affidabili (vedi E3).
 
 ## E3 — Efficienza
 - **Obiettivo:** misurare il costo di indicizzazione e di query e confrontare MergeList con le baseline.

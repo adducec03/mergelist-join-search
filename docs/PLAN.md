@@ -155,7 +155,7 @@ Nessun pruning né early termination (è la definizione di MergeList).
 | `stats [n]` | statistiche delle prime `n` tabelle (tutte se omesso) → `results/stats/` + grafici | fatto |
 | `index-stats <nome>` | frequenza dei valori letta dall'indice → `results/stats/` + grafici (dopo F3) | F2 |
 | `search <nome> <tableId> <colonna> [k]` | top-k con MergeList (k = 10 di default): overlap, pagina, header, tempo, costi | fatto |
-| `bench <e2\|e3\|e4>` | esperimenti di correttezza ed efficienza → `results/<esp>/` | F5–F6 |
+| `bench <e2\|e3\|e4>` | esperimenti di correttezza ed efficienza → `results/<esp>/` (codice in `eval.Experiments`) | e2 fatto; e3, e4: F6 |
 | `eval <e5a\|e5b>` | esperimenti di efficacia → `results/<esp>/` | F7 |
 | `demo <nome>` | loop interattivo: tabella + colonna → top-k con overlap, header, pagina, tempo | F8 |
 
