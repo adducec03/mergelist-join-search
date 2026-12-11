@@ -191,7 +191,17 @@ public class Main {
                 summary.forEach(System.out::println);
                 System.out.println("Scritti results/e3/measures.csv, summary.csv e i grafici PNG");
             }
-            default -> throw new IllegalStateException("esperimento sconosciuto: '" + experiment + "' (disponibili: e2, e3)");
+            case "e4" -> {
+                // E4: the same 200 queries (50 per band from p10, seed 42) on p10, p25, p50, full
+                List<String> indexes = List.of("p10", "p25", "p50", "full");
+                indexes.forEach(name -> existingIndex(config, name));
+                List<String> summary = Experiments.e4(config.indexDir, indexes, Path.of("results/index"),
+                        Path.of("results/e4"), 50, 42, 10);
+                summary.forEach(System.out::println);
+                System.out.println("Scritti results/e4/measures.csv, summary.csv e i grafici PNG");
+            }
+            default -> throw new IllegalStateException("esperimento sconosciuto: '" + experiment
+                    + "' (disponibili: e2, e3, e4)");
         }
     }
 
@@ -242,6 +252,7 @@ public class Main {
         System.out.println("  index <nome> [n]   indicizza le prime n tabelle (tutte se omesso) in <index.dir>/<nome>");
         System.out.println("  bench e2           E2: MergeList vs brute force su 200 colonne casuali dell'indice p10 -> results/e2");
         System.out.println("  bench e3           E3: tempi di MergeList, Lucene (full, p10) e brute force (p10) -> results/e3");
+        System.out.println("  bench e4           E4: stesse 200 query su p10, p25, p50, full -> results/e4");
         System.out.println("  search <nome> <tableId> <colonna> [k]");
         System.out.println("                     top-k colonne (default 10) con piu' valori in comune con la colonna indicata;");
         System.out.println("                     tableId tra virgolette, es. \"http://dbpedia.org/resource/...&ref=4_2\"");

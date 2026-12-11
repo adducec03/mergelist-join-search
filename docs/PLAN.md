@@ -139,7 +139,7 @@ Nessun pruning né early termination (è la definizione di MergeList).
 | E1 | `data/toy/` (~12 tabelle JSONL scritte a mano) | test JUnit: top-k attesi calcolati a mano; casi limite: overlap 0, pareggi, duplicati, maiuscole/spazi, nulli, k > candidati, esclusione della tabella; MergeList == BruteForce == BooleanQuery |
 | E2 | sottoinsieme 10%, 200 query casuali (seme 42) | overlap del top-10 MergeList vs brute force → `results/e2/` |
 | E3 | indice completo e `p10`; query per fasce di cardinalità 1–10, 11–50, 51–200, >200 (50 per fascia, seme 42) | un metodo alla volta: una passata di riscaldamento su tutte le query, poi una passata misurata; latenza (media, p50, p95), posting letti, candidati; MergeList vs BooleanQuery (brute force solo su `p10`); indici su disco interno → `results/e3/` |
-| E4 | 10/25/50/100% (prime N tabelle del file) | tempo di indicizzazione, dimensione indice, n. termini, latenza media sulle stesse query → `results/e4/` |
+| E4 | `p10`, `p25`, `p50`, `full` (prime N tabelle del file) | tempo di indicizzazione e dimensione (da `results/index/`), valori distinti nel dizionario; latenza di MergeList e Lucene sulle stesse 200 query (50 per fascia, estratte da `p10`, seme 42), stesso protocollo di E3 → `results/e4/` |
 | E5a | 30 colonne query scelte a mano (entità + alcune numeriche) | `results/e5a/judgments.csv`, 3 giudici, decisione a maggioranza (rilevante = stessa entità e join utile); P@5, P@10, MAP; categorie di falsi positivi |
 | E5b | 500 query casuali (seme 42) | rilevante se Jaccard sui token degli header ≥ 0.5 (soglia fissata prima di vedere i risultati); P@5, P@10, MAP; concordanza con E5a sulle 30 query comuni → `results/e5b/` |
 
@@ -155,7 +155,7 @@ Nessun pruning né early termination (è la definizione di MergeList).
 | `stats [n]` | statistiche delle prime `n` tabelle (tutte se omesso) → `results/stats/` + grafici | fatto |
 | `index-stats <nome>` | frequenza dei valori letta dall'indice → `results/stats/` + grafici (dopo F3) | F2 |
 | `search <nome> <tableId> <colonna> [k]` | top-k con MergeList (k = 10 di default): overlap, pagina, header, tempo, costi | fatto |
-| `bench <e2\|e3\|e4>` | esperimenti di correttezza ed efficienza → `results/<esp>/` (codice in `eval.Experiments`) | e2, e3 fatti; e4: F6 |
+| `bench <e2\|e3\|e4>` | esperimenti di correttezza ed efficienza → `results/<esp>/` (codice in `eval.Experiments`) | e2, e3, e4 fatti |
 | `eval <e5a\|e5b>` | esperimenti di efficacia → `results/<esp>/` | F7 |
 | `demo <nome>` | loop interattivo: tabella + colonna → top-k con overlap, header, pagina, tempo | F8 |
 

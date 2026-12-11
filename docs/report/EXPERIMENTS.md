@@ -156,13 +156,58 @@
   10–25 volte tra un giro e l'altro: gli indici sono stati spostati sul disco interno.
 
 ## E4 — Scalabilità
-- **Obiettivo:** capire come crescono i costi con la dimensione del data lake.
-- **Ipotesi:** tempo e dimensione dell'indice ~ lineari nel numero di tabelle; latenza in crescita con la lunghezza delle posting list.
-- **Dati e parametri:** prime N tabelle: 10/25/50/100%; stesse query per tutte le taglie.
-- **Metriche:** tempo di indicizzazione, dimensione indice, n. termini, latenza media.
-- **Comando / commit / output:** _da compilare_ · `results/e4/`
-- **Risultati:** _da compilare_
-- **Interpretazione:** _da compilare_
+- **Obiettivo:** capire come crescono i costi di indicizzazione e di ricerca al crescere del data lake.
+- **Ipotesi:** tempo e dimensione dell'indice circa lineari nel numero di tabelle; il dizionario cresce meno che
+  linearmente (i valori nuovi diventano più rari); la latenza di MergeList cresce con la lunghezza delle posting list,
+  quindi circa linearmente; quella di Lucene meno, grazie al pruning.
+- **Dati e parametri:** quattro indici costruiti sulle prime N tabelle del dataset: `p10` (10%), `p25`, `p50`, `full`.
+  Le stesse 200 query per tutti gli indici: 50 colonne casuali per fascia (1–10, 11–50, 51–200, >200 valori), estratte
+  da `p10` con seme 42 (essendo prefissi, ogni colonna di `p10` è in tutti gli indici); k = 10; un metodo alla volta,
+  una passata di riscaldamento e una misurata (come E3). Indici su disco interno, dataset letto da disco USB.
+- **Metriche:** tempo di indicizzazione, dimensione dell'indice, numero di valori distinti nel dizionario; latenza
+  (media, p50, p95) di MergeList e Lucene; posting letti da MergeList.
+- **Comando / commit / output:** indici: `index p25 137568`, `index p50 275136` (più `p10` e `full` già costruiti) →
+  `results/index/*.csv`; esperimento: `java -Xmx4g -jar mergelist/target/mergelist.jar bench e4` (circa 15 s) ·
+  commit: _da compilare dopo il commit_ · `results/e4/measures.csv`, `results/e4/summary.csv`,
+  `results/e4/summary_run1.csv` (primo dei due giri), `results/e4/e4_indexing.png`, `results/e4/e4_latency.png`
+- **Risultati:**
+
+  Indicizzazione (`results/e4/summary.csv`, da `results/index/*.csv`):
+
+  | Indice | Tabelle | Colonne indicizzate | Tempo | Dimensione | Valori distinti |
+  |---|---|---|---|---|---|
+  | `p10` | 55.027 | 234.545 | 18 s | 88,5 MB | 1.694.985 |
+  | `p25` | 137.568 | 578.477 | 34 s | 181,3 MB | 3.055.210 |
+  | `p50` | 275.136 | 1.193.246 | 106 s | 370,5 MB | 5.573.350 |
+  | `full` | 550.271 | 2.342.919 | 206 s | 672,3 MB | 9.281.621 |
+
+  Latenza in ms delle stesse 200 query (`results/e4/summary.csv`):
+
+  | Indice | MergeList media | p50 | p95 | Posting letti (media) | Lucene media | p50 | p95 |
+  |---|---|---|---|---|---|---|---|
+  | `p10` | 0,78 | 0,42 | 2,19 | 3.754 | 0,77 | 0,39 | 2,38 |
+  | `p25` | 1,30 | 0,45 | 4,57 | 10.766 | 0,96 | 0,43 | 3,02 |
+  | `p50` | 2,43 | 0,73 | 9,23 | 21.863 | 1,38 | 0,61 | 4,53 |
+  | `full` | 4,74 | 1,17 | 16,55 | 41.695 | 1,84 | 0,76 | 6,51 |
+
+  In tutte le misure Lucene restituisce gli stessi top-10 di MergeList (200/200 per indice). Un secondo giro
+  (`summary_run1.csv`) dà latenze entro circa il 10–15%.
+- **Interpretazione:**
+  - **La dimensione dell'indice cresce linearmente** con le tabelle (`e4_indexing.png`); il tempo di indicizzazione
+    anche, con oscillazioni dovute alla lettura del dataset da disco USB.
+  - **Il dizionario cresce meno che linearmente:** con 10 volte le tabelle i valori distinti sono circa 5,5 volte;
+    molti valori (numeri, anni, nomi comuni) si ripetono tra tabelle.
+  - **Proprio per questo le posting list si allungano:** le stesse query leggono circa 11 volte più posting
+    sull'indice completo che su `p10`, e la latenza media di MergeList cresce di circa 6 volte, quasi in linea con
+    i posting letti (`e4_latency.png`).
+  - **Lucene cresce molto meno** (media circa 2,4 volte, p50 circa 2 volte): con il pruning non legge le posting list
+    per intero, quindi il loro allungamento pesa meno. Su `p10` i due metodi sono equivalenti; il distacco si apre al
+    crescere del data lake (stesso fenomeno di E3, vedi C1 in `CHALLENGES.md`).
+  - I valori assoluti sull'indice completo sono più bassi che in E3 perché qui le query vengono da `p10` e non
+    dall'intero dataset.
+- **Limiti / minacce alla validità:** quattro punti di misura; indici costruiti sulle prime N tabelle del file e non
+  su campioni casuali (le tabelle vicine nel file vengono spesso dalle stesse pagine); il tempo di indicizzazione
+  dipende dalla velocità del disco USB e varia da un giro all'altro; una sola macchina.
 
 ## E5a — Efficacia (giudizio manuale)
 - **Obiettivo:** stabilire se le colonne con overlap alto danno join sensati.

@@ -61,10 +61,10 @@
 - [x] Harness `bench e3`: un metodo alla volta, una passata di riscaldamento, latenze (media, p50, p95), posting letti, candidati
 - [x] E3: MergeList vs BooleanQuery sull'indice completo e su `p10`; brute force solo su `p10` → `results/e3/` (due giri, misure stabili)
 - [x] Correzione emersa da E3: esclusione della tabella in MergeList letta dalla posting list di `table_id` (prima ~44 ms fissi a query); E2 rigenerato
-- [ ] E4: indicizzazione e query su 10/25/50/100% → `results/e4/`
+- [x] E4: indici `p25` e `p50` costruiti; `bench e4` con le stesse 200 query su 10/25/50/100% → `results/e4/` (due giri, misure stabili)
 - [x] Grafici E3: `results/e3/latency_vs_query_size.png`, `results/e3/mergelist_latency_vs_postings.png`
-- [ ] Grafici E4 (scalabilità)
-- [ ] Report: schede E3 ed E4 in `EXPERIMENTS.md` (E3 fatta; manca E4); aggiornare `CHALLENGES.md` (C1 aggiornata con i dati di E3)
+- [x] Grafici E4: `results/e4/e4_indexing.png`, `results/e4/e4_latency.png`
+- [x] Report: schede E3 ed E4 in `EXPERIMENTS.md`; `CHALLENGES.md` (C1 aggiornata con i dati di E3)
 
 ## F7 — Efficacia (E5a manuale, E5b automatica)
 - [ ] Scrivere i criteri di rilevanza **prima** di guardare i risultati

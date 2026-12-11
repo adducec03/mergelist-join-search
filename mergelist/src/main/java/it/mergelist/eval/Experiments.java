@@ -17,6 +17,9 @@ import java.util.Map;
 import java.util.Random;
 import java.util.TreeMap;
 import org.apache.lucene.index.DirectoryReader;
+import org.apache.lucene.index.MultiTerms;
+import org.apache.lucene.index.Terms;
+import org.apache.lucene.index.TermsEnum;
 import org.apache.lucene.index.StoredFields;
 import org.apache.lucene.store.FSDirectory;
 import org.knowm.xchart.BitmapEncoder;
@@ -284,6 +287,105 @@ public final class Experiments {
         chart.getStyler().setXAxisLogarithmic(true);
         chart.getStyler().setYAxisLogarithmic(true);
         return chart;
+    }
+
+    // ------------------------------------------------------------------ E4
+
+    /**
+     * E4 — scalability. The same queries (perBand per band, drawn from the smallest index; the indexes are built on the
+     * first N tables, so every query column is in all of them) are run on growing indexes. For every index: indexing
+     * time and size (from results/index/<name>.csv), number of distinct values, latency of MergeList and Lucene.
+     * Writes measures.csv, summary.csv and two charts into outDir.
+     *
+     * @param indexes names of the indexes, from the smallest to the largest (e.g. p10, p25, p50, full)
+     */
+    public static List<String> e4(Path indexDir, List<String> indexes, Path indexCsvDir, Path outDir, int perBand,
+                                  long seed, int k) throws IOException {
+        List<Query> queries = queriesByBand(indexDir.resolve(indexes.get(0)), perBand, seed);
+        List<Measure> measures = new ArrayList<>();
+        List<String> summary = new ArrayList<>(List.of("index,tables,columns_indexed,index_seconds,size_mb,"
+                + "distinct_values,method,queries,mean_ms,p50_ms,p95_ms,mean_postings_read,mean_candidates,"
+                + "same_as_mergelist"));
+        for (String name : indexes) {
+            Path dir = indexDir.resolve(name);
+            List<Measure> forIndex = measure(name, dir, queries, k, false);
+            measures.addAll(forIndex);
+            // tables,columns_read,columns_indexed,seconds,size_mb from the index command
+            String[] built = Files.readAllLines(indexCsvDir.resolve(name + ".csv")).get(1).split(",");
+            String prefix = String.join(",", name, built[1], built[3], built[4], built[5],
+                    String.valueOf(distinctValues(dir)));
+            for (String method : List.of("mergelist", "lucene")) {
+                List<Measure> ms = forIndex.stream().filter(m -> m.method().equals(method)).toList();
+                List<Double> times = ms.stream().map(Measure::ms).sorted().toList();
+                boolean hasCosts = method.equals("mergelist");
+                summary.add(String.join(",", prefix, method, String.valueOf(ms.size()),
+                        format(times.stream().mapToDouble(Double::doubleValue).average().orElse(0)),
+                        format(percentile(times, 50)), format(percentile(times, 95)),
+                        hasCosts ? format(ms.stream().mapToLong(Measure::postingsRead).average().orElse(0)) : "",
+                        hasCosts ? format(ms.stream().mapToInt(Measure::candidates).average().orElse(0)) : "",
+                        String.valueOf(ms.stream().filter(Measure::sameAsMergeList).count())));
+            }
+        }
+
+        Files.createDirectories(outDir);
+        List<String> rows = new ArrayList<>(List.of(
+                "index,band,query_id,query_values,method,ms,postings_read,candidates,same_as_mergelist"));
+        for (Measure m : measures) {
+            rows.add(String.join(",", m.index(), m.query().band(), csv(m.query().id()),
+                    String.valueOf(m.query().values()), m.method(), format(m.ms()),
+                    m.postingsRead() < 0 ? "" : String.valueOf(m.postingsRead()),
+                    m.candidates() < 0 ? "" : String.valueOf(m.candidates()), String.valueOf(m.sameAsMergeList())));
+        }
+        Files.write(outDir.resolve("measures.csv"), rows);
+        Files.write(outDir.resolve("summary.csv"), summary);
+        e4Charts(summary, outDir);
+        return summary;
+    }
+
+    /** Number of distinct values (terms of the field "values") in the whole index. */
+    static long distinctValues(Path indexDir) throws IOException {
+        try (DirectoryReader reader = DirectoryReader.open(FSDirectory.open(indexDir))) {
+            Terms terms = MultiTerms.getTerms(reader, ColumnIndexer.VALUES);
+            if (terms == null) {
+                return 0;
+            }
+            long count = 0;
+            TermsEnum it = terms.iterator();
+            while (it.next() != null) {
+                count++;
+            }
+            return count;
+        }
+    }
+
+    /** e4_indexing.png (time and size vs tables) and e4_latency.png (mean and p50 latency vs tables). */
+    private static void e4Charts(List<String> summary, Path outDir) throws IOException {
+        System.setProperty("java.awt.headless", "true");
+        List<Double> tables = new ArrayList<>();
+        List<Double> seconds = new ArrayList<>();
+        List<Double> sizeMb = new ArrayList<>();
+        Map<String, List<Double>> latency = new TreeMap<>();
+        for (String row : summary.subList(1, summary.size())) {
+            String[] f = row.split(",");
+            String method = f[6];
+            if (method.equals("mergelist")) {
+                tables.add(Double.parseDouble(f[1]));
+                seconds.add(Double.parseDouble(f[3]));
+                sizeMb.add(Double.parseDouble(f[4]));
+            }
+            latency.computeIfAbsent(method + " media", m -> new ArrayList<>()).add(Double.parseDouble(f[8]));
+            latency.computeIfAbsent(method + " p50", m -> new ArrayList<>()).add(Double.parseDouble(f[9]));
+        }
+        XYChart indexing = new XYChartBuilder().width(900).height(600).title("Costo di indicizzazione")
+                .xAxisTitle("tabelle indicizzate").yAxisTitle("secondi / MB").build();
+        indexing.addSeries("tempo (s)", tables, seconds);
+        indexing.addSeries("dimensione (MB)", tables, sizeMb);
+        BitmapEncoder.saveBitmap(indexing, outDir.resolve("e4_indexing").toString(), BitmapFormat.PNG);
+
+        XYChart chart = new XYChartBuilder().width(900).height(600).title("Latenza delle stesse 200 query")
+                .xAxisTitle("tabelle indicizzate").yAxisTitle("ms").build();
+        latency.forEach((name, values) -> chart.addSeries(name, tables, values));
+        BitmapEncoder.saveBitmap(chart, outDir.resolve("e4_latency").toString(), BitmapFormat.PNG);
     }
 
     /** n distinct column ids drawn at random (fixed seed) from the index. */
