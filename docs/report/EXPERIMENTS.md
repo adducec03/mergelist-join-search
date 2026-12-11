@@ -211,12 +211,35 @@
 
 ## E5a — Efficacia (giudizio manuale)
 - **Obiettivo:** stabilire se le colonne con overlap alto danno join sensati.
+- **Ipotesi:** buona precisione sulle colonne testuali di entità; bassa sulle colonne numeriche e di date, dove
+  l'overlap nasce da valori comuni (anni, numeri piccoli) e non da entità condivise.
 - **Criterio di rilevanza:** le due colonne denotano lo stesso tipo di entità e il join aggiunge attributi utili alla tabella query (fissato prima di vedere i risultati).
-- **Dati e parametri:** 30 colonne query scelte a mano (criterio di scelta: _da compilare_), top-10, 3 giudici, decisione a maggioranza.
-- **Metriche:** P@5, P@10, MAP; distribuzione delle categorie di falsi positivi.
-- **Comando / commit / output:** _da compilare_ · `results/e5a/judgments.csv`
-- **Risultati:** _da compilare_
+- **Dati e parametri:** indice `full`, top-10 di MergeList (tabella della query esclusa), 3 giudici, decisione a maggioranza
+  (rilevante se almeno 2 giudici su 3 scrivono 1).
+- **Criterio di scelta delle 30 query (fissato prima di vedere i risultati):** colonne visitate in ordine casuale
+  (seme 42); si prendono le prime **20 testuali** e le prime **10 numeriche o di date** (tipo come in `DatasetStats`:
+  tipo più frequente tra i valori) con **almeno 5 valori distinti** e **almeno un risultato**, al massimo una colonna
+  per tabella. Le testuali sono l'approssimazione delle "colonne di entità".
+- **Categorie di falso positivo** (colonna `categoria_fp`, decisa insieme per i risultati con maggioranza 0):
+
+  | Codice | Categoria | Esempio |
+  |---|---|---|
+  | N | valori in comune numerici, anni o date | anni `1970 … 1980` in tabelle di argomenti diversi |
+  | G | valori generici, di formato o di servizio | `majority`, `swing`, `conservative`, punteggi `1–0` |
+  | E | stesso valore ma tipo di entità diverso | `fort calgary` come area ricreativa e come sede di concerto |
+  | D | stessa entità ma il join non aggiunge nulla (tabella duplicata o quasi) | la stessa lista copiata in due pagine |
+  | A | altro (annotare il motivo nelle note del gruppo) | |
+
+- **Metriche:** P@5, P@10, MAP (anche separate per query testuali e numeriche/date); quota di risultati con giudizio
+  unanime; distribuzione delle categorie di falsi positivi. Posizioni mancanti di un top-10 più corto = non rilevanti.
+- **Comando:** `java -jar mergelist/target/mergelist.jar eval e5a-prepare` (una volta: crea `results/e5a/judgments.csv`,
+  300 risultati; non sovrascrive un file esistente), poi, a giudizi compilati, `java -jar mergelist/target/mergelist.jar eval e5a`.
+- **Commit:** _da compilare dopo il commit_
+- **Output:** `results/e5a/judgments.csv` (giudizi), `per_query.csv`, `summary.csv`, `fp_categories.csv`; istruzioni per i giudici in `results/e5a/README.md`.
+- **Risultati:** _da compilare dopo i giudizi_
 - **Interpretazione:** _da compilare_
+- **Limiti:** 30 query sono poche (risultati indicativi); "testuale" approssima "colonna di entità"; i giudici
+  sono i membri del gruppo, che conoscono il sistema.
 
 ## E5b — Efficacia (metrica automatica)
 - **Obiettivo:** stimare l'efficacia su un campione ampio senza giudizio manuale.

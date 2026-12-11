@@ -94,7 +94,7 @@ public class DatasetStats {
     }
 
     /** NUMERIC, DATE or TEXT: the most frequent kind among the values (ties: TEXT, then NUMERIC). */
-    static ColumnType typeOf(Set<String> values) {
+    public static ColumnType typeOf(Set<String> values) {
         if (values.isEmpty()) {
             return ColumnType.EMPTY;
         }

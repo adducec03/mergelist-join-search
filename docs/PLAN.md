@@ -37,7 +37,7 @@ Struttura indicativa: le classi si creano solo quando servono a un task.
 | `index` | `ColumnIndexer`, `IndexFields`, `ColumnLookup` (valori di una colonna dato `table_id` + `col_idx`) |
 | `search` | interfaccia `JoinSearcher`; `MergeListSearcher`, `BruteForceSearcher`, `LuceneBooleanSearcher` |
 | `stats` | `DatasetStats` (lettura del dataset: tabelle, righe, colonne, nulli, valori distinti, tipi di colonna); `IndexStats` (dall'indice: frequenza dei valori, dizionario); `Charts` (XChart) |
-| `eval` | un esperimento per classe: `E2Correctness`, `E3Efficiency`, `E4Scalability`; `Measurements`: ciò che hanno in comune (scelta delle query, misura dei tempi un metodo alla volta, percentili, CSV) |
+| `eval` | un esperimento per classe: `E2Correctness`, `E3Efficiency`, `E4Scalability`, `E5aEffectiveness`; `Measurements`: ciò che hanno in comune (scelta delle query, misura dei tempi un metodo alla volta, percentili, CSV) |
 
 ### Cartelle
 
@@ -156,7 +156,7 @@ Nessun pruning né early termination (è la definizione di MergeList).
 | `index-stats [nome]` | frequenza dei valori letta dall'indice (default `full`; classe `stats.IndexStats`) → `results/stats/values_summary.csv`, `posting_length_distribution.csv`, `top_values.csv` + `results/figures/posting_length_hist.png` | fatto |
 | `search <nome> <tableId> <colonna> [k]` | top-k con MergeList (k = 10 di default): overlap, pagina, header, tempo, costi | fatto |
 | `bench <e2\|e3\|e4>` | esperimenti di correttezza ed efficienza → `results/<esp>/` (codice in `eval`, una classe per esperimento) | e2, e3, e4 fatti |
-| `eval <e5a\|e5b>` | esperimenti di efficacia → `results/<esp>/` | F7 |
+| `eval <e5a-prepare\|e5a\|e5b>` | efficacia: `e5a-prepare` sceglie le query e scrive il foglio dei giudizi, `e5a` calcola le metriche dal foglio compilato (classe `eval.E5aEffectiveness`) → `results/e5a/` | e5a fatto, e5b F7 |
 | `demo <nome>` | loop interattivo: tabella + colonna → top-k con overlap, header, pagina, tempo | F8 |
 
 I sottoinsiemi per E2 ed E4 non sono file separati: sono indici costruiti sulle prime `n` tabelle (`index p10 55027`).

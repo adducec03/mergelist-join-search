@@ -68,11 +68,11 @@
 - [x] Report: schede E3 ed E4 in `EXPERIMENTS.md`; `CHALLENGES.md` (C1 aggiornata con i dati di E3)
 
 ## F7 — Efficacia (E5a manuale, E5b automatica)
-- [ ] Scrivere i criteri di rilevanza **prima** di guardare i risultati
-- [ ] Scegliere 30 colonne query (entità + alcune numeriche) e salvarle
-- [ ] Generare i top-10 e il foglio di giudizio (`results/e5a/judgments.csv`)
+- [x] Scrivere i criteri di rilevanza **prima** di guardare i risultati (scheda E5a: rilevanza, scelta delle query, categorie di falso positivo N/G/E/D/A)
+- [x] Scegliere 30 colonne query: 20 testuali + 10 numeriche/date, ≥ 5 valori, ≥ 1 risultato, una per tabella, seme 42 (`E5aEffectiveness.prepare`)
+- [x] Generare i top-10 e il foglio di giudizio (`eval e5a-prepare` → `results/e5a/judgments.csv`, 300 righe; istruzioni in `results/e5a/README.md`)
 - [ ] E5a: giudizio dei 3 membri, decisione a maggioranza
-- [ ] E5a: comando `eval`, calcolare P@5, P@10, MAP; classificare i falsi positivi (numeri, anni, categorie…)
+- [ ] E5a: comando `eval e5a` (fatto e testato, `E5aEffectivenessTest`): da lanciare a giudizi compilati → P@5, P@10, MAP, categorie dei falsi positivi
 - [ ] E5b: fissare la regola prima di vedere i risultati (Jaccard sui token degli header ≥ 0.5)
 - [ ] E5b: campione ampio (500 query, seme 42) → P@5, P@10, MAP in `results/e5b/`
 - [ ] Confronto E5a vs E5b: concordanza sulle 30 query comuni

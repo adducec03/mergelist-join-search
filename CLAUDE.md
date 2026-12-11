@@ -87,6 +87,8 @@ java -Xmx4g -jar mergelist/target/mergelist.jar bench e2   # E2: MergeList vs br
 java -Xmx4g -jar mergelist/target/mergelist.jar bench e3   # E3: tempi MergeList / Lucene / brute force (~7 min) → results/e3
 java -Xmx4g -jar mergelist/target/mergelist.jar index p25 137568   # indici per E4 (anche p50 275136)
 java -Xmx4g -jar mergelist/target/mergelist.jar bench e4   # E4: stesse 200 query su p10, p25, p50, full → results/e4
+java -jar mergelist/target/mergelist.jar eval e5a-prepare   # E5a: 30 query → results/e5a/judgments.csv (non sovrascrive)
+java -jar mergelist/target/mergelist.jar eval e5a           # E5a: metriche dai giudizi compilati → results/e5a
 # Per misure di tempo affidabili: indici su disco interno (index.dir) e app pesanti chiuse.
 ```
 

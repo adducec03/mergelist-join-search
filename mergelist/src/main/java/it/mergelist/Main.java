@@ -3,6 +3,7 @@ package it.mergelist;
 import it.mergelist.eval.E2Correctness;
 import it.mergelist.eval.E3Efficiency;
 import it.mergelist.eval.E4Scalability;
+import it.mergelist.eval.E5aEffectiveness;
 import it.mergelist.importer.Parser;
 import it.mergelist.index.ColumnIndexer;
 import it.mergelist.models.TableColumn;
@@ -47,6 +48,7 @@ public class Main {
                     index(config, args[1], args.length > 2 ? Long.parseLong(args[2]) : Long.MAX_VALUE);
                 }
                 case "index-stats" -> indexStats(config, args.length > 1 ? args[1] : "full");
+                case "eval" -> eval(config, args.length > 1 ? args[1] : "");
                 case "bench" -> bench(config, args.length > 1 ? args[1] : "");
                 case "search" -> {
                     if (args.length < 4) {
@@ -249,6 +251,29 @@ public class Main {
         }
     }
 
+    /** Effectiveness experiments (E5a in two steps: prepare the judgments file, then compute the metrics). */
+    private static void eval(Config config, String step) throws IOException {
+        Path judgments = Path.of("results/e5a/judgments.csv");
+        switch (step) {
+            case "e5a-prepare" -> {
+                // E5a: 20 text + 10 numeric/date columns of the full index, >= 5 values, seed 42, top-10
+                int rows = E5aEffectiveness.prepare(existingIndex(config, "full"), judgments, 20, 10, 5, 42, 10);
+                System.out.println("Scritto " + judgments + ": " + rows + " risultati da giudicare (30 query)");
+            }
+            case "e5a" -> {
+                if (!Files.isRegularFile(judgments)) {
+                    throw new IllegalStateException("manca " + judgments + " (generalo con: eval e5a-prepare)");
+                }
+                for (E5aEffectiveness.Summary s : E5aEffectiveness.evaluate(judgments, Path.of("results/e5a"), 10)) {
+                    System.out.printf(java.util.Locale.ROOT, "E5a %-16s query: %2d  P@5 %.3f  P@10 %.3f  MAP %.3f%n",
+                            s.group(), s.queries(), s.p5(), s.p10(), s.map());
+                }
+                System.out.println("Scritti results/e5a/per_query.csv, summary.csv, fp_categories.csv");
+            }
+            default -> throw new IllegalStateException("uso: eval e5a-prepare | eval e5a");
+        }
+    }
+
     /** Folder of the index name; fails if it has not been built (Lucene would create an empty folder). */
     private static Path existingIndex(Config config, String name) {
         Path dir = config.indexDir.resolve(name);
@@ -298,6 +323,8 @@ public class Main {
         System.out.println("  bench e2           E2: MergeList vs brute force su 200 colonne casuali dell'indice p10 -> results/e2");
         System.out.println("  bench e3           E3: tempi di MergeList, Lucene (full, p10) e brute force (p10) -> results/e3");
         System.out.println("  bench e4           E4: stesse 200 query su p10, p25, p50, full -> results/e4");
+        System.out.println("  eval e5a-prepare   E5a: sceglie 30 query (indice full) e scrive results/e5a/judgments.csv da giudicare");
+        System.out.println("  eval e5a           E5a: legge i giudizi compilati e calcola P@5, P@10, MAP -> results/e5a");
         System.out.println("  search <nome> <tableId> <colonna> [k]");
         System.out.println("                     top-k colonne (default 10) con piu' valori in comune con la colonna indicata;");
         System.out.println("                     tableId tra virgolette, es. \"http://dbpedia.org/resource/...&ref=4_2\"");
