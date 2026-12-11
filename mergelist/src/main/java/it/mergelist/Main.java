@@ -1,5 +1,8 @@
 package it.mergelist;
 
+import it.mergelist.eval.E2Correctness;
+import it.mergelist.eval.E3Efficiency;
+import it.mergelist.eval.E4Scalability;
 import it.mergelist.importer.Parser;
 import it.mergelist.index.ColumnIndexer;
 import it.mergelist.models.TableColumn;
@@ -39,6 +42,7 @@ public class Main {
                     }
                     index(config, args[1], args.length > 2 ? Long.parseLong(args[2]) : Long.MAX_VALUE);
                 }
+                case "bench" -> bench(config, args.length > 1 ? args[1] : "");
                 case "search" -> {
                     if (args.length < 4) {
                         throw new IllegalStateException("uso: search <nome> <tableId> <colonna> [k]");
@@ -171,6 +175,38 @@ public class Main {
         return lines - badLines;
     }
 
+    /** Runs an experiment of docs/report/EXPERIMENTS.md; results in results/<experiment>. */
+    private static void bench(Config config, String experiment) throws IOException {
+        switch (experiment) {
+            case "e2" -> {
+                // E2: 200 random columns of the 10% index, top-10, seed 42 (PLAN.md §8)
+                E2Correctness.Summary s = E2Correctness.run(existingIndex(config, "p10"), Path.of("results/e2"),
+                        200, 42, 10);
+                System.out.printf("E2: %d query, top-10 identici: %d, stessi overlap: %d%n",
+                        s.queries(), s.identical(), s.sameOverlaps());
+                System.out.println("Scritti results/e2/queries.csv e results/e2/summary.csv");
+            }
+            case "e3" -> {
+                // E3: 50 queries per band, seed 42, top-10; full index (MergeList, Lucene) and p10 (+ brute force)
+                List<String> summary = E3Efficiency.run(existingIndex(config, "full"), existingIndex(config, "p10"),
+                        Path.of("results/e3"), 50, 42, 10);
+                summary.forEach(System.out::println);
+                System.out.println("Scritti results/e3/measures.csv, summary.csv e i grafici PNG");
+            }
+            case "e4" -> {
+                // E4: the same 200 queries (50 per band from p10, seed 42) on p10, p25, p50, full
+                List<String> indexes = List.of("p10", "p25", "p50", "full");
+                indexes.forEach(name -> existingIndex(config, name));
+                List<String> summary = E4Scalability.run(config.indexDir, indexes, Path.of("results/index"),
+                        Path.of("results/e4"), 50, 42, 10);
+                summary.forEach(System.out::println);
+                System.out.println("Scritti results/e4/measures.csv, summary.csv e i grafici PNG");
+            }
+            default -> throw new IllegalStateException("esperimento sconosciuto: '" + experiment
+                    + "' (disponibili: e2, e3, e4)");
+        }
+    }
+
     /** Folder of the index name; fails if it has not been built (Lucene would create an empty folder). */
     private static Path existingIndex(Config config, String name) {
         Path dir = config.indexDir.resolve(name);
@@ -216,6 +252,9 @@ public class Main {
         System.out.println("  check              mostra i percorsi di config.properties e controlla che il dataset esista");
         System.out.println("  stats [n]          statistiche delle prime n tabelle (tutte se omesso) -> results/stats, results/figures");
         System.out.println("  index <nome> [n]   indicizza le prime n tabelle (tutte se omesso) in <index.dir>/<nome>");
+        System.out.println("  bench e2           E2: MergeList vs brute force su 200 colonne casuali dell'indice p10 -> results/e2");
+        System.out.println("  bench e3           E3: tempi di MergeList, Lucene (full, p10) e brute force (p10) -> results/e3");
+        System.out.println("  bench e4           E4: stesse 200 query su p10, p25, p50, full -> results/e4");
         System.out.println("  search <nome> <tableId> <colonna> [k]");
         System.out.println("                     top-k colonne (default 10) con piu' valori in comune con la colonna indicata;");
         System.out.println("                     tableId tra virgolette, es. \"http://dbpedia.org/resource/...&ref=4_2\"");

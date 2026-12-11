@@ -8,9 +8,9 @@
 
 | Voce | Valore |
 |---|---|
-| Macchina | _da compilare (modello, CPU, RAM, disco)_ |
-| Sistema operativo | macOS _versione_ |
-| JVM | OpenJDK _versione esatta (target Java 17), opzioni -Xmx_ |
+| Macchina | MacBook Pro (MacBookPro17,1), Apple M1, 8 GB RAM; dataset e indici su disco esterno USB (SANDISKCAR) |
+| Sistema operativo | macOS 26.6.2 |
+| JVM | OpenJDK 21.0.10 (codice compilato per Java 17), `-Xmx4g` |
 | Lucene | 9.12.1 (`mergelist/pom.xml`) |
 | Seme casuale | 42 |
 
@@ -20,6 +20,7 @@
 |---|---|
 | Overlap | `|Q ∩ X|`: numero di valori distinti normalizzati in comune tra colonna query Q e colonna X |
 | Coincidenza top-k | il top-k di MergeList ha la stessa sequenza di overlap del brute force (i pareggi possono cambiare l'id ma non l'overlap) |
+| Top-k identico | il top-k di MergeList e quello del brute force contengono le stesse colonne, nello stesso ordine, con gli stessi overlap (più forte della coincidenza: vale perché entrambi rompono i pareggi per docId crescente) |
 | Latenza | tempo di una query in ms (`System.nanoTime`), dopo il warm-up; riportate media, p50 (mediana), p95 |
 | Posting letti | `Σ` delle lunghezze delle posting list dei valori di Q presenti nel dizionario (costo di MergeList) |
 | Candidati | numero di colonne con overlap > 0 (dimensione di `set2count`) |
@@ -58,31 +59,155 @@
 - **Interpretazione:** _da compilare_
 
 ## E2 — Correttezza su dati reali
-- **Obiettivo:** confermare la correttezza su query reali.
-- **Ipotesi:** 100% delle query con top-10 coincidente con il brute force.
-- **Dati e parametri:** sottoinsieme 10%, 200 query casuali, k = 10, seme 42.
-- **Metriche:** % di query con top-k coincidente.
-- **Comando / commit / output:** _da compilare_ · `results/e2/`
-- **Risultati:** _da compilare_
-- **Interpretazione:** _da compilare_
+- **Obiettivo:** confermare che MergeList è corretto anche su query reali, non solo sui casi costruiti a mano.
+- **Ipotesi:** 100% delle query con top-10 coincidente con il brute force (l'oracolo).
+- **Dati e parametri:** indice `p10` (prime 55.027 tabelle, 234.545 colonne indicizzate); 200 colonne query estratte
+  a caso dall'indice (seme 42, senza ripetizioni); k = 10; la tabella della query è esclusa dai risultati.
+  Valori per query: da 1 a 108, mediana 6 (`results/e2/queries.csv`).
+- **Metriche:** coincidenza top-k (metrica ufficiale) e top-k identico; tempo medio per query, solo indicativo
+  (nessun warm-up: le misure di efficienza sono in E3).
+- **Comando / commit / output:** `java -Xmx4g -jar mergelist/target/mergelist.jar bench e2` · commit: _da compilare
+  dopo il commit_ · `results/e2/queries.csv` (una riga per query), `results/e2/summary.csv`
+- **Risultati:**
+
+  | Query | Coincidenza top-10 | Top-10 identico | Tempo medio MergeList | Tempo medio brute force |
+  |---|---|---|---|---|
+  | 200 | 200 (100%) | 200 (100%) | 6,4 ms | 71,6 ms |
+
+  Fonte: `results/e2/summary.csv`.
+- **Interpretazione:** l'ipotesi è confermata: su tutte le 200 query MergeList restituisce esattamente le stesse
+  colonne, nello stesso ordine e con gli stessi overlap del brute force, che calcola l'overlap con ogni colonna senza
+  usare l'indice. Insieme a E1 mostra che la lettura delle posting list, l'esclusione della tabella e l'ordinamento
+  sono corretti.
+- **Limiti / minacce alla validità:** query estratte da un solo indice (`p10`); le colonne con un solo valore (molto
+  frequenti) sono query facili; i tempi non sono misure di efficienza affidabili: niente riscaldamento e i due metodi
+  sono alternati, quindi il brute force rallenta anche MergeList (vedi E3, dove i metodi sono misurati separatamente).
+  Risultati rigenerati l'11/12 dopo la correzione dell'esclusione della tabella in MergeList (vedi E3).
 
 ## E3 — Efficienza
-- **Obiettivo:** misurare il costo di indicizzazione e di query e confrontare MergeList con le baseline.
-- **Ipotesi:** latenza di MergeList ~ lineare nei posting letti; BooleanQuery confrontabile; brute force di ordini di grandezza più lento.
-- **Dati e parametri:** indice completo; 50 query per fascia di cardinalità (1–10, 11–50, 51–200, >200); 5 run di warm-up; k = 10; brute force solo sul 10%.
-- **Metriche:** tempo di indicizzazione, dimensione indice, latenza (media, p50, p95), posting letti, candidati.
-- **Comando / commit / output:** _da compilare_ · `results/e3/`
-- **Risultati:** _da compilare_ (grafici: latenza vs |Q|, latenza vs posting letti)
-- **Interpretazione:** _da compilare_
+- **Obiettivo:** misurare il costo di indicizzazione e di query e confrontare MergeList con le due baseline
+  (BooleanQuery di Lucene, brute force).
+- **Ipotesi:** la latenza di MergeList cresce con i posting letti (costo Σ L(fᵢ) della teoria); la BooleanQuery è più
+  veloce perché usa il pruning dei top-k; il brute force è di ordini di grandezza più lento.
+- **Dati e parametri:**
+  - indice completo (2.342.919 colonne): MergeList e Lucene; indice `p10` (234.545 colonne): MergeList, Lucene e
+    brute force (sul completo il brute force non entra in memoria con 8 GB di RAM);
+  - query: per ogni indice, 50 colonne casuali (seme 42) per ciascuna fascia di numero di valori: 1–10, 11–50, 51–200,
+    >200; k = 10; la tabella della query è esclusa;
+  - protocollo: un metodo alla volta; per ogni metodo una passata di riscaldamento su tutte le query, poi una passata
+    misurata (ogni query una volta). Indici su disco interno.
+- **Metriche:** latenza (media, p50, p95), posting letti e candidati (solo MergeList), coincidenza dei risultati con
+  MergeList; tempo di indicizzazione e dimensione dell'indice.
+- **Comando / commit / output:** `java -Xmx4g -jar mergelist/target/mergelist.jar bench e3` (circa 7 min) · commit:
+  _da compilare dopo il commit_ · `results/e3/measures.csv` (una riga per query e metodo), `results/e3/summary.csv`,
+  `results/e3/summary_run1.csv` (primo dei due giri), `results/e3/latency_vs_query_size.png`,
+  `results/e3/mergelist_latency_vs_postings.png`
+- **Risultati:**
+
+  Indicizzazione (`results/index/p10.csv`, `results/index/full.csv`):
+
+  | Indice | Tabelle | Colonne indicizzate | Tempo | Dimensione |
+  |---|---|---|---|---|
+  | `p10` | 55.027 | 234.545 | 18 s | 88,5 MB |
+  | `full` | 550.271 | 2.342.919 | 206 s | 672,3 MB |
+
+  Latenza in ms, tutte le 200 query (`results/e3/summary.csv`):
+
+  | Indice | Metodo | Media | p50 | p95 | Posting letti (media) | Candidati (media) |
+  |---|---|---|---|---|---|---|
+  | `full` | MergeList | 7,40 | 1,78 | 38,68 | 66.835 | 30.376 |
+  | `full` | Lucene BooleanQuery | 2,12 | 1,01 | 7,72 | — | — |
+  | `p10` | MergeList | 0,68 | 0,32 | 1,84 | 3.754 | 1.279 |
+  | `p10` | Lucene BooleanQuery | 0,67 | 0,30 | 2,12 | — | — |
+  | `p10` | Brute force | 775,09 | 224,35 | 2.843,09 | — | — |
+
+  MergeList sull'indice completo, per fascia (`results/e3/summary.csv`):
+
+  | Fascia (valori) | Media ms | p50 ms | p95 ms | Posting letti (media) |
+  |---|---|---|---|---|
+  | 1–10 | 10,68 | 0,80 | 49,74 | 121.450 |
+  | 11–50 | 5,49 | 0,63 | 38,68 | 58.008 |
+  | 51–200 | 2,20 | 1,44 | 7,66 | 7.888 |
+  | >200 | 11,25 | 5,41 | 70,98 | 79.994 |
+
+  Correttezza: in tutte le 1.000 misure Lucene e brute force restituiscono gli stessi top-10 di MergeList
+  (colonna `same_as_mergelist`). Ripetibilità: un secondo giro completo (`summary_run1.csv`) dà valori entro il
+  10–30% per le latenze sotto il millisecondo e quasi identici per le altre.
+- **Interpretazione:**
+  - **Il costo di MergeList è la lunghezza delle posting list, non la dimensione della query** (grafico
+    `mergelist_latency_vs_postings.png`: latenza circa proporzionale ai posting letti, su sei ordini di grandezza).
+    Le query più costose in media sono quelle con pochi valori (fascia 1–10: 121.450 posting letti, contro 7.888 della
+    fascia 51–200): sono spesso colonne di numeri piccoli, anni o valori come "yes", che compaiono in decine di
+    migliaia di colonne. È la formula Σ L(fᵢ) delle slide.
+  - **Lucene è più veloce soprattutto sulle query "difficili"**: sull'indice completo la mediana è simile (1,0 contro
+    1,8 ms), ma la coda no (p95 7,7 contro 38,7 ms). Nel grafico `latency_vs_query_size.png` la differenza si
+    concentra sulle query con pochi valori molto frequenti: MergeList deve leggere tutte quelle posting list, Lucene
+    con il pruning (MaxScore) ne salta la gran parte (vedi C1 in `CHALLENGES.md`). Sull'indice `p10`, dove le liste
+    sono corte, i due metodi sono equivalenti.
+  - **L'indice serve**: sul `p10` il brute force è circa 1.000 volte più lento di MergeList in media (775 contro
+    0,68 ms) e peggiora con la dimensione della query (fino a secondi per le query con più di 200 valori).
+  - Dal 10% al 100% del dataset la latenza mediana di MergeList passa da 0,32 a 1,78 ms: la crescita dipende
+    dall'allungarsi delle posting list (lo studia E4).
+- **Limiti / minacce alla validità:** una sola macchina (8 GB di RAM); misure a JVM calda e con l'indice in cache;
+  una sola misura per query; le fasce hanno solo 50 query ciascuna. Durante lo sviluppo dell'esperimento sono stati
+  corretti due problemi che falsavano le misure: (1) in MergeList l'esclusione della tabella usava una ricerca Lucene
+  che preparava una classifica grande quanto l'indice (~44 ms fissi a query), sostituita dalla lettura della posting
+  list di `table_id`; (2) con gli indici su chiavetta USB e la memoria del Mac sotto pressione le latenze variavano di
+  10–25 volte tra un giro e l'altro: gli indici sono stati spostati sul disco interno.
 
 ## E4 — Scalabilità
-- **Obiettivo:** capire come crescono i costi con la dimensione del data lake.
-- **Ipotesi:** tempo e dimensione dell'indice ~ lineari nel numero di tabelle; latenza in crescita con la lunghezza delle posting list.
-- **Dati e parametri:** prime N tabelle: 10/25/50/100%; stesse query per tutte le taglie.
-- **Metriche:** tempo di indicizzazione, dimensione indice, n. termini, latenza media.
-- **Comando / commit / output:** _da compilare_ · `results/e4/`
-- **Risultati:** _da compilare_
-- **Interpretazione:** _da compilare_
+- **Obiettivo:** capire come crescono i costi di indicizzazione e di ricerca al crescere del data lake.
+- **Ipotesi:** tempo e dimensione dell'indice circa lineari nel numero di tabelle; il dizionario cresce meno che
+  linearmente (i valori nuovi diventano più rari); la latenza di MergeList cresce con la lunghezza delle posting list,
+  quindi circa linearmente; quella di Lucene meno, grazie al pruning.
+- **Dati e parametri:** quattro indici costruiti sulle prime N tabelle del dataset: `p10` (10%), `p25`, `p50`, `full`.
+  Le stesse 200 query per tutti gli indici: 50 colonne casuali per fascia (1–10, 11–50, 51–200, >200 valori), estratte
+  da `p10` con seme 42 (essendo prefissi, ogni colonna di `p10` è in tutti gli indici); k = 10; un metodo alla volta,
+  una passata di riscaldamento e una misurata (come E3). Indici su disco interno, dataset letto da disco USB.
+- **Metriche:** tempo di indicizzazione, dimensione dell'indice, numero di valori distinti nel dizionario; latenza
+  (media, p50, p95) di MergeList e Lucene; posting letti da MergeList.
+- **Comando / commit / output:** indici: `index p25 137568`, `index p50 275136` (più `p10` e `full` già costruiti) →
+  `results/index/*.csv`; esperimento: `java -Xmx4g -jar mergelist/target/mergelist.jar bench e4` (circa 15 s) ·
+  commit: _da compilare dopo il commit_ · `results/e4/measures.csv`, `results/e4/summary.csv`,
+  `results/e4/summary_run1.csv` (primo dei due giri), `results/e4/e4_indexing.png`, `results/e4/e4_latency.png`
+- **Risultati:**
+
+  Indicizzazione (`results/e4/summary.csv`, da `results/index/*.csv`):
+
+  | Indice | Tabelle | Colonne indicizzate | Tempo | Dimensione | Valori distinti |
+  |---|---|---|---|---|---|
+  | `p10` | 55.027 | 234.545 | 18 s | 88,5 MB | 1.694.985 |
+  | `p25` | 137.568 | 578.477 | 34 s | 181,3 MB | 3.055.210 |
+  | `p50` | 275.136 | 1.193.246 | 106 s | 370,5 MB | 5.573.350 |
+  | `full` | 550.271 | 2.342.919 | 206 s | 672,3 MB | 9.281.621 |
+
+  Latenza in ms delle stesse 200 query (`results/e4/summary.csv`):
+
+  | Indice | MergeList media | p50 | p95 | Posting letti (media) | Lucene media | p50 | p95 |
+  |---|---|---|---|---|---|---|---|
+  | `p10` | 0,78 | 0,42 | 2,19 | 3.754 | 0,77 | 0,39 | 2,38 |
+  | `p25` | 1,30 | 0,45 | 4,57 | 10.766 | 0,96 | 0,43 | 3,02 |
+  | `p50` | 2,43 | 0,73 | 9,23 | 21.863 | 1,38 | 0,61 | 4,53 |
+  | `full` | 4,74 | 1,17 | 16,55 | 41.695 | 1,84 | 0,76 | 6,51 |
+
+  In tutte le misure Lucene restituisce gli stessi top-10 di MergeList (200/200 per indice). Un secondo giro
+  (`summary_run1.csv`) dà latenze entro circa il 10–15%.
+- **Interpretazione:**
+  - **La dimensione dell'indice cresce linearmente** con le tabelle (`e4_indexing.png`); il tempo di indicizzazione
+    anche, con oscillazioni dovute alla lettura del dataset da disco USB.
+  - **Il dizionario cresce meno che linearmente:** con 10 volte le tabelle i valori distinti sono circa 5,5 volte;
+    molti valori (numeri, anni, nomi comuni) si ripetono tra tabelle.
+  - **Proprio per questo le posting list si allungano:** le stesse query leggono circa 11 volte più posting
+    sull'indice completo che su `p10`, e la latenza media di MergeList cresce di circa 6 volte, quasi in linea con
+    i posting letti (`e4_latency.png`).
+  - **Lucene cresce molto meno** (media circa 2,4 volte, p50 circa 2 volte): con il pruning non legge le posting list
+    per intero, quindi il loro allungamento pesa meno. Su `p10` i due metodi sono equivalenti; il distacco si apre al
+    crescere del data lake (stesso fenomeno di E3, vedi C1 in `CHALLENGES.md`).
+  - I valori assoluti sull'indice completo sono più bassi che in E3 perché qui le query vengono da `p10` e non
+    dall'intero dataset.
+- **Limiti / minacce alla validità:** quattro punti di misura; indici costruiti sulle prime N tabelle del file e non
+  su campioni casuali (le tabelle vicine nel file vengono spesso dalle stesse pagine); il tempo di indicizzazione
+  dipende dalla velocità del disco USB e varia da un giro all'altro; una sola macchina.
 
 ## E5a — Efficacia (giudizio manuale)
 - **Obiettivo:** stabilire se le colonne con overlap alto danno join sensati.
