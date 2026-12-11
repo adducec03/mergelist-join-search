@@ -45,7 +45,7 @@
 ## F4 — Ricerca
 - [x] `MergeListSearcher` (`it.mergelist.search`): valori della query letti dall'indice per id colonna, seekExact + PostingsEnum + set2count, esclusione della tabella, ordinamento deterministico, contatori di costo (`MergeListSearcherTest`, 6 test con l'esempio delle slide; provato sull'indice completo)
 - [x] `BruteForceSearcher` (oracolo): carica in memoria le colonne di un indice (p10: 234.545 colonne in ~2 s) e calcola l'overlap con tutte; test: esempio delle slide + MergeList == brute force su 300 query casuali (`BruteForceSearcherTest`)
-- [ ] `LuceneBooleanSearcher` (BooleanQuery SHOULD di ConstantScoreQuery, MUST_NOT su table_id, maxClauseCount alzato)
+- [x] `LuceneBooleanSearcher` (BooleanQuery SHOULD di ConstantScoreQuery, MUST_NOT su table_id, maxClauseCount alzato): stessi risultati di MergeList (`LuceneBooleanSearcherTest`: slide, 300 query casuali, query da 3.000 valori)
 - [x] Comando `search <nome> <tableId> <colonna> [k]`: top-k con overlap, pagina, header, tempo e costi; errore chiaro se indice o colonna non esistono (`MainTest`; provato sull'indice completo)
 - [ ] Report: aggiornare `CHALLENGES.md` con le sfide affrontate nella fase
 

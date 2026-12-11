@@ -128,6 +128,9 @@ Nessun pruning né early termination (è la definizione di MergeList).
   Oracolo per E1/E2 e baseline lenta per E3 (solo su `p10`).
 - **`LuceneBooleanSearcher`**: `BooleanQuery` con una clausola `SHOULD` `ConstantScoreQuery(TermQuery)` per valore
   ⇒ score = overlap; `MUST_NOT` su `table_id`; `IndexSearcher.setMaxClauseCount` alzato per le query lunghe.
+  Lucene ordina per score e, a parità, per docId: stesso ordine di MergeList, stesso tipo di risultato.
+  Nota per E3: per i top-k Lucene usa tecniche di *pruning* (salta i documenti che non possono entrare nei primi k),
+  mentre MergeList legge sempre tutte le posting list: ci si aspetta che sia più veloce.
 
 ## 8. Esperimenti
 
