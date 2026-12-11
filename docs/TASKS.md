@@ -57,12 +57,14 @@
 - [ ] Report: schede E1 ed E2 in `docs/report/EXPERIMENTS.md` (E2 fatta; manca E1)
 
 ## F6 — Efficienza e scalabilità (E3, E4)
-- [ ] Campionamento query per fasce di cardinalità 1–10, 11–50, 51–200, >200 (50 per fascia, seme 42) → `results/queries.csv`
-- [ ] Harness `bench`: 5 run di warm-up, latenze (media, p50, p95), posting letti, candidati
-- [ ] E3: MergeList vs BooleanQuery sull'indice completo; brute force solo sul 10% → `results/e3/`
+- [x] Campionamento query per fasce di cardinalità 1–10, 11–50, 51–200, >200 (50 per fascia, seme 42); le query sono in `results/e3/measures.csv`
+- [x] Harness `bench e3`: un metodo alla volta, una passata di riscaldamento, latenze (media, p50, p95), posting letti, candidati
+- [x] E3: MergeList vs BooleanQuery sull'indice completo e su `p10`; brute force solo su `p10` → `results/e3/` (due giri, misure stabili)
+- [x] Correzione emersa da E3: esclusione della tabella in MergeList letta dalla posting list di `table_id` (prima ~44 ms fissi a query); E2 rigenerato
 - [ ] E4: indicizzazione e query su 10/25/50/100% → `results/e4/`
-- [ ] Grafici E3/E4 (latenza vs |Q|, latenza vs posting letti, scalabilità)
-- [ ] Report: schede E3 ed E4 in `EXPERIMENTS.md`; aggiornare `CHALLENGES.md` con le sfide affrontate nella fase
+- [x] Grafici E3: `results/e3/latency_vs_query_size.png`, `results/e3/mergelist_latency_vs_postings.png`
+- [ ] Grafici E4 (scalabilità)
+- [ ] Report: schede E3 ed E4 in `EXPERIMENTS.md` (E3 fatta; manca E4); aggiornare `CHALLENGES.md` (C1 aggiornata con i dati di E3)
 
 ## F7 — Efficacia (E5a manuale, E5b automatica)
 - [ ] Scrivere i criteri di rilevanza **prima** di guardare i risultati

@@ -23,9 +23,11 @@
 - Tipo: metodologica
 - Fase: F4 (da completare in F6 con E3)
 - Problema: la baseline `LuceneBooleanSearcher` (una `BooleanQuery` con una clausola a punteggio costante per
-  valore, quindi score = overlap) restituisce gli stessi top-k di MergeList ma, in una prova preliminare sull'indice
-  completo, è risultata molto più veloce. Serve capire perché, per non presentare il confronto come "MergeList è
-  scritto male" né come "Lucene approssima".
+  valore, quindi score = overlap) restituisce gli stessi top-k di MergeList ma è più veloce, soprattutto su alcune
+  query. Serve capire perché, per non presentare il confronto come "MergeList è scritto male" né come "Lucene
+  approssima". Nota: una prima prova informale mostrava un distacco enorme, dovuto in gran parte a un difetto della
+  nostra implementazione (l'esclusione della tabella costava ~44 ms fissi a query, vedi E3): corretto quello, il
+  distacco reale è quello misurato in E3.
 - Soluzione adottata: spiegare la differenza di algoritmo invece di modificare MergeList (che per definizione deve
   leggere tutte le posting list, CLAUDE.md):
   - MergeList procede un valore alla volta (*term-at-a-time*), legge **per intero** ogni posting list della query,
@@ -37,6 +39,9 @@
   - è la stessa idea di JOSIE, presentato nelle slide del corso come miglioramento di MergeList.
 - Alternative considerate: ottimizzare MergeList con pruning (non ammesso: non sarebbe più MergeList);
   confrontare solo con il brute force (si perderebbe il confronto con un sistema reale).
-- Evidenza: stessi risultati verificati da `LuceneBooleanSearcherTest` (esempio delle slide e 300 query casuali);
-  tempi e posting letti: _da compilare_ con E3 (`results/e3/`).
+- Evidenza: stessi risultati verificati da `LuceneBooleanSearcherTest` (esempio delle slide e 300 query casuali) e
+  in tutte le misure di E3. Sull'indice completo (`results/e3/summary.csv`): mediana 1,78 ms MergeList contro 1,01 ms
+  Lucene, ma p95 38,68 contro 7,72 ms; il distacco si concentra sulle query con pochi valori molto frequenti
+  (fascia 1–10: in media 121.450 posting letti da MergeList), come mostra `results/e3/latency_vs_query_size.png`;
+  la latenza di MergeList cresce con i posting letti (`results/e3/mergelist_latency_vs_postings.png`).
 - Decisioni collegate: D2 (MergeList esplicito su `PostingsEnum`, `BooleanQuery` come baseline).

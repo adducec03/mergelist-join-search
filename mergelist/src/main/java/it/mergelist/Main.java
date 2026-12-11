@@ -184,7 +184,14 @@ public class Main {
                         s.queries(), s.identical(), s.sameOverlaps());
                 System.out.println("Scritti results/e2/queries.csv e results/e2/summary.csv");
             }
-            default -> throw new IllegalStateException("esperimento sconosciuto: '" + experiment + "' (disponibili: e2)");
+            case "e3" -> {
+                // E3: 50 queries per band, seed 42, top-10; full index (MergeList, Lucene) and p10 (+ brute force)
+                List<String> summary = Experiments.e3(existingIndex(config, "full"), existingIndex(config, "p10"),
+                        Path.of("results/e3"), 50, 42, 10);
+                summary.forEach(System.out::println);
+                System.out.println("Scritti results/e3/measures.csv, summary.csv e i grafici PNG");
+            }
+            default -> throw new IllegalStateException("esperimento sconosciuto: '" + experiment + "' (disponibili: e2, e3)");
         }
     }
 
@@ -234,6 +241,7 @@ public class Main {
         System.out.println("  stats [n]          statistiche delle prime n tabelle (tutte se omesso) -> results/stats, results/figures");
         System.out.println("  index <nome> [n]   indicizza le prime n tabelle (tutte se omesso) in <index.dir>/<nome>");
         System.out.println("  bench e2           E2: MergeList vs brute force su 200 colonne casuali dell'indice p10 -> results/e2");
+        System.out.println("  bench e3           E3: tempi di MergeList, Lucene (full, p10) e brute force (p10) -> results/e3");
         System.out.println("  search <nome> <tableId> <colonna> [k]");
         System.out.println("                     top-k colonne (default 10) con piu' valori in comune con la colonna indicata;");
         System.out.println("                     tableId tra virgolette, es. \"http://dbpedia.org/resource/...&ref=4_2\"");
