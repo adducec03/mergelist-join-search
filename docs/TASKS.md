@@ -27,13 +27,14 @@
 - [x] `DatasetStats` (`it.mergelist.stats`): n. tabelle, media righe, media colonne, media valori nulli per tabella — testato su dati di prova
 - [x] Distribuzioni: n. righe, n. colonne, valori distinti per colonna — testato su dati di prova
 - [x] Statistiche extra — tipi di colonna: quota numeriche / testuali / date (tipo più frequente tra i valori distinti, perché `TableColumn` non espone il campo `type` delle celle)
-- [ ] Statistiche extra — frequenza valori (`IndexStats`, comando `index-stats`, **dopo F3**): distribuzione lunghezze posting list, top valori più frequenti, dimensione del dizionario
+- [x] Statistiche extra — frequenza valori (`IndexStats`, comando `index-stats [nome]`, `IndexStatsTest`): dizionario 9.281.621 valori, 25.018.142 posting, 78,85% dei valori in una sola colonna, top 20 → `results/stats/values_summary.csv`, `posting_length_distribution.csv`, `top_values.csv`, `results/figures/posting_length_hist.png`
 - [x] Controllo incrociato con `docs/notes/dataset-exploration.md`: tabelle identiche (550.271); differenze su righe (17,05 vs 18,2) e colonne massime (1.000 vs 28.999) dovute al conteggio (noi: solo celle di dati; note: `maxDimensions`)
 - [x] Export CSV (`DatasetStats.writeCsv`): `summary.csv`, tre distribuzioni, `column_types.csv`
 - [x] `TableColumn` + `Parser`: aggiunti `tableId`, `cellCount`, `nullCount`; restituite anche le colonne tutte vuote (`ParserTest`)
 - [x] Comando `stats [n]`: legge il dataset riga per riga con il `Parser` → `results/stats/*.csv`, `results/figures/*.png` (dataset completo: 1 min 43 s)
 - [x] Grafici con XChart (`StatsCharts.write`): `rows_hist`, `cols_hist`, `distinct_hist` (punti, asse Y log; asse X log se i valori coprono > 2 ordini di grandezza) e `column_types` (barre) — provati su dati finti
-- [ ] Report: compilare `docs/report/DATASET.md` — fatte statistiche richieste e tipi di colonna; mancano frequenza dei valori (dopo F3), anomalie e implicazioni
+- [x] Anomalie: contatori nel `Parser` (`anomalies()`, `ParserTest`) + `results/stats/anomalies.csv` scritto da `stats` (`MainTest`); 78.061 tabelle con celle header fuori dalla riga 0 → D14
+- [ ] Report: compilare `docs/report/DATASET.md` — fatte statistiche richieste, tipi di colonna, frequenza dei valori e anomalie; mancano le implicazioni
 
 ## F3 — Indicizzazione
 - [x] `ColumnIndexer` (un documento per colonna: `id`, `table_id`, `header`, `page`, `values`) + test (`ColumnIndexerTest`, 4 test)
@@ -67,11 +68,11 @@
 - [x] Report: schede E3 ed E4 in `EXPERIMENTS.md`; `CHALLENGES.md` (C1 aggiornata con i dati di E3)
 
 ## F7 — Efficacia (E5a manuale, E5b automatica)
-- [ ] Scrivere i criteri di rilevanza **prima** di guardare i risultati
-- [ ] Scegliere 30 colonne query (entità + alcune numeriche) e salvarle
-- [ ] Generare i top-10 e il foglio di giudizio (`results/e5a/judgments.csv`)
+- [x] Scrivere i criteri di rilevanza **prima** di guardare i risultati (scheda E5a: rilevanza, scelta delle query, categorie di falso positivo N/G/E/D/A)
+- [x] Scegliere 30 colonne query: 20 testuali + 10 numeriche/date, ≥ 5 valori, ≥ 1 risultato, una per tabella, seme 42 (`E5aEffectiveness.prepare`)
+- [x] Generare i top-10 e il foglio di giudizio (`eval e5a-prepare` → `results/e5a/judgments.csv`, 300 righe; istruzioni in `results/e5a/README.md`)
 - [ ] E5a: giudizio dei 3 membri, decisione a maggioranza
-- [ ] E5a: comando `eval`, calcolare P@5, P@10, MAP; classificare i falsi positivi (numeri, anni, categorie…)
+- [ ] E5a: comando `eval e5a` (fatto e testato, `E5aEffectivenessTest`): da lanciare a giudizi compilati → P@5, P@10, MAP, categorie dei falsi positivi
 - [ ] E5b: fissare la regola prima di vedere i risultati (Jaccard sui token degli header ≥ 0.5)
 - [ ] E5b: campione ampio (500 query, seme 42) → P@5, P@10, MAP in `results/e5b/`
 - [ ] Confronto E5a vs E5b: concordanza sulle 30 query comuni

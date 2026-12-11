@@ -57,3 +57,16 @@
 - Effetto misurato: 23.146 colonne senza valori ora contate (`results/stats/column_types.csv`); colonne massime
   1.000 invece delle 28.999 di `maxDimensions` (`results/stats/columns_distribution.csv`).
 - Collegamenti: `docs/report/DATASET.md`.
+
+### D14 — Celle header fuori dalla riga 0 scartate (11/12/2026, fase F2)
+- Contesto: il conteggio delle anomalie (`results/stats/anomalies.csv`) mostra 884.710 celle header in righe
+  successive alla 0, in 78.061 tabelle. Il `Parser` le scarta: non sono né header né valori della colonna.
+  Da un controllo a campione sono soprattutto righe di header ripetute o su più livelli e righe riassuntive
+  (es. `Win–Loss`), ma anche header di riga nella colonna 0 (es. tabelle `plainrowheaders`).
+- Decisione: si mantiene lo scarto. Le righe di header ripetute e quelle riassuntive non sono dati; trattarle come
+  valori aggiungerebbe valori frequenti e join casuali. Cambiare ora richiederebbe di ricostruire gli indici e
+  ripetere E2–E4.
+- Alternative scartate: usare come valori le celle header della colonna 0 (recupera le chiavi delle tabelle con
+  header di riga, ma va distinto dagli altri casi).
+- Effetto misurato: — (limite dichiarato nel report: alcune colonne chiave risultano più corte o vuote).
+- Collegamenti: `docs/report/DATASET.md` (Anomalie), D13.

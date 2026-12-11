@@ -43,6 +43,14 @@ public final class StatsCharts {
         save(columnTypesChart(stats.columnTypes()), dir.resolve("column_types"));
     }
 
+    /** Writes posting_length_hist.png into dir: how many values have a posting list of each length. */
+    public static void write(IndexStats stats, Path dir) throws IOException {
+        Files.createDirectories(dir);
+        save(distributionChart("Frequenza dei valori (lunghezza delle posting list)",
+                "numero di colonne che contengono il valore", "numero di valori",
+                stats.postingLengths()), dir.resolve("posting_length_hist"));
+    }
+
     /**
      * Points (x = value, y = how many have it), x = 0 skipped. The y axis is always logarithmic; the x axis
      * only when the values span more than two orders of magnitude (max / min &gt; 100).

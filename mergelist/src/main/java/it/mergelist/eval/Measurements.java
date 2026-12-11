@@ -82,7 +82,7 @@ final class Measurements {
         }
     }
 
-    private static List<Integer> shuffledDocs(DirectoryReader reader, long seed) {
+    static List<Integer> shuffledDocs(DirectoryReader reader, long seed) {
         List<Integer> docs = new ArrayList<>();
         for (int doc = 0; doc < reader.maxDoc(); doc++) {
             docs.add(doc);

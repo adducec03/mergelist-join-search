@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import it.mergelist.models.TableColumn;
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
@@ -72,5 +73,29 @@ class ParserTest {
         TableColumn column = parser.parse(noHeader).get(0);
         assertEquals("column_0", column.getColumnName());
         assertEquals(2, column.getCellCount());
+    }
+
+    @Test
+    void countsAnomalies() throws IOException {
+        // maxDimensions says 1 x 1, but there is a cell in column 2; row 1 starts with a row header
+        String odd = "{\"id\":\"T3\",\"maxDimensions\":{\"row\":1,\"column\":1},\"cells\":["
+                + String.join(",", cell(1, 0, true, "Roma"), cell(1, 2, false, "x"),
+                        "{\"isHeader\":false,\"cleanedText\":\"no coordinates\"}") + "]}";
+        parser.parse(odd);
+        try {
+            parser.parse("not JSON");
+        } catch (IOException expected) {
+            // counted as invalid line
+        }
+
+        Map<String, Long> anomalies = parser.anomalies();
+        assertEquals(1, parser.tablesParsed());
+        assertEquals(1, anomalies.get("invalid_json_lines"));
+        assertEquals(1, anomalies.get("cells_without_coordinates"));
+        assertEquals(1, anomalies.get("cells_outside_max_dimensions"));
+        assertEquals(1, anomalies.get("tables_with_wrong_max_dimensions"));
+        assertEquals(1, anomalies.get("tables_without_header"));
+        assertEquals(1, anomalies.get("header_cells_below_row_0"));
+        assertEquals(1, anomalies.get("tables_with_header_cells_below_row_0"));
     }
 }

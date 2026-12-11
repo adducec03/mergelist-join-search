@@ -3,6 +3,7 @@ package it.mergelist;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import it.mergelist.importer.Parser;
 import it.mergelist.index.ColumnIndexer;
 import it.mergelist.stats.DatasetStats;
 import java.io.IOException;
@@ -40,6 +41,25 @@ class MainTest {
         assertEquals(0.5, stats.meanNullsPerTable()); // T1: 1 empty cell
 
         assertEquals(1, Main.readStats(dataset, 1).tables());
+    }
+
+    @Test
+    void writesTheAnomalies(@TempDir Path dir) throws IOException {
+        Path dataset = dir.resolve("tables.json");
+        Files.write(dataset, List.of(
+                "{\"id\":\"T1\",\"cells\":[" + String.join(",", cell(0, 0, true, "a"), cell(1, 0, false, "")) + "]}",
+                "non JSON",
+                "{\"id\":\"T2\",\"cells\":[" + cell(0, 0, true, "only header") + "]}"));
+
+        Parser parser = new Parser();
+        DatasetStats stats = Main.readStats(dataset, Long.MAX_VALUE, parser);
+        Main.writeAnomalies(parser, stats, dir);
+
+        List<String> lines = Files.readAllLines(dir.resolve("anomalies.csv"));
+        assertEquals("anomaly,count", lines.get(0));
+        assertTrue(lines.contains("invalid_json_lines,1"));
+        assertTrue(lines.contains("tables_without_data_cells,1")); // T2
+        assertTrue(lines.contains("columns_without_values,1"));    // T1:0
     }
 
     @Test

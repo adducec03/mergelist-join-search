@@ -126,6 +126,11 @@ public class MergeListSearcher implements Closeable {
         return new SearchResult(results, values.size(), postingListsRead, postingsRead, candidates.size());
     }
 
+    /** The values of the column columnId, as stored in the index (normalized). */
+    public Set<String> values(String columnId) throws IOException {
+        return Set.of(findColumn(columnId).getValues(ColumnIndexer.VALUES));
+    }
+
     /** The stored document of a column; fails if the id is not in the index. */
     private Document findColumn(String columnId) throws IOException {
         TopDocs hits = searcher.search(new TermQuery(new Term(ColumnIndexer.ID, columnId)), 1);

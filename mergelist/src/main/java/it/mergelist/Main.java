@@ -3,6 +3,7 @@ package it.mergelist;
 import it.mergelist.eval.E2Correctness;
 import it.mergelist.eval.E3Efficiency;
 import it.mergelist.eval.E4Scalability;
+import it.mergelist.eval.E5aEffectiveness;
 import it.mergelist.importer.Parser;
 import it.mergelist.index.ColumnIndexer;
 import it.mergelist.models.TableColumn;
@@ -10,6 +11,7 @@ import it.mergelist.search.MergeListSearcher;
 import it.mergelist.search.MergeListSearcher.Result;
 import it.mergelist.search.MergeListSearcher.SearchResult;
 import it.mergelist.stats.DatasetStats;
+import it.mergelist.stats.IndexStats;
 import it.mergelist.stats.StatsCharts;
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -17,7 +19,10 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Stream;
 
 /**
@@ -42,6 +47,8 @@ public class Main {
                     }
                     index(config, args[1], args.length > 2 ? Long.parseLong(args[2]) : Long.MAX_VALUE);
                 }
+                case "index-stats" -> indexStats(config, args.length > 1 ? args[1] : "full");
+                case "eval" -> eval(config, args.length > 1 ? args[1] : "");
                 case "bench" -> bench(config, args.length > 1 ? args[1] : "");
                 case "search" -> {
                     if (args.length < 4) {
@@ -80,20 +87,43 @@ public class Main {
         }
         System.setProperty("java.awt.headless", "true"); // draw the charts without opening windows
         long start = System.currentTimeMillis();
-        DatasetStats stats = readStats(config.datasetPath, maxTables);
+        Parser parser = new Parser();
+        DatasetStats stats = readStats(config.datasetPath, maxTables, parser);
         stats.writeCsv(Path.of("results/stats"));
+        writeAnomalies(parser, stats, Path.of("results/stats"));
         StatsCharts.write(stats, Path.of("results/figures"));
         System.out.printf("Tabelle: %d, colonne: %d, tempo: %d s%n",
                 stats.tables(), stats.columns(), (System.currentTimeMillis() - start) / 1000);
+        System.out.println("Anomalie: " + Files.readAllLines(Path.of("results/stats/anomalies.csv")));
         System.out.println("Scritti results/stats/*.csv e results/figures/*.png");
     }
 
     /** Reads the dataset and adds every column to the statistics. */
     static DatasetStats readStats(Path dataset, long maxTables) throws IOException {
+        return readStats(dataset, maxTables, new Parser());
+    }
+
+    /** As readStats, with the parser that counts the anomalies (read them afterwards with parser.anomalies()). */
+    static DatasetStats readStats(Path dataset, long maxTables, Parser parser) throws IOException {
         DatasetStats stats = new DatasetStats();
-        readColumns(dataset, maxTables, column -> stats.addColumn(column.getTableId(), column.getValues(),
+        readColumns(dataset, maxTables, parser, column -> stats.addColumn(column.getTableId(), column.getValues(),
                 column.getCellCount(), column.getNullCount()));
         return stats;
+    }
+
+    /**
+     * anomalies.csv: the parser's counters, plus tables with no data cell (valid lines that gave no column)
+     * and columns with no value.
+     */
+    static void writeAnomalies(Parser parser, DatasetStats stats, Path dir) throws IOException {
+        Map<String, Long> anomalies = new LinkedHashMap<>(parser.anomalies());
+        long validLines = parser.tablesParsed();
+        anomalies.put("tables_without_data_cells", validLines - stats.tables());
+        anomalies.put("columns_without_values", stats.distinctValuesDistribution().getOrDefault(0, 0L));
+        List<String> lines = new ArrayList<>(List.of("anomaly,count"));
+        anomalies.forEach((name, count) -> lines.add(name + "," + count));
+        Files.createDirectories(dir);
+        Files.write(dir.resolve("anomalies.csv"), lines);
     }
 
     /** Builds the index <index.dir>/<name> from the first maxTables tables and saves a summary in results/index. */
@@ -126,7 +156,7 @@ public class Main {
         long[] columns = new long[2]; // [read, indexed]
         long tables;
         try (ColumnIndexer indexer = new ColumnIndexer(dir)) {
-            tables = readColumns(dataset, maxTables, column -> {
+            tables = readColumns(dataset, maxTables, new Parser(), column -> {
                 columns[0]++;
                 if (indexer.add(column)) {
                     columns[1]++;
@@ -146,8 +176,7 @@ public class Main {
      * into columns with the Parser and passes them to action. Lines that are not valid JSON are skipped.
      * Returns the number of tables read.
      */
-    static long readColumns(Path dataset, long maxTables, ColumnAction action) throws IOException {
-        Parser parser = new Parser();
+    static long readColumns(Path dataset, long maxTables, Parser parser, ColumnAction action) throws IOException {
         long lines = 0;
         long badLines = 0;
         try (BufferedReader reader = Files.newBufferedReader(dataset, StandardCharsets.UTF_8)) {
@@ -173,6 +202,21 @@ public class Main {
             System.out.println("Righe JSON non valide (saltate): " + badLines);
         }
         return lines - badLines;
+    }
+
+    /** Value frequency read from the index name: CSV in results/stats, chart in results/figures. */
+    private static void indexStats(Config config, String name) throws IOException {
+        System.setProperty("java.awt.headless", "true");
+        long start = System.currentTimeMillis();
+        IndexStats stats = IndexStats.compute(existingIndex(config, name));
+        stats.writeCsv(name, Path.of("results/stats"));
+        StatsCharts.write(stats, Path.of("results/figures"));
+        System.out.printf(java.util.Locale.ROOT, "Indice %s: %d valori distinti, %d posting, lunghezza media %.2f, "
+                        + "mediana %d, valori in una sola colonna %d, tempo: %d s%n", name, stats.distinctValues(),
+                stats.postings(), stats.meanPostingLength(), stats.medianPostingLength(), stats.singletonValues(),
+                (System.currentTimeMillis() - start) / 1000);
+        System.out.println("Scritti results/stats/values_summary.csv, posting_length_distribution.csv, "
+                + "top_values.csv e results/figures/posting_length_hist.png");
     }
 
     /** Runs an experiment of docs/report/EXPERIMENTS.md; results in results/<experiment>. */
@@ -204,6 +248,29 @@ public class Main {
             }
             default -> throw new IllegalStateException("esperimento sconosciuto: '" + experiment
                     + "' (disponibili: e2, e3, e4)");
+        }
+    }
+
+    /** Effectiveness experiments (E5a in two steps: prepare the judgments file, then compute the metrics). */
+    private static void eval(Config config, String step) throws IOException {
+        Path judgments = Path.of("results/e5a/judgments.csv");
+        switch (step) {
+            case "e5a-prepare" -> {
+                // E5a: 20 text + 10 numeric/date columns of the full index, >= 5 values, seed 42, top-10
+                int rows = E5aEffectiveness.prepare(existingIndex(config, "full"), judgments, 20, 10, 5, 42, 10);
+                System.out.println("Scritto " + judgments + ": " + rows + " risultati da giudicare (30 query)");
+            }
+            case "e5a" -> {
+                if (!Files.isRegularFile(judgments)) {
+                    throw new IllegalStateException("manca " + judgments + " (generalo con: eval e5a-prepare)");
+                }
+                for (E5aEffectiveness.Summary s : E5aEffectiveness.evaluate(judgments, Path.of("results/e5a"), 10)) {
+                    System.out.printf(java.util.Locale.ROOT, "E5a %-16s query: %2d  P@5 %.3f  P@10 %.3f  MAP %.3f%n",
+                            s.group(), s.queries(), s.p5(), s.p10(), s.map());
+                }
+                System.out.println("Scritti results/e5a/per_query.csv, summary.csv, fp_categories.csv");
+            }
+            default -> throw new IllegalStateException("uso: eval e5a-prepare | eval e5a");
         }
     }
 
@@ -252,9 +319,12 @@ public class Main {
         System.out.println("  check              mostra i percorsi di config.properties e controlla che il dataset esista");
         System.out.println("  stats [n]          statistiche delle prime n tabelle (tutte se omesso) -> results/stats, results/figures");
         System.out.println("  index <nome> [n]   indicizza le prime n tabelle (tutte se omesso) in <index.dir>/<nome>");
+        System.out.println("  index-stats [nome] frequenza dei valori nell'indice (default full) -> results/stats, results/figures");
         System.out.println("  bench e2           E2: MergeList vs brute force su 200 colonne casuali dell'indice p10 -> results/e2");
         System.out.println("  bench e3           E3: tempi di MergeList, Lucene (full, p10) e brute force (p10) -> results/e3");
         System.out.println("  bench e4           E4: stesse 200 query su p10, p25, p50, full -> results/e4");
+        System.out.println("  eval e5a-prepare   E5a: sceglie 30 query (indice full) e scrive results/e5a/judgments.csv da giudicare");
+        System.out.println("  eval e5a           E5a: legge i giudizi compilati e calcola P@5, P@10, MAP -> results/e5a");
         System.out.println("  search <nome> <tableId> <colonna> [k]");
         System.out.println("                     top-k colonne (default 10) con piu' valori in comune con la colonna indicata;");
         System.out.println("                     tableId tra virgolette, es. \"http://dbpedia.org/resource/...&ref=4_2\"");
