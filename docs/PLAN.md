@@ -122,10 +122,15 @@ Nessun pruning né early termination (è la definizione di MergeList).
 
 ## 7. Baseline
 
-- **`BruteForceSearcher`**: colonne del sottoinsieme 10% in memoria (`List<Set<String>>`), overlap esatto
-  calcolato per tutte. Oracolo per E1/E2 e baseline lenta per E3 (solo sul 10%).
+- **`BruteForceSearcher`**: carica in memoria tutte le colonne di un indice (si usa su `p10`) leggendo i valori
+  memorizzati, e per ogni query calcola `|Q ∩ X|` per ogni colonna. Stessa esclusione della tabella e stesso
+  ordinamento di MergeList, stesso tipo di risultato (`MergeListSearcher.Result`): il confronto è un `equals`.
+  Oracolo per E1/E2 e baseline lenta per E3 (solo su `p10`).
 - **`LuceneBooleanSearcher`**: `BooleanQuery` con una clausola `SHOULD` `ConstantScoreQuery(TermQuery)` per valore
   ⇒ score = overlap; `MUST_NOT` su `table_id`; `IndexSearcher.setMaxClauseCount` alzato per le query lunghe.
+  Lucene ordina per score e, a parità, per docId: stesso ordine di MergeList, stesso tipo di risultato.
+  Nota per E3: per i top-k Lucene usa tecniche di *pruning* (salta i documenti che non possono entrare nei primi k),
+  mentre MergeList legge sempre tutte le posting list: ci si aspetta che sia più veloce.
 
 ## 8. Esperimenti
 
