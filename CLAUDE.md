@@ -81,6 +81,7 @@ java -jar mergelist/target/mergelist.jar check     # mostra i percorsi e control
 java -jar mergelist/target/mergelist.jar stats     # statistiche del dataset → results/stats, results/figures (~2 min)
 java -Xmx4g -jar mergelist/target/mergelist.jar index p10 55027   # indice del 10% in <index.dir>/p10
 java -Xmx4g -jar mergelist/target/mergelist.jar index full        # indice completo in <index.dir>/full
+java -jar mergelist/target/mergelist.jar index-stats full   # frequenza dei valori dall'indice → results/stats, results/figures (~3 s)
 java -jar mergelist/target/mergelist.jar search full "<tableId>" <colonna> [k]   # top-k con MergeList (tableId tra virgolette)
 java -Xmx4g -jar mergelist/target/mergelist.jar bench e2   # E2: MergeList vs brute force su 200 query di p10 → results/e2
 java -Xmx4g -jar mergelist/target/mergelist.jar bench e3   # E3: tempi MergeList / Lucene / brute force (~7 min) → results/e3

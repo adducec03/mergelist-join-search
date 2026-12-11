@@ -27,13 +27,13 @@
 - [x] `DatasetStats` (`it.mergelist.stats`): n. tabelle, media righe, media colonne, media valori nulli per tabella — testato su dati di prova
 - [x] Distribuzioni: n. righe, n. colonne, valori distinti per colonna — testato su dati di prova
 - [x] Statistiche extra — tipi di colonna: quota numeriche / testuali / date (tipo più frequente tra i valori distinti, perché `TableColumn` non espone il campo `type` delle celle)
-- [ ] Statistiche extra — frequenza valori (`IndexStats`, comando `index-stats`, **dopo F3**): distribuzione lunghezze posting list, top valori più frequenti, dimensione del dizionario
+- [x] Statistiche extra — frequenza valori (`IndexStats`, comando `index-stats [nome]`, `IndexStatsTest`): dizionario 9.281.621 valori, 25.018.142 posting, 78,85% dei valori in una sola colonna, top 20 → `results/stats/values_summary.csv`, `posting_length_distribution.csv`, `top_values.csv`, `results/figures/posting_length_hist.png`
 - [x] Controllo incrociato con `docs/notes/dataset-exploration.md`: tabelle identiche (550.271); differenze su righe (17,05 vs 18,2) e colonne massime (1.000 vs 28.999) dovute al conteggio (noi: solo celle di dati; note: `maxDimensions`)
 - [x] Export CSV (`DatasetStats.writeCsv`): `summary.csv`, tre distribuzioni, `column_types.csv`
 - [x] `TableColumn` + `Parser`: aggiunti `tableId`, `cellCount`, `nullCount`; restituite anche le colonne tutte vuote (`ParserTest`)
 - [x] Comando `stats [n]`: legge il dataset riga per riga con il `Parser` → `results/stats/*.csv`, `results/figures/*.png` (dataset completo: 1 min 43 s)
 - [x] Grafici con XChart (`StatsCharts.write`): `rows_hist`, `cols_hist`, `distinct_hist` (punti, asse Y log; asse X log se i valori coprono > 2 ordini di grandezza) e `column_types` (barre) — provati su dati finti
-- [ ] Report: compilare `docs/report/DATASET.md` — fatte statistiche richieste e tipi di colonna; mancano frequenza dei valori (dopo F3), anomalie e implicazioni
+- [ ] Report: compilare `docs/report/DATASET.md` — fatte statistiche richieste, tipi di colonna e frequenza dei valori; mancano anomalie e implicazioni
 
 ## F3 — Indicizzazione
 - [x] `ColumnIndexer` (un documento per colonna: `id`, `table_id`, `header`, `page`, `values`) + test (`ColumnIndexerTest`, 4 test)

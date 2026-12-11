@@ -10,6 +10,7 @@ import it.mergelist.search.MergeListSearcher;
 import it.mergelist.search.MergeListSearcher.Result;
 import it.mergelist.search.MergeListSearcher.SearchResult;
 import it.mergelist.stats.DatasetStats;
+import it.mergelist.stats.IndexStats;
 import it.mergelist.stats.StatsCharts;
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -42,6 +43,7 @@ public class Main {
                     }
                     index(config, args[1], args.length > 2 ? Long.parseLong(args[2]) : Long.MAX_VALUE);
                 }
+                case "index-stats" -> indexStats(config, args.length > 1 ? args[1] : "full");
                 case "bench" -> bench(config, args.length > 1 ? args[1] : "");
                 case "search" -> {
                     if (args.length < 4) {
@@ -175,6 +177,21 @@ public class Main {
         return lines - badLines;
     }
 
+    /** Value frequency read from the index name: CSV in results/stats, chart in results/figures. */
+    private static void indexStats(Config config, String name) throws IOException {
+        System.setProperty("java.awt.headless", "true");
+        long start = System.currentTimeMillis();
+        IndexStats stats = IndexStats.compute(existingIndex(config, name));
+        stats.writeCsv(name, Path.of("results/stats"));
+        StatsCharts.write(stats, Path.of("results/figures"));
+        System.out.printf(java.util.Locale.ROOT, "Indice %s: %d valori distinti, %d posting, lunghezza media %.2f, "
+                        + "mediana %d, valori in una sola colonna %d, tempo: %d s%n", name, stats.distinctValues(),
+                stats.postings(), stats.meanPostingLength(), stats.medianPostingLength(), stats.singletonValues(),
+                (System.currentTimeMillis() - start) / 1000);
+        System.out.println("Scritti results/stats/values_summary.csv, posting_length_distribution.csv, "
+                + "top_values.csv e results/figures/posting_length_hist.png");
+    }
+
     /** Runs an experiment of docs/report/EXPERIMENTS.md; results in results/<experiment>. */
     private static void bench(Config config, String experiment) throws IOException {
         switch (experiment) {
@@ -252,6 +269,7 @@ public class Main {
         System.out.println("  check              mostra i percorsi di config.properties e controlla che il dataset esista");
         System.out.println("  stats [n]          statistiche delle prime n tabelle (tutte se omesso) -> results/stats, results/figures");
         System.out.println("  index <nome> [n]   indicizza le prime n tabelle (tutte se omesso) in <index.dir>/<nome>");
+        System.out.println("  index-stats [nome] frequenza dei valori nell'indice (default full) -> results/stats, results/figures");
         System.out.println("  bench e2           E2: MergeList vs brute force su 200 colonne casuali dell'indice p10 -> results/e2");
         System.out.println("  bench e3           E3: tempi di MergeList, Lucene (full, p10) e brute force (p10) -> results/e3");
         System.out.println("  bench e4           E4: stesse 200 query su p10, p25, p50, full -> results/e4");

@@ -153,7 +153,7 @@ Nessun pruning né early termination (è la definizione di MergeList).
 | `check` | mostra i percorsi di `config.properties` e controlla che il dataset esista | fatto |
 | `index <nome> [n]` | indicizza le prime `n` tabelle (tutte se omesso) in `<index.dir>/<nome>`; es. `index full`, `index p10 55027`; riepilogo in `results/index/<nome>.csv` | fatto |
 | `stats [n]` | statistiche delle prime `n` tabelle (tutte se omesso) → `results/stats/` + grafici | fatto |
-| `index-stats <nome>` | frequenza dei valori letta dall'indice → `results/stats/` + grafici (dopo F3) | F2 |
+| `index-stats [nome]` | frequenza dei valori letta dall'indice (default `full`; classe `stats.IndexStats`) → `results/stats/values_summary.csv`, `posting_length_distribution.csv`, `top_values.csv` + `results/figures/posting_length_hist.png` | fatto |
 | `search <nome> <tableId> <colonna> [k]` | top-k con MergeList (k = 10 di default): overlap, pagina, header, tempo, costi | fatto |
 | `bench <e2\|e3\|e4>` | esperimenti di correttezza ed efficienza → `results/<esp>/` (codice in `eval`, una classe per esperimento) | e2, e3, e4 fatti |
 | `eval <e5a\|e5b>` | esperimenti di efficacia → `results/<esp>/` | F7 |

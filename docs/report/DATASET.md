@@ -38,15 +38,27 @@ almeno una cella non di header; valore nullo = cella di dati con testo vuoto (le
 
 ## Statistiche extra (scelte dal gruppo)
 
-### Frequenza dei valori (lunghezza delle posting list) — comando `index-stats`, dopo F3
+### Frequenza dei valori (lunghezza delle posting list)
 
-| Statistica | Valore |
-|---|---|
-| Valori distinti nell'intero lake (dimensione del dizionario) | |
-| Lunghezza media / mediana / massima delle posting list | |
-| Top 20 valori più frequenti | `results/stats/top_values.csv` |
+Comando: `java -jar mergelist/target/mergelist.jar index-stats full` (indice completo, 3 s), commit: _da compilare dopo il commit_.
+La lunghezza della posting list di un valore (`docFreq` del termine, D11) è il numero di colonne che lo contengono,
+cioè quanti posting MergeList legge quando quel valore è nella query. Valori già normalizzati (`Normalizer`).
 
-Grafico: `results/figures/posting_length_hist.png` (scala log-log).
+| Statistica | Valore | Fonte |
+|---|---|---|
+| Valori distinti nell'intero lake (dimensione del dizionario) | 9.281.621 | `results/stats/values_summary.csv` |
+| Posting totali (coppie valore–colonna) | 25.018.142 | `results/stats/values_summary.csv` |
+| Lunghezza media / mediana / massima delle posting list | 2,70 / 1 / 341.219 | `results/stats/values_summary.csv` |
+| Valori presenti in una sola colonna (non possono generare join) | 7.318.282 (78,85%) | `results/stats/values_summary.csv` |
+| Quota dei posting nei 100 / 1.000 valori più frequenti | 12,12% / 20,71% | `results/stats/values_summary.csv` |
+| Top 20 valori più frequenti | vedi sotto | `results/stats/top_values.csv` |
+
+Grafico: `results/figures/posting_length_hist.png` (scala log-log; dati: `results/stats/posting_length_distribution.csv`).
+
+Top 10 (da `results/stats/top_values.csv`): `turnout` (341.219 colonne), `majority` (233.153), `swing` (111.245),
+`1` (81.232), `conservative` (74.332), `informal votes` (67.973), `labour` (67.967), `2` (67.738),
+`total formal votes` (66.603), `0` (60.776). Nei top 20 ci sono anche numeri piccoli (`3`…`7`) e
+risultati sportivi (`1–1`, `1–0`, `2–1`).
 
 ### Tipi di colonna
 
