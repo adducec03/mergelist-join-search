@@ -21,7 +21,6 @@ import org.apache.lucene.index.Terms;
 import org.apache.lucene.index.TermsEnum;
 import org.apache.lucene.search.DocIdSetIterator;
 import org.apache.lucene.search.IndexSearcher;
-import org.apache.lucene.search.ScoreDoc;
 import org.apache.lucene.search.TermQuery;
 import org.apache.lucene.search.TopDocs;
 import org.apache.lucene.store.FSDirectory;
@@ -136,12 +135,25 @@ public class MergeListSearcher implements Closeable {
         return reader.storedFields().document(hits.scoreDocs[0].doc);
     }
 
-    /** DocIds of all the columns of a table. */
+    /**
+     * DocIds of all the columns of a table: the posting list of the term tableId in the field table_id,
+     * read like the posting lists of the values.
+     */
     private Set<Integer> docsOfTable(String tableId) throws IOException {
         Set<Integer> docs = new HashSet<>();
-        for (ScoreDoc hit : searcher.search(new TermQuery(new Term(ColumnIndexer.TABLE_ID, tableId)),
-                Integer.MAX_VALUE).scoreDocs) {
-            docs.add(hit.doc);
+        BytesRef term = new BytesRef(tableId);
+        for (LeafReaderContext segment : reader.leaves()) {
+            Terms terms = segment.reader().terms(ColumnIndexer.TABLE_ID);
+            if (terms == null) {
+                continue;
+            }
+            TermsEnum dictionary = terms.iterator();
+            if (dictionary.seekExact(term)) {
+                PostingsEnum postings = dictionary.postings(null, PostingsEnum.NONE);
+                for (int doc = postings.nextDoc(); doc != DocIdSetIterator.NO_MORE_DOCS; doc = postings.nextDoc()) {
+                    docs.add(segment.docBase + doc);
+                }
+            }
         }
         return docs;
     }
