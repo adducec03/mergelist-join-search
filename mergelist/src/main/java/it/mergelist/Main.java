@@ -18,7 +18,10 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Stream;
 
 /**
@@ -82,20 +85,43 @@ public class Main {
         }
         System.setProperty("java.awt.headless", "true"); // draw the charts without opening windows
         long start = System.currentTimeMillis();
-        DatasetStats stats = readStats(config.datasetPath, maxTables);
+        Parser parser = new Parser();
+        DatasetStats stats = readStats(config.datasetPath, maxTables, parser);
         stats.writeCsv(Path.of("results/stats"));
+        writeAnomalies(parser, stats, Path.of("results/stats"));
         StatsCharts.write(stats, Path.of("results/figures"));
         System.out.printf("Tabelle: %d, colonne: %d, tempo: %d s%n",
                 stats.tables(), stats.columns(), (System.currentTimeMillis() - start) / 1000);
+        System.out.println("Anomalie: " + Files.readAllLines(Path.of("results/stats/anomalies.csv")));
         System.out.println("Scritti results/stats/*.csv e results/figures/*.png");
     }
 
     /** Reads the dataset and adds every column to the statistics. */
     static DatasetStats readStats(Path dataset, long maxTables) throws IOException {
+        return readStats(dataset, maxTables, new Parser());
+    }
+
+    /** As readStats, with the parser that counts the anomalies (read them afterwards with parser.anomalies()). */
+    static DatasetStats readStats(Path dataset, long maxTables, Parser parser) throws IOException {
         DatasetStats stats = new DatasetStats();
-        readColumns(dataset, maxTables, column -> stats.addColumn(column.getTableId(), column.getValues(),
+        readColumns(dataset, maxTables, parser, column -> stats.addColumn(column.getTableId(), column.getValues(),
                 column.getCellCount(), column.getNullCount()));
         return stats;
+    }
+
+    /**
+     * anomalies.csv: the parser's counters, plus tables with no data cell (valid lines that gave no column)
+     * and columns with no value.
+     */
+    static void writeAnomalies(Parser parser, DatasetStats stats, Path dir) throws IOException {
+        Map<String, Long> anomalies = new LinkedHashMap<>(parser.anomalies());
+        long validLines = parser.tablesParsed();
+        anomalies.put("tables_without_data_cells", validLines - stats.tables());
+        anomalies.put("columns_without_values", stats.distinctValuesDistribution().getOrDefault(0, 0L));
+        List<String> lines = new ArrayList<>(List.of("anomaly,count"));
+        anomalies.forEach((name, count) -> lines.add(name + "," + count));
+        Files.createDirectories(dir);
+        Files.write(dir.resolve("anomalies.csv"), lines);
     }
 
     /** Builds the index <index.dir>/<name> from the first maxTables tables and saves a summary in results/index. */
@@ -128,7 +154,7 @@ public class Main {
         long[] columns = new long[2]; // [read, indexed]
         long tables;
         try (ColumnIndexer indexer = new ColumnIndexer(dir)) {
-            tables = readColumns(dataset, maxTables, column -> {
+            tables = readColumns(dataset, maxTables, new Parser(), column -> {
                 columns[0]++;
                 if (indexer.add(column)) {
                     columns[1]++;
@@ -148,8 +174,7 @@ public class Main {
      * into columns with the Parser and passes them to action. Lines that are not valid JSON are skipped.
      * Returns the number of tables read.
      */
-    static long readColumns(Path dataset, long maxTables, ColumnAction action) throws IOException {
-        Parser parser = new Parser();
+    static long readColumns(Path dataset, long maxTables, Parser parser, ColumnAction action) throws IOException {
         long lines = 0;
         long badLines = 0;
         try (BufferedReader reader = Files.newBufferedReader(dataset, StandardCharsets.UTF_8)) {

@@ -33,7 +33,8 @@
 - [x] `TableColumn` + `Parser`: aggiunti `tableId`, `cellCount`, `nullCount`; restituite anche le colonne tutte vuote (`ParserTest`)
 - [x] Comando `stats [n]`: legge il dataset riga per riga con il `Parser` → `results/stats/*.csv`, `results/figures/*.png` (dataset completo: 1 min 43 s)
 - [x] Grafici con XChart (`StatsCharts.write`): `rows_hist`, `cols_hist`, `distinct_hist` (punti, asse Y log; asse X log se i valori coprono > 2 ordini di grandezza) e `column_types` (barre) — provati su dati finti
-- [ ] Report: compilare `docs/report/DATASET.md` — fatte statistiche richieste, tipi di colonna e frequenza dei valori; mancano anomalie e implicazioni
+- [x] Anomalie: contatori nel `Parser` (`anomalies()`, `ParserTest`) + `results/stats/anomalies.csv` scritto da `stats` (`MainTest`); 78.061 tabelle con celle header fuori dalla riga 0 → D14
+- [ ] Report: compilare `docs/report/DATASET.md` — fatte statistiche richieste, tipi di colonna, frequenza dei valori e anomalie; mancano le implicazioni
 
 ## F3 — Indicizzazione
 - [x] `ColumnIndexer` (un documento per colonna: `id`, `table_id`, `header`, `page`, `values`) + test (`ColumnIndexerTest`, 4 test)

@@ -152,7 +152,7 @@ Nessun pruning né early termination (è la definizione di MergeList).
 |---|---|---|
 | `check` | mostra i percorsi di `config.properties` e controlla che il dataset esista | fatto |
 | `index <nome> [n]` | indicizza le prime `n` tabelle (tutte se omesso) in `<index.dir>/<nome>`; es. `index full`, `index p10 55027`; riepilogo in `results/index/<nome>.csv` | fatto |
-| `stats [n]` | statistiche delle prime `n` tabelle (tutte se omesso) → `results/stats/` + grafici | fatto |
+| `stats [n]` | statistiche delle prime `n` tabelle (tutte se omesso) e anomalie (`anomalies.csv`) → `results/stats/` + grafici | fatto |
 | `index-stats [nome]` | frequenza dei valori letta dall'indice (default `full`; classe `stats.IndexStats`) → `results/stats/values_summary.csv`, `posting_length_distribution.csv`, `top_values.csv` + `results/figures/posting_length_hist.png` | fatto |
 | `search <nome> <tableId> <colonna> [k]` | top-k con MergeList (k = 10 di default): overlap, pagina, header, tempo, costi | fatto |
 | `bench <e2\|e3\|e4>` | esperimenti di correttezza ed efficienza → `results/<esp>/` (codice in `eval`, una classe per esperimento) | e2, e3, e4 fatti |
@@ -211,6 +211,6 @@ I sottoinsiemi per E2 ed E4 non sono file separati: sono indici costruiti sulle 
 |---|---|
 | Dataset grande (memoria/disco) | streaming, `RAMBufferSizeMB` configurato, commit periodici, prove prima su un sottoinsieme |
 | Valori molto frequenti (anni, numeri piccoli, "yes") con posting list enormi | misurati nelle statistiche; discussi come falsi positivi in E5; nessun filtro (D7) |
-| Tabelle malformate: ~5% con celle unite o mancanti, outlier fino a 28.999 colonne (vedi `docs/notes/dataset-exploration.md`) | il reader tollera e conta le anomalie; **trattamento di celle unite e outlier da decidere** (prossima decisione in `docs/report/DECISIONS.md`) |
+| Tabelle malformate: ~5% con celle unite o mancanti, outlier fino a 28.999 colonne (vedi `docs/notes/dataset-exploration.md`) | il reader tollera e conta le anomalie (`results/stats/anomalies.csv`); celle mancanti non ricostruite e outlier non filtrati (D13), header fuori dalla riga 0 scartati (D14) |
 | Nessun ground truth per l'efficacia | criteri di rilevanza e soglie scritti prima di guardare i risultati |
 
