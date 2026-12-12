@@ -49,15 +49,46 @@
 ---
 
 ## E1 — Correttezza sul dataset giocattolo
-- **Obiettivo:** verificare che MergeList restituisca esattamente i top-k attesi.
-- **Ipotesi:** MergeList, brute force e BooleanQuery coincidono con i risultati calcolati a mano.
-- **Dati e parametri:** `data/toy/` (~12 tabelle scritte a mano).
-- **Metriche:** test superati / test totali; coincidenza top-k.
-- **Casi limite:** overlap 0, pareggi, duplicati nella query, maiuscole/spazi, nulli, k > candidati, esclusione della tabella query.
-- **Comando / commit / output:** `mvn -f mergelist/pom.xml test` · _hash_ · report JUnit
-- **Risultati:** _da compilare_
-- **Interpretazione:** _da compilare_
+- **Obiettivo:** verificare che MergeList restituisca il top-k corretto su un dataset abbastanza piccolo da calcolare
+  i risultati a mano, e che coincida con BruteForce e con Lucene (BooleanQuery).
+- **Ipotesi:** MergeList restituisce le stesse colonne, con gli stessi overlap e nello stesso ordine di BruteForce
+  (l'oracolo) e di BooleanQuery. Gli overlap attesi calcolati a mano coincidono con quelli prodotti dal sistema.
+- **Dati e parametri:** `data/toy/tables.json`, 15 tabelle e 24 colonne (descrizione e risultati attesi in
+  `data/toy/README.md`). Indice costruito con `Main.buildIndex` in una cartella temporanea. k = 5, 7 e 1000 (k = 1000
+  significa "tutti i candidati": sul toy sono al massimo 9). Overlap calcolato su insiemi di valori distinti dopo
+  `Normalizer`; a parità di overlap vince il docId più basso. Nessun elemento casuale.
+- **Metriche:** esito di ciascun test (liste di `Tabella.colonna=overlap` uguali agli attesi, confronto con
+  `assertEquals`). Per l'equivalenza tra i tre metodi: numero di colonne usate come query senza differenze (24 su 24).
+- **Comando / commit / output:** `mvn -f mergelist/pom.xml test -Dtest=ToyE1Test` · commit: _da compilare dopo il commit_ ·
+  output: console di Maven (`BUILD SUCCESS`); `mergelist/target/surefire-reports/` non è versionato, quindi per il report
+  copiare l'output in `results/e1/` _da fare_.
+- **Risultati:** 12 test eseguiti, 0 falliti, 0 errori, 0 ignorati, 2,1 s (esecuzione del 12/12/2026).
 
+  | Test | Caso verificato | Esito |
+  |---|---|---|
+  | `toyIsFullyIndexed` | 15 tabelle, 24 colonne lette e 24 indicizzate | ok |
+  | `top5OfCities` | top-5 di `Toy_Cities.city`: overlap 7, 5, 4, 4, 3 | ok |
+  | `topKOfRegions` | altra colonna: due candidati, overlap 4 e 2 | ok |
+  | `columnsWithZeroOverlapAreNotReturned` | colonne con overlap 0 (frutta, anni) assenti | ok |
+  | `queryWithNoMatchesReturnsEmptyList` | `Toy_Ghost`: nessun match, lista vuota | ok |
+  | `tiesAreBrokenByLowerDocId` | pareggi a 4 e a 3 ordinati per docId crescente | ok |
+  | `duplicatesInTheQueryCountOnce` | 9 righe con un duplicato: la query vale 8 valori | ok |
+  | `messyValuesAreNormalizedBeforeMatching` | `ROMA`, `" roma "`, `Roma`, ... → 3 valori; overlap attesi 3, 3, 3, 3, 3, 3, 2, 2, 2, 1 | ok |
+  | `emptyCellsAreNotValues` | celle vuote o assenti non contano (query da 2 valori) | ok |
+  | `kLargerThanCandidatesReturnsAllCandidates` | k = 1000: 9 risultati, nessun errore | ok |
+  | `queryTableIsExcludedFromResults` | `Toy_Cities.sede_legale` (overlap 8) esclusa | ok |
+  | `mergeListEqualsBruteForceEqualsBooleanQuery` | 24 query: MergeList = BruteForce = BooleanQuery | ok |
+
+- **Interpretazione:** tutti i casi previsti dalla traccia danno il risultato atteso. L'esito conferma due assunzioni che
+  il toy rendeva verificabili: il `Normalizer` fa trim e minuscolo (query da 8 e da 3 valori distinti), e i docId seguono
+  l'ordine delle colonne nel file (pareggi risolti come previsto). MergeList coincide con l'oracolo e con Lucene su tutte
+  le colonne del toy, quindi il confronto su indici più grandi (E2) parte da un'implementazione corretta sui casi limite.
+- **Limiti:** il toy è molto piccolo e non dice nulla sull'efficienza (E3 ed E4). BruteForce e MergeList usano lo stesso
+  `Normalizer` e lo stesso indice: l'equivalenza tra i metodi non scoprirebbe un errore comune a entrambi, che è
+  coperto solo dai test con risultati calcolati a mano. Il punteggio di BooleanQuery è arrotondato a intero, esatto qui
+  perché gli overlap sono piccoli.
+
+  
 ## E2 — Correttezza su dati reali
 - **Obiettivo:** confermare che MergeList è corretto anche su query reali, non solo sui casi costruiti a mano.
 - **Ipotesi:** 100% delle query con top-10 coincidente con il brute force (l'oracolo).
