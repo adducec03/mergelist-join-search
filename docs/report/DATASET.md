@@ -36,6 +36,22 @@ almeno una cella non di header; valore nullo = cella di dati con testo vuoto (le
 | Numero di colonne per tabella | `results/figures/cols_hist.png` | dati: `results/stats/columns_distribution.csv`; massimo 1.000 colonne |
 | Valori distinti per colonna | `results/figures/distinct_hist.png` | dati: `results/stats/distinct_values_distribution.csv`; 23.146 colonne senza valori |
 
+![Righe per tabella](../../results/figures/rows_hist.png)
+
+*Righe per tabella (scala log-log). La maggior parte delle tabelle ha meno di 20 righe (picco a 6, media 17,05); la
+coda arriva a 6.101. Spicca un punto fuori dalla retta a **esattamente 100 righe**: vedi Anomalie.*
+
+![Colonne per tabella](../../results/figures/cols_hist.png)
+
+*Colonne per tabella (scala log-log). Le tabelle sono strette: picco a 3 colonne, media 4,32; poche centinaia di
+tabelle superano le 50 colonne.*
+
+![Valori distinti per colonna](../../results/figures/distinct_hist.png)
+
+*Valori distinti per colonna (scala log-log). È la dimensione tipica di una query: mediana 6, il 75,2% delle colonne
+con valori ne ha al massimo 10 (le colonne senza valori, 0 sull'asse x, non compaiono in scala log). Anche qui un punto
+anomalo a **esattamente 100 valori**.*
+
 ## Statistiche extra (scelte dal gruppo)
 
 ### Frequenza dei valori (lunghezza delle posting list)
@@ -53,7 +69,12 @@ cioè quanti posting MergeList legge quando quel valore è nella query. Valori g
 | Quota dei posting nei 100 / 1.000 valori più frequenti | 12,12% / 20,71% | `results/stats/values_summary.csv` |
 | Top 20 valori più frequenti | vedi sotto | `results/stats/top_values.csv` |
 
-Grafico: `results/figures/posting_length_hist.png` (scala log-log; dati: `results/stats/posting_length_distribution.csv`).
+![Frequenza dei valori](../../results/figures/posting_length_hist.png)
+
+*Grafico `results/figures/posting_length_hist.png` (scala log-log; dati: `results/stats/posting_length_distribution.csv`).
+Per ogni lunghezza di posting list, quanti valori la hanno. I punti stanno quasi su una retta: legge di potenza. Milioni
+di valori compaiono in una sola colonna (in alto a sinistra), pochissimi in centinaia di migliaia (in basso a destra):
+sono loro a rendere costose le query di MergeList.*
 
 Top 10 (da `results/stats/top_values.csv`): `turnout` (341.219 colonne), `majority` (233.153), `swing` (111.245),
 `1` (81.232), `conservative` (74.332), `informal votes` (67.973), `labour` (67.967), `2` (67.738),
@@ -62,7 +83,9 @@ risultati sportivi (`1–1`, `1–0`, `2–1`).
 
 ### Tipi di colonna
 
-Grafico: `results/figures/column_types.png`.
+![Tipi di colonna](../../results/figures/column_types.png)
+
+*Grafico `results/figures/column_types.png`: numero di colonne per tipo.*
 
 | Tipo | % colonne | Criterio di classificazione |
 |---|---|---|
@@ -88,6 +111,7 @@ indicizzate da `results/index/full.csv`.
 | Celle header fuori dalla riga 0 | 884.710, in 78.061 tabelle (14,2%) | scartate (D14): header ripetuti o su più livelli, righe riassuntive, header di riga |
 | Tabelle senza celle di dati | 0 | — |
 | Colonne senza valori (tutte le celle vuote) | 23.146 | contate nelle statistiche, non indicizzate |
+| Tabelle con esattamente 100 righe | 5.074, contro 136 con 99 righe e 155 con 101 (`results/stats/rows_distribution.csv`); allo stesso modo 9.982 colonne con 100 valori distinti, contro 342 e 285 (`distinct_values_distribution.csv`) | nessuno; ipotesi da verificare: tabelle troncate a 100 righe durante l'estrazione originale |
 | Colonne non indicizzate in totale | 35.607 (= 2.378.526 lette − 2.342.919 indicizzate) | le 23.146 vuote + 12.461 con soli marcatori di nullo dopo la normalizzazione (`-`, `n/a`, …) o valori troppo lunghi |
 
 Nota per E5b: le 39.732 tabelle senza header hanno colonne chiamate `column_<n>`; nel confronto degli header

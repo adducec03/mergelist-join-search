@@ -165,6 +165,17 @@
   Correttezza: in tutte le 1.000 misure Lucene e brute force restituiscono gli stessi top-10 di MergeList
   (colonna `same_as_mergelist`). Ripetibilità: un secondo giro completo (`summary_run1.csv`) dà valori entro il
   10–30% per le latenze sotto il millisecondo e quasi identici per le altre.
+
+  ![E3: latenza e dimensione della query](../../results/e3/latency_vs_query_size.png)
+
+  *`results/e3/latency_vs_query_size.png`: latenza di ogni query rispetto al numero di valori (indice completo, scala
+  log-log). Lucene (arancione) cresce in modo regolare con la query; MergeList (blu) ha un gruppo di query piccole ma
+  lente in alto a sinistra: quelle con valori molto frequenti.*
+
+  ![E3: latenza di MergeList e posting letti](../../results/e3/mergelist_latency_vs_postings.png)
+
+  *`results/e3/mergelist_latency_vs_postings.png`: latenza di MergeList rispetto ai posting letti (scala log-log). I punti
+  seguono una diagonale: il costo dipende dai posting letti, non da quanti valori ha la query.*
 - **Interpretazione:**
   - **Il costo di MergeList è la lunghezza delle posting list, non la dimensione della query** (grafico
     `mergelist_latency_vs_postings.png`: latenza circa proporzionale ai posting letti, su sei ordini di grandezza).
@@ -224,6 +235,16 @@
 
   In tutte le misure Lucene restituisce gli stessi top-10 di MergeList (200/200 per indice). Un secondo giro
   (`summary_run1.csv`) dà latenze entro circa il 10–15%.
+
+  ![E4: costo di indicizzazione](../../results/e4/e4_indexing.png)
+
+  *`results/e4/e4_indexing.png`: tempo (s) e dimensione (MB) dell'indice rispetto alle tabelle indicizzate. La
+  dimensione cresce linearmente; il tempo quasi, con le oscillazioni dovute alla lettura da disco USB.*
+
+  ![E4: latenza delle stesse 200 query](../../results/e4/e4_latency.png)
+
+  *`results/e4/e4_latency.png`: latenza media e mediana delle stesse 200 query al crescere del data lake. La media di
+  MergeList cresce molto più di quella di Lucene; le mediane restano vicine: la differenza sta nelle query costose.*
 - **Interpretazione:**
   - **La dimensione dell'indice cresce linearmente** con le tabelle (`e4_indexing.png`); il tempo di indicizzazione
     anche, con oscillazioni dovute alla lettura del dataset da disco USB.
