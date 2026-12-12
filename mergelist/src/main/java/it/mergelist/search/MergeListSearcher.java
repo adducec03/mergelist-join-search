@@ -59,7 +59,7 @@ public class MergeListSearcher implements Closeable {
 
     /** Top-k columns joinable with the column columnId (e.g. "tableId:2"); its own table is excluded. */
     public SearchResult search(String columnId, int k) throws IOException {
-        Document query = findColumn(columnId);
+        Document query = column(columnId);
         Set<String> values = Set.of(query.getValues(ColumnIndexer.VALUES));
         return search(values, query.get(ColumnIndexer.TABLE_ID), k);
     }
@@ -128,11 +128,11 @@ public class MergeListSearcher implements Closeable {
 
     /** The values of the column columnId, as stored in the index (normalized). */
     public Set<String> values(String columnId) throws IOException {
-        return Set.of(findColumn(columnId).getValues(ColumnIndexer.VALUES));
+        return Set.of(column(columnId).getValues(ColumnIndexer.VALUES));
     }
 
-    /** The stored document of a column; fails if the id is not in the index. */
-    private Document findColumn(String columnId) throws IOException {
+    /** The stored document of a column (id, table_id, header, page, values); fails if the id is not in the index. */
+    public Document column(String columnId) throws IOException {
         TopDocs hits = searcher.search(new TermQuery(new Term(ColumnIndexer.ID, columnId)), 1);
         if (hits.scoreDocs.length == 0) {
             throw new IllegalArgumentException("colonna non trovata nell'indice: " + columnId);

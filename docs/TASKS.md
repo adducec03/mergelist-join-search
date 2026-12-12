@@ -79,8 +79,8 @@
 - [ ] Report: schede E5a ed E5b in `EXPERIMENTS.md`; aggiornare `CHALLENGES.md` con le sfide affrontate nella fase
 
 ## F8 — Demo
-- [ ] Comando `demo`: CLI interattiva (input tabella + colonna, k = 10 di default) con overlap, header, pagina, tempo
-- [ ] Preparare 4–5 query d'esempio significative (un buon join, un falso positivo numerico, una query lunga)
+- [x] Comando `demo [nome]` (classe `Demo`, `DemoTest`): menu di query preparate + id libero; top-10 con overlap, pagina, header, valori in comune; tempi MergeList vs Lucene; riscaldamento all'avvio
+- [x] Preparare 5 query d'esempio (`Demo.QUERIES`, provate sull'indice completo): treni (#1 E5a: join buono + `bavaria` ambiguo), scherma (#18: persone specifiche), partiti malesi (#3: template + 642K posting con 9 valori), anni All-Star (#30: numeri), `Table_of_bases` (256 valori, ~1M posting: efficienza)
 - [ ] Prova completa della demo su indice completo
 
 ## F9 — Presentazione e consegna
