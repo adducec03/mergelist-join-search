@@ -20,3 +20,4 @@ out/
 *.iml
 .DS_Store
 ._*
+mergelist/data/tables.json

@@ -51,10 +51,11 @@ class MainTest {
                 "non JSON",
                 "{\"id\":\"T2\",\"cells\":[" + cell(1, 0, false, "roma") + "]}"));
 
-        Main.IndexSummary summary = Main.buildIndex(dataset, dir.resolve("idx"), Long.MAX_VALUE);
-        assertEquals(2, summary.tables());
-        assertEquals(3, summary.columnsRead());    // T1:0, T1:1, T2:0
-        assertEquals(2, summary.columnsIndexed()); // T1:1 has only the null value "-"
+        Main.Summary summary = Main.buildIndex(dataset, dir.resolve("idx"), Long.MAX_VALUE);
+        Main.IndexSummary indexSummary = summary.indexSummary();
+        assertEquals(2, indexSummary.tables());
+        assertEquals(3, indexSummary.columnsRead());    // T1:0, T1:1, T2:0
+        assertEquals(2, indexSummary.columnsIndexed()); // T1:1 has only the null value "-"
 
         try (DirectoryReader reader = DirectoryReader.open(FSDirectory.open(dir.resolve("idx")))) {
             assertEquals(2, new IndexSearcher(reader).count(
