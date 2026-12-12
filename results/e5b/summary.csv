@@ -1,0 +1,9 @@
+group,queries,p5,p10,map
+all,500,0.5228,0.4932,0.6083
+text,401,0.5865,0.5416,0.6807
+numeric_or_date,99,0.2646,0.2970,0.3153
+
+seed,42
+threshold,0.5
+skipped_queries_without_header,70
+skipped_queries_without_results,37

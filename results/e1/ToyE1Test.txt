@@ -1,0 +1,16 @@
+-------------------------------------------------------------------------------
+Test set: it.mergelist.ToyE1Test
+-------------------------------------------------------------------------------
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.428 s -- in it.mergelist.ToyE1Test
+it.mergelist.ToyE1Test.duplicatesInTheQueryCountOnce -- Time elapsed: 0.020 s
+it.mergelist.ToyE1Test.emptyCellsAreNotValues -- Time elapsed: 0.004 s
+it.mergelist.ToyE1Test.messyValuesAreNormalizedBeforeMatching -- Time elapsed: 0.003 s
+it.mergelist.ToyE1Test.topKOfRegions -- Time elapsed: 0.002 s
+it.mergelist.ToyE1Test.kLargerThanCandidatesReturnsAllCandidates -- Time elapsed: 0.004 s
+it.mergelist.ToyE1Test.mergeListEqualsBruteForceEqualsBooleanQuery -- Time elapsed: 0.046 s
+it.mergelist.ToyE1Test.columnsWithZeroOverlapAreNotReturned -- Time elapsed: 0.001 s
+it.mergelist.ToyE1Test.toyIsFullyIndexed -- Time elapsed: 0.001 s
+it.mergelist.ToyE1Test.tiesAreBrokenByLowerDocId -- Time elapsed: 0.001 s
+it.mergelist.ToyE1Test.queryWithNoMatchesReturnsEmptyList -- Time elapsed: 0.001 s
+it.mergelist.ToyE1Test.top5OfCities -- Time elapsed: 0.001 s
+it.mergelist.ToyE1Test.queryTableIsExcludedFromResults -- Time elapsed: 0.001 s

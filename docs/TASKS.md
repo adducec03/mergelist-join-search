@@ -34,7 +34,7 @@
 - [x] Comando `stats [n]`: legge il dataset riga per riga con il `Parser` → `results/stats/*.csv`, `results/figures/*.png` (dataset completo: 1 min 43 s)
 - [x] Grafici con XChart (`StatsCharts.write`): `rows_hist`, `cols_hist`, `distinct_hist` (punti, asse Y log; asse X log se i valori coprono > 2 ordini di grandezza) e `column_types` (barre) — provati su dati finti
 - [x] Anomalie: contatori nel `Parser` (`anomalies()`, `ParserTest`) + `results/stats/anomalies.csv` scritto da `stats` (`MainTest`); 78.061 tabelle con celle header fuori dalla riga 0 → D14
-- [ ] Report: compilare `docs/report/DATASET.md` — fatte statistiche richieste, tipi di colonna, frequenza dei valori e anomalie; mancano le implicazioni
+- [x] Report: compilare `docs/report/DATASET.md` — statistiche richieste, tipi di colonna, frequenza dei valori, anomalie e implicazioni (restano solo gli hash dei commit e la data di download del dataset)
 
 ## F3 — Indicizzazione
 - [x] `ColumnIndexer` (un documento per colonna: `id`, `table_id`, `header`, `page`, `values`) + test (`ColumnIndexerTest`, 4 test)
@@ -55,7 +55,7 @@
 - [x] Test E1: top-k attesi, overlap 0, pareggi, duplicati nella query, normalizzazione, valori nulli, k > candidati, esclusione tabella della query
 - [x] Test E1: MergeList == BruteForce == BooleanQuery sul giocattolo
 - [x] E2: comando `bench e2`, MergeList vs brute force su 200 query casuali del 10% (seme 42) → 200/200 identiche (`results/e2/`)
-- [x] Report: schede E1 ed E2 in `docs/report/EXPERIMENTS.md` (E2 fatta; manca E1)
+- [x] Report: schede E1 ed E2 in `docs/report/EXPERIMENTS.md` (E1: test `ToyE1Test`, descrizione del toy in `data/toy/README.md`, report in `results/e1/ToyE1Test.txt`)
 
 ## F6 — Efficienza e scalabilità (E3, E4)
 - [x] Campionamento query per fasce di cardinalità 1–10, 11–50, 51–200, >200 (50 per fascia, seme 42); le query sono in `results/e3/measures.csv`
@@ -73,9 +73,9 @@
 - [x] Generare i top-10 e il foglio di giudizio (`eval e5a-prepare` → `results/e5a/judgments.csv`, 300 righe; istruzioni in `results/e5a/README.md`)
 - [ ] E5a: giudizio dei 3 membri, decisione a maggioranza
 - [ ] E5a: comando `eval e5a` (fatto e testato, `E5aEffectivenessTest`): da lanciare a giudizi compilati → P@5, P@10, MAP, categorie dei falsi positivi
-- [ ] E5b: fissare la regola prima di vedere i risultati (Jaccard sui token degli header ≥ 0.5)
-- [ ] E5b: campione ampio (500 query, seme 42) → P@5, P@10, MAP in `results/e5b/`
-- [ ] Confronto E5a vs E5b: concordanza sulle 30 query comuni
+- [x] E5b: fissare la regola prima di vedere i risultati (Jaccard sui token degli header ≥ 0.5; token, header mancanti e scelta delle query nella scheda E5b)
+- [x] E5b: campione ampio (500 query, seme 42) → P@5, P@10, MAP in `results/e5b/` (`eval e5b`, classe `E5bHeaderSimilarity`, `E5bHeaderSimilarityTest`)
+- [ ] Confronto E5a vs E5b: concordanza sulle 30 query comuni (codice fatto e testato: la calcola `eval e5a` → `results/e5b/agreement.csv`; da lanciare a giudizi completi)
 - [ ] Report: schede E5a ed E5b in `EXPERIMENTS.md`; aggiornare `CHALLENGES.md` con le sfide affrontate nella fase
 
 ## F8 — Demo

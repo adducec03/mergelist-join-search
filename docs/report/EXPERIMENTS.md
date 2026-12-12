@@ -59,10 +59,11 @@
   `Normalizer`; a parità di overlap vince il docId più basso. Nessun elemento casuale.
 - **Metriche:** esito di ciascun test (liste di `Tabella.colonna=overlap` uguali agli attesi, confronto con
   `assertEquals`). Per l'equivalenza tra i tre metodi: numero di colonne usate come query senza differenze (24 su 24).
-- **Comando / commit / output:** `mvn -f mergelist/pom.xml test -Dtest=ToyE1Test` · commit: _da compilare dopo il commit_ ·
-  output: console di Maven (`BUILD SUCCESS`); `mergelist/target/surefire-reports/` non è versionato, quindi per il report
-  copiare l'output in `results/e1/` _da fare_.
-- **Risultati:** 12 test eseguiti, 0 falliti, 0 errori, 0 ignorati, 2,1 s (esecuzione del 12/12/2026).
+- **Comando:** `mvn -f mergelist/pom.xml test -Dtest=ToyE1Test -Dsurefire.reportFormat=plain`, poi copia del report
+  `mergelist/target/surefire-reports/it.mergelist.ToyE1Test.txt` in `results/e1/` (la cartella `target/` non è versionata).
+- **Commit:** _da compilare dopo il commit_
+- **Output:** `results/e1/ToyE1Test.txt` (esito e tempo di ogni test).
+- **Risultati:** 12 test eseguiti, 0 falliti, 0 errori, 0 ignorati (`results/e1/ToyE1Test.txt`, esecuzione del 12/12/2026).
 
   | Test | Caso verificato | Esito |
   |---|---|---|
@@ -164,6 +165,17 @@
   Correttezza: in tutte le 1.000 misure Lucene e brute force restituiscono gli stessi top-10 di MergeList
   (colonna `same_as_mergelist`). Ripetibilità: un secondo giro completo (`summary_run1.csv`) dà valori entro il
   10–30% per le latenze sotto il millisecondo e quasi identici per le altre.
+
+  ![E3: latenza e dimensione della query](../../results/e3/latency_vs_query_size.png)
+
+  *`results/e3/latency_vs_query_size.png`: latenza di ogni query rispetto al numero di valori (indice completo, scala
+  log-log). Lucene (arancione) cresce in modo regolare con la query; MergeList (blu) ha un gruppo di query piccole ma
+  lente in alto a sinistra: quelle con valori molto frequenti.*
+
+  ![E3: latenza di MergeList e posting letti](../../results/e3/mergelist_latency_vs_postings.png)
+
+  *`results/e3/mergelist_latency_vs_postings.png`: latenza di MergeList rispetto ai posting letti (scala log-log). I punti
+  seguono una diagonale: il costo dipende dai posting letti, non da quanti valori ha la query.*
 - **Interpretazione:**
   - **Il costo di MergeList è la lunghezza delle posting list, non la dimensione della query** (grafico
     `mergelist_latency_vs_postings.png`: latenza circa proporzionale ai posting letti, su sei ordini di grandezza).
@@ -223,6 +235,16 @@
 
   In tutte le misure Lucene restituisce gli stessi top-10 di MergeList (200/200 per indice). Un secondo giro
   (`summary_run1.csv`) dà latenze entro circa il 10–15%.
+
+  ![E4: costo di indicizzazione](../../results/e4/e4_indexing.png)
+
+  *`results/e4/e4_indexing.png`: tempo (s) e dimensione (MB) dell'indice rispetto alle tabelle indicizzate. La
+  dimensione cresce linearmente; il tempo quasi, con le oscillazioni dovute alla lettura da disco USB.*
+
+  ![E4: latenza delle stesse 200 query](../../results/e4/e4_latency.png)
+
+  *`results/e4/e4_latency.png`: latenza media e mediana delle stesse 200 query al crescere del data lake. La media di
+  MergeList cresce molto più di quella di Lucene; le mediane restano vicine: la differenza sta nelle query costose.*
 - **Interpretazione:**
   - **La dimensione dell'indice cresce linearmente** con le tabelle (`e4_indexing.png`); il tempo di indicizzazione
     anche, con oscillazioni dovute alla lettura del dataset da disco USB.
@@ -273,13 +295,42 @@
   sono i membri del gruppo, che conoscono il sistema.
 
 ## E5b — Efficacia (metrica automatica)
-- **Obiettivo:** stimare l'efficacia su un campione ampio senza giudizio manuale.
-- **Criterio di rilevanza:** Jaccard sui token degli header ≥ 0.5 (fissato prima di vedere i risultati).
-- **Dati e parametri:** 500 query casuali, seme 42, top-10.
-- **Metriche:** P@5, P@10, MAP; concordanza con E5a sulle 30 query comuni.
-- **Comando / commit / output:** _da compilare_ · `results/e5b/`
-- **Risultati:** _da compilare_
-- **Interpretazione:** _da compilare_
+- **Obiettivo:** stimare l'efficacia su un campione ampio senza giudizio manuale, e verificare se una regola
+  automatica sugli header può sostituire il giudizio umano di E5a.
+- **Ipotesi:** la regola premia le colonne con lo stesso header, cioè spesso le tabelle dello stesso template
+  (`Party`–`Party`, `Votes`–`Votes`), che in E5a sono giudicate non joinabili; e penalizza join veri con header
+  diversi (`Replaced by`–`Manager`). Ci si aspetta quindi una concordanza bassa con E5a.
+- **Criterio di rilevanza (fissato prima di vedere i risultati):** Jaccard sui token degli header ≥ 0,5.
+  Token = header in minuscolo, diviso su tutto ciò che non è lettera o cifra (`Height (m / ft)` → {height, m, ft}).
+  Header mancante (`column_<n>`, il nome dato dal Parser, o vuoto) = nessun token = mai rilevante.
+- **Dati e parametri:** indice `full`, top-10 di MergeList; colonne visitate in ordine casuale (seme 42), si prendono
+  le prime **500 con header** e **almeno un risultato** (senza header la regola non si applica; senza risultati non c'è
+  nulla da valutare). Le query saltate sono contate in `summary.csv`.
+- **Metriche:** P@5, P@10, MAP (anche per query testuali e numeriche/date); concordanza con E5a su tutti i 300
+  risultati giudicati: tabella di contingenza, accordo e kappa di Cohen.
+- **Comando:** `java -Xmx4g -jar mergelist/target/mergelist.jar eval e5b`; la concordanza è calcolata da `eval e5a`
+  (servono i giudizi completi).
+- **Commit:** _da compilare dopo il commit_
+- **Output:** `results/e5b/results.csv` (ogni risultato con Jaccard e giudizio), `per_query.csv`, `summary.csv`,
+  `agreement.csv`.
+- **Risultati** (`results/e5b/summary.csv`; 70 colonne saltate perché senza header, 37 senza risultati):
+
+  | Query | n | P@5 | P@10 | MAP |
+  |---|---|---|---|---|
+  | tutte | 500 | 0,523 | 0,493 | 0,608 |
+  | testuali | 401 | 0,587 | 0,542 | 0,681 |
+  | numeriche / date | 99 | 0,265 | 0,297 | 0,315 |
+
+  Dettaglio (`results/e5b/results.csv`): 4.723 risultati, 2.466 rilevanti per la regola, di cui 2.316 con header
+  identico a quello della query (Jaccard = 1). Header delle query più presenti tra i rilevanti: `party` (565),
+  `candidate` (254), `votes` (222).
+  Concordanza con E5a (`results/e5b/agreement.csv`): _da compilare quando i giudizi dei tre membri sono completi_.
+- **Interpretazione (provvisoria):** la regola giudica rilevante circa metà dei risultati, ma quasi sempre perché
+  l'header è identico: per lo più tabelle dello stesso template (elezioni: `party`, `candidate`, `votes`), che in E5a
+  risultano unionabili ma non joinabili. P@10 di E5b misura quindi la somiglianza di schema, non la joinabilità.
+  Da confermare con la concordanza.
+- **Limiti:** header spesso generici (`Name`, `Year`) o mancanti (7,2% delle tabelle senza header,
+  `results/stats/anomalies.csv`); soglia arbitraria (fissata prima); metrica proxy della rilevanza.
 
 ---
 

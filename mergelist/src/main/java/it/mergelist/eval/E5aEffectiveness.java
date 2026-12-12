@@ -123,30 +123,33 @@ public final class E5aEffectiveness {
 
     // ------------------------------------------------------------------ step 2: metrics
 
+    /** One judged result: the query, the result and the decision of the majority. */
+    record Judged(int queryNo, String queryType, String queryId, String queryHeader, int rank, String resultHeader,
+                  boolean relevant, boolean unanimous, String category) {
+    }
+
     /**
-     * Reads the filled judgments file (comma or semicolon separated, as saved by a spreadsheet), decides every
-     * result by majority (relevant if at least 2 judges wrote 1) and writes per_query.csv, summary.csv and
-     * fp_categories.csv into outDir. Missing positions of a top-k shorter than k count as not relevant.
+     * Reads the filled judgments file (comma or semicolon separated, as saved by a spreadsheet) and decides every
+     * result by majority: relevant if at least 2 judges wrote 1. Fails on a missing judgment or one other than 0/1.
      */
-    public static List<Summary> evaluate(Path judgments, Path outDir, int k) throws IOException {
+    static List<Judged> readJudgments(Path judgments) throws IOException {
         List<String> lines = Files.readAllLines(judgments);
-        String headerLine = lines.get(0).replace("﻿", "");
+        String headerLine = lines.get(0).replace("\uFEFF", "");
         char sep = headerLine.contains(";") ? ';' : ',';
         List<String> header = parseLine(headerLine, sep);
         int no = header.indexOf("query_no");
         int type = header.indexOf("query_type");
         int id = header.indexOf("query_id");
+        int queryHeader = header.indexOf("query_header");
         int rank = header.indexOf("rank");
+        int resultHeader = header.indexOf("result_header");
         int category = header.indexOf("categoria_fp");
         int[] judges = {header.indexOf("giudice1"), header.indexOf("giudice2"), header.indexOf("giudice3")};
+        if (no < 0 || rank < 0 || judges[0] < 0 || judges[1] < 0 || judges[2] < 0) {
+            throw new IllegalStateException("intestazione di " + judgments + " non valida: " + headerLine);
+        }
 
-        // query_no -> relevance by rank; type and id of every query
-        Map<Integer, boolean[]> relevance = new TreeMap<>();
-        Map<Integer, String> types = new TreeMap<>();
-        Map<Integer, String> ids = new TreeMap<>();
-        Map<String, Integer> categories = new TreeMap<>();
-        int results = 0;
-        int unanimous = 0;
+        List<Judged> judged = new ArrayList<>();
         for (int i = 1; i < lines.size(); i++) {
             if (lines.get(i).isBlank()) {
                 continue;
@@ -165,21 +168,38 @@ public final class E5aEffectiveness {
                             + v + "'");
                 }
             }
-            int q = Integer.parseInt(f.get(no).trim());
-            int r = Integer.parseInt(f.get(rank).trim());
-            boolean relevant = ones >= 2;
-            relevance.computeIfAbsent(q, x -> new boolean[k])[r - 1] = relevant;
-            types.put(q, f.get(type));
-            ids.put(q, f.get(id));
-            results++;
-            if (ones == 3 || zeros == 3) {
+            String c = category < f.size() && !f.get(category).isBlank() ? f.get(category).trim() : "?";
+            judged.add(new Judged(Integer.parseInt(f.get(no).trim()), f.get(type), f.get(id),
+                    queryHeader < 0 ? "" : f.get(queryHeader), Integer.parseInt(f.get(rank).trim()),
+                    resultHeader < 0 ? "" : f.get(resultHeader), ones >= 2, ones == 3 || zeros == 3, c));
+        }
+        return judged;
+    }
+
+    /**
+     * Computes P@5, P@10 and MAP from the judgments (majority) and writes per_query.csv, summary.csv and
+     * fp_categories.csv into outDir. Missing positions of a top-k shorter than k count as not relevant.
+     */
+    public static List<Summary> evaluate(Path judgments, Path outDir, int k) throws IOException {
+        // query_no -> relevance by rank; type and id of every query
+        Map<Integer, boolean[]> relevance = new TreeMap<>();
+        Map<Integer, String> types = new TreeMap<>();
+        Map<Integer, String> ids = new TreeMap<>();
+        Map<String, Integer> categories = new TreeMap<>();
+        List<Judged> judged = readJudgments(judgments);
+        int unanimous = 0;
+        for (Judged j : judged) {
+            relevance.computeIfAbsent(j.queryNo(), x -> new boolean[k])[j.rank() - 1] = j.relevant();
+            types.put(j.queryNo(), j.queryType());
+            ids.put(j.queryNo(), j.queryId());
+            if (j.unanimous()) {
                 unanimous++;
             }
-            if (!relevant) {
-                String c = category < f.size() && !f.get(category).isBlank() ? f.get(category).trim() : "?";
-                categories.merge(c, 1, Integer::sum);
+            if (!j.relevant()) {
+                categories.merge(j.category(), 1, Integer::sum);
             }
         }
+        int results = judged.size();
 
         List<String> perQuery = new ArrayList<>(List.of("query_no,query_type,query_id,p5,p10,ap"));
         Map<String, List<double[]>> groups = new LinkedHashMap<>();

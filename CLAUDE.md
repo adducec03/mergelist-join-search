@@ -75,6 +75,8 @@ Il programma si lancia dalla **radice del repository** (dove sta `config.propert
 ```bash
 mvn -f mergelist/pom.xml package               # compila, esegue i test, crea mergelist/target/mergelist.jar
 mvn -f mergelist/pom.xml test                  # solo i test
+mvn -f mergelist/pom.xml test -Dtest=ToyE1Test -Dsurefire.reportFormat=plain   # E1 sul dataset giocattolo; poi copiare
+                                               # mergelist/target/surefire-reports/it.mergelist.ToyE1Test.txt in results/e1/
 
 java -jar mergelist/target/mergelist.jar           # elenco dei comandi disponibili
 java -jar mergelist/target/mergelist.jar check     # mostra i percorsi e controlla che il dataset esista
@@ -88,7 +90,8 @@ java -Xmx4g -jar mergelist/target/mergelist.jar bench e3   # E3: tempi MergeList
 java -Xmx4g -jar mergelist/target/mergelist.jar index p25 137568   # indici per E4 (anche p50 275136)
 java -Xmx4g -jar mergelist/target/mergelist.jar bench e4   # E4: stesse 200 query su p10, p25, p50, full → results/e4
 java -jar mergelist/target/mergelist.jar eval e5a-prepare   # E5a: 30 query → results/e5a/judgments.csv (non sovrascrive)
-java -jar mergelist/target/mergelist.jar eval e5a           # E5a: metriche dai giudizi compilati → results/e5a
+java -jar mergelist/target/mergelist.jar eval e5a           # E5a: metriche dai giudizi compilati + accordo con E5b → results/e5a, results/e5b
+java -Xmx4g -jar mergelist/target/mergelist.jar eval e5b    # E5b: 500 query, rilevanza = header simili → results/e5b
 # Per misure di tempo affidabili: indici su disco interno (index.dir) e app pesanti chiuse.
 ```
 
