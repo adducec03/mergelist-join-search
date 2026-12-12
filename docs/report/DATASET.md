@@ -3,7 +3,7 @@
 > Sezione 1 della presentazione (traccia: *caratteristiche del dataset*).
 > Ogni numero deve provenire da `results/stats/` (comandi `stats` e `index-stats`); ogni grafico da `results/figures/`.
 > I numeri di `docs/notes/dataset-exploration.md` servono solo come controllo, non vanno copiati qui.
-> Stato: **da compilare** (fase F2).
+> Stato: compilato (fase F2); le implicazioni rimandano ai risultati degli esperimenti.
 
 ## Provenienza e formato
 
@@ -95,5 +95,51 @@ vanno trattate come header mancanti, altrimenti due colonne `column_0` risultere
 
 ## Cosa ci dicono i dati (implicazioni per il problema)
 
-_Da compilare: es. distribuzioni a coda lunga, valori frequenti che allungano le posting list e producono
-join casuali, quota di colonne numeriche, dimensione tipica di una query._
+Le caratteristiche del dataset che spiegano i risultati degli esperimenti (schede in `EXPERIMENTS.md`).
+
+**1. Tabelle piccole → query piccole e overlap bassi.**
+Le tabelle hanno in media 17,05 righe e 4,32 colonne (`results/stats/summary.csv`); la mediana dei valori distinti
+per colonna è 6 e il 75,2% delle colonne con valori ne ha al massimo 10, solo lo 0,16% più di 200 (calcolati da
+`results/stats/distinct_values_distribution.csv`). Una query tipica ha quindi pochi valori: gli overlap sono piccoli
+(1–2 valori in comune nei join veri) e i pareggi nel top-10 frequenti, per cui l'ordine tra risultati con lo stesso
+overlap dipende solo dal docId (E5a).
+
+**2. Quasi tutti i valori sono unici → posting list corte e query tipiche veloci.**
+Il 78,85% dei 9.281.621 valori distinti compare in una sola colonna; la posting list ha lunghezza mediana 1 e media 2,70
+(`results/stats/values_summary.csv`, grafico `results/figures/posting_length_hist.png`, legge di potenza). Per questo
+MergeList ha latenza mediana di 1,8 ms sull'indice completo (`results/e3/summary.csv`). Inoltre questi valori non
+possono generare nessun join.
+
+**3. Pochi valori frequentissimi → coda lenta di MergeList e falsi positivi.**
+I 100 valori più frequenti contengono il 12,12% di tutti i posting (`results/stats/values_summary.csv`); i primi sono
+`turnout` (341.219 colonne), `majority` (233.153), `swing` (111.245) e numeri piccoli (`results/stats/top_values.csv`).
+MergeList legge per intero queste posting list: le query con 1–10 valori sono in media più lente (10,7 ms) di quelle
+con 51–200 valori (2,2 ms), e una colonna di 9 valori (`Lingga`, partiti malesi) legge 642.432 posting in 50,3 ms
+contro 0,8 ms di Lucene, che grazie al pruning li salta (`results/e3/summary.csv`, `results/e3/measures.csv`).
+Gli stessi valori producono join senza significato (categoria G di E5a).
+
+**4. Dominio sbilanciato e tabelle da template → overlap alto ma tabelle unionabili, non joinabili.**
+I valori più frequenti vengono dai riquadri elettorali di Wikipedia; molte tabelle (elezioni, stagioni sportive,
+campionati) sono generate dallo stesso template e condividono quasi tutti i valori di una colonna (`Party`, `League`,
+`Votes`). MergeList le mette in cima, ma sono istanze diverse dello stesso fenomeno: si impilano (UNION), non si
+uniscono (JOIN). In E5b il 94% dei risultati giudicati rilevanti dalla regola sugli header ha un header identico alla
+query, soprattutto `party`, `candidate`, `votes` (`results/e5b/results.csv`).
+
+**5. Colonne numeriche (16,12%) → join casuali.**
+Numeri, anni e date coincidono per caso tra tabelle che non c'entrano (`results/stats/column_types.csv`; categoria N di
+E5a, es. anni 1970–1980, numeri 1–256 contro il catalogo di Vivaldi). Anche con la regola sugli header le query
+numeriche hanno P@10 = 0,297 contro 0,542 delle testuali (`results/e5b/summary.csv`).
+
+**6. Valori sporchi → join veri persi e falsi positivi.**
+I testi delle celle contengono residui di Wikipedia: dimensioni delle bandierine (`23x15px`), nomi scritti due volte
+(chiave di ordinamento + nome, es. `mršić, stankostanko mršić`), segnaposto come `tbd`. Con l'uguaglianza esatta dopo la
+normalizzazione media, lo stesso allenatore o atleta scritto in modo diverso non viene trovato, mentre `23x15px tbd`
+genera falsi positivi (esempi in `results/e5a/judgments.csv`, query 12, 17, 18). Non quantificato.
+
+**7. Header mancanti o generici → limite della valutazione automatica.**
+Il 7,2% delle tabelle non ha header (39.732, `results/stats/anomalies.csv`) e molti header sono generici (`Name`,
+`Year`, `Votes`): una metrica basata sugli header (E5b) misura la somiglianza di schema più che la joinabilità.
+
+**In sintesi:** su questo data lake l'overlap esatto è calcolato correttamente ed efficientemente per le query tipiche,
+ma premia la somiglianza di formato e di template più di quella di contenuto: i join utili sono spesso quelli con
+overlap basso su valori specifici (persone, luoghi).
