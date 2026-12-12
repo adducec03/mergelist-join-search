@@ -133,37 +133,65 @@ public class Main {
         }
         Path dir = config.indexDir.resolve(name);
         long start = System.currentTimeMillis();
-        IndexSummary summary = buildIndex(config.datasetPath, dir, maxTables);
+        Summary summary = buildIndex(config.datasetPath, dir, maxTables);
         long seconds = (System.currentTimeMillis() - start) / 1000;
         double sizeMb = folderSize(dir) / (1024.0 * 1024.0);
 
+        IndexSummary indexSummary = summary.indexSummary();
         System.out.printf("Indice %s: %d tabelle, %d colonne lette, %d colonne indicizzate, %d s, %.1f MB%n",
-                dir, summary.tables(), summary.columnsRead(), summary.columnsIndexed(), seconds, sizeMb);
+                dir, indexSummary.tables(), indexSummary.columnsRead(), indexSummary.columnsIndexed(), seconds, sizeMb);
         Path csv = Path.of("results/index/" + name + ".csv");
         Files.createDirectories(csv.getParent());
         Files.write(csv, List.of("index,tables,columns_read,columns_indexed,seconds,size_mb",
-                String.format(java.util.Locale.ROOT, "%s,%d,%d,%d,%d,%.1f", name, summary.tables(),
-                        summary.columnsRead(), summary.columnsIndexed(), seconds, sizeMb)));
+                String.format(java.util.Locale.ROOT, "%s,%d,%d,%d,%d,%.1f", name, indexSummary.tables(),
+                        indexSummary.columnsRead(), indexSummary.columnsIndexed(), seconds, sizeMb)));
         System.out.println("Scritto " + csv);
+
+        Path tablesCsv = Path.of("results/index/" + name + "_tables.csv");
+
+        List<String> tableLines = new ArrayList<>();
+        tableLines.add("tableId,tableName,numberColumns");
+
+        Map<String, TableSummary> tableSummaries = summary.tableSummaries();
+        for (TableSummary table : tableSummaries.values()) {
+            tableLines.add(String.format("%s,%s,%d", table.tableId(), table.tableName(), table.numberColumns()));
+        }
+
+        Files.write(tablesCsv, tableLines, StandardCharsets.UTF_8);
+
+        System.out.println("Scritto " + tablesCsv);
     }
 
     /** What buildIndex has done. */
     record IndexSummary(long tables, long columnsRead, long columnsIndexed) {
     }
 
+    record TableSummary(String tableId, String tableName, int numberColumns) {}
+
+    record Summary(IndexSummary indexSummary, Map<String, TableSummary> tableSummaries) {}
+
     /** Reads the first maxTables tables and writes one Lucene document per column into dir. */
-    static IndexSummary buildIndex(Path dataset, Path dir, long maxTables) throws IOException {
+    static Summary buildIndex(Path dataset, Path dir, long maxTables) throws IOException {
         long[] columns = new long[2]; // [read, indexed]
         long tables;
+        Map<String, TableSummary> tableSummaries = new LinkedHashMap<>();
         try (ColumnIndexer indexer = new ColumnIndexer(dir)) {
             tables = readColumns(dataset, maxTables, new Parser(), column -> {
                 columns[0]++;
+
+                tableSummaries.compute(column.getTableId(), (id, existing) -> {
+                    if (existing == null) {
+                        return new TableSummary(id, column.getTableName(), 1);
+                    }
+                    return new TableSummary(id, existing.tableName(), existing.numberColumns() + 1);
+                });
+
                 if (indexer.add(column)) {
                     columns[1]++;
                 }
             });
         }
-        return new IndexSummary(tables, columns[0], columns[1]);
+        return new Summary(new IndexSummary(tables, columns[0], columns[1]), tableSummaries);
     }
 
     /** What to do with each column read from the dataset. */
