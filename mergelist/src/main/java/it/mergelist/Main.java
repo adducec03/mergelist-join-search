@@ -49,7 +49,7 @@ public class Main {
                 }
                 case "index-stats" -> indexStats(config, args.length > 1 ? args[1] : "full");
                 case "demo" -> Demo.run(existingIndex(config, args.length > 1 ? args[1] : "full"), Demo.QUERIES,
-                        System.in, System.out);
+                        System.in, System.out, System.console() != null); // colors only in a real terminal
                 case "eval" -> eval(config, args.length > 1 ? args[1] : "");
                 case "bench" -> bench(config, args.length > 1 ? args[1] : "");
                 case "search" -> {

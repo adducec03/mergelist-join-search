@@ -7,4 +7,4 @@ if not exist "mergelist\target\mergelist.jar" (
     echo Non trovo mergelist\target\mergelist.jar: compila prima con  mvn -f mergelist\pom.xml package 1>&2
     exit /b 1
 )
-java -Xmx4g -jar "mergelist\target\mergelist.jar" %*
+java -Xmx4g --enable-native-access=ALL-UNNAMED -jar "mergelist\target\mergelist.jar" %*

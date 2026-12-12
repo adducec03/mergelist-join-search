@@ -8,4 +8,4 @@ if [ ! -f "$JAR" ]; then
     echo "Non trovo $JAR: compila prima con  mvn -f mergelist/pom.xml package" >&2
     exit 1
 fi
-exec java -Xmx4g -jar "$JAR" "$@"
+exec java -Xmx4g --enable-native-access=ALL-UNNAMED -jar "$JAR" "$@"

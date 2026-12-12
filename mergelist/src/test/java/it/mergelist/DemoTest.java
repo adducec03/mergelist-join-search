@@ -1,5 +1,6 @@
 package it.mergelist;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import it.mergelist.index.ColumnIndexer;
@@ -31,16 +32,18 @@ class DemoTest {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
 
         Demo.run(index, queries, new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)),
-                new PrintStream(bytes, true, StandardCharsets.UTF_8));
+                new PrintStream(bytes, true, StandardCharsets.UTF_8), false);
 
         String out = bytes.toString(StandardCharsets.UTF_8);
         assertTrue(out.contains("1. città"));
-        assertTrue(out.contains("QUERY  Cities  [city]  3 valori: milano | roma | torino"));
-        assertTrue(out.contains(" 1. overlap   2  Italy"));
-        assertTrue(out.contains("in comune: milano | roma"));
-        assertTrue(out.contains("QUERY  Lazio  [town]"));                  // id typed by hand
+        assertTrue(out.contains(" QUERY  Cities  [city]"));
+        assertTrue(out.contains("3 valori: milano · roma · torino"));
+        assertTrue(out.contains("  1     2 ████████░░░░ Italy"));       // 2 of 3 values: 8 of 12 blocks
+        assertTrue(out.contains("in comune: milano · roma"));
+        assertFalse(out.contains("\033["));                             // no colors outside a terminal
+        assertTrue(out.contains(" QUERY  Lazio  [town]"));                  // id typed by hand
         assertTrue(out.contains("Numero non valido."));
         assertTrue(out.contains("Errore: colonna non trovata nell'indice: X:9"));
-        assertTrue(out.contains("stessi risultati: sì"));
+        assertTrue(out.contains("stessi risultati: sì ✓"));
     }
 }
