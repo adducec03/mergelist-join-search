@@ -4,6 +4,7 @@ import it.mergelist.eval.E2Correctness;
 import it.mergelist.eval.E3Efficiency;
 import it.mergelist.eval.E4Scalability;
 import it.mergelist.eval.E5aEffectiveness;
+import it.mergelist.eval.E5bHeaderSimilarity;
 import it.mergelist.importer.Parser;
 import it.mergelist.index.ColumnIndexer;
 import it.mergelist.models.TableColumn;
@@ -299,8 +300,24 @@ public class Main {
                             s.group(), s.queries(), s.p5(), s.p10(), s.map());
                 }
                 System.out.println("Scritti results/e5a/per_query.csv, summary.csv, fp_categories.csv");
+                // agreement of the automatic rule of E5b with the judges, on the same results
+                E5bHeaderSimilarity.Agreement a = E5bHeaderSimilarity.agreement(judgments,
+                        Path.of("results/e5b/agreement.csv"));
+                System.out.printf(java.util.Locale.ROOT, "E5b vs E5a: %d risultati, accordo %.3f, kappa di Cohen %.3f "
+                        + "(giudici 1/regola 1: %d, solo giudici: %d, solo regola: %d, nessuno: %d)%n", a.results(),
+                        a.agreement(), a.kappa(), a.bothRelevant(), a.onlyJudges(), a.onlyRule(), a.neither());
+                System.out.println("Scritto results/e5b/agreement.csv");
             }
-            default -> throw new IllegalStateException("uso: eval e5a-prepare | eval e5a");
+            case "e5b" -> {
+                // E5b: 500 columns of the full index with a header and at least one result, seed 42, top-10
+                for (E5bHeaderSimilarity.Summary s : E5bHeaderSimilarity.run(existingIndex(config, "full"),
+                        Path.of("results/e5b"), 500, 42, 10)) {
+                    System.out.printf(java.util.Locale.ROOT, "E5b %-16s query: %3d  P@5 %.3f  P@10 %.3f  MAP %.3f%n",
+                            s.group(), s.queries(), s.p5(), s.p10(), s.map());
+                }
+                System.out.println("Scritti results/e5b/results.csv, per_query.csv, summary.csv");
+            }
+            default -> throw new IllegalStateException("uso: eval e5a-prepare | eval e5a | eval e5b");
         }
     }
 
@@ -354,7 +371,8 @@ public class Main {
         System.out.println("  bench e3           E3: tempi di MergeList, Lucene (full, p10) e brute force (p10) -> results/e3");
         System.out.println("  bench e4           E4: stesse 200 query su p10, p25, p50, full -> results/e4");
         System.out.println("  eval e5a-prepare   E5a: sceglie 30 query (indice full) e scrive results/e5a/judgments.csv da giudicare");
-        System.out.println("  eval e5a           E5a: legge i giudizi compilati e calcola P@5, P@10, MAP -> results/e5a");
+        System.out.println("  eval e5a           E5a: legge i giudizi compilati, calcola P@5, P@10, MAP e l'accordo con E5b -> results/e5a");
+        System.out.println("  eval e5b           E5b: 500 query, rilevanza = header simili (Jaccard >= 0.5) -> results/e5b");
         System.out.println("  demo [nome]        demo live sull'indice (default full): query preparate o id libero, MergeList vs Lucene");
         System.out.println("  search <nome> <tableId> <colonna> [k]");
         System.out.println("                     top-k colonne (default 10) con piu' valori in comune con la colonna indicata;");

@@ -73,9 +73,9 @@
 - [x] Generare i top-10 e il foglio di giudizio (`eval e5a-prepare` → `results/e5a/judgments.csv`, 300 righe; istruzioni in `results/e5a/README.md`)
 - [ ] E5a: giudizio dei 3 membri, decisione a maggioranza
 - [ ] E5a: comando `eval e5a` (fatto e testato, `E5aEffectivenessTest`): da lanciare a giudizi compilati → P@5, P@10, MAP, categorie dei falsi positivi
-- [ ] E5b: fissare la regola prima di vedere i risultati (Jaccard sui token degli header ≥ 0.5)
-- [ ] E5b: campione ampio (500 query, seme 42) → P@5, P@10, MAP in `results/e5b/`
-- [ ] Confronto E5a vs E5b: concordanza sulle 30 query comuni
+- [x] E5b: fissare la regola prima di vedere i risultati (Jaccard sui token degli header ≥ 0.5; token, header mancanti e scelta delle query nella scheda E5b)
+- [x] E5b: campione ampio (500 query, seme 42) → P@5, P@10, MAP in `results/e5b/` (`eval e5b`, classe `E5bHeaderSimilarity`, `E5bHeaderSimilarityTest`)
+- [ ] Confronto E5a vs E5b: concordanza sulle 30 query comuni (codice fatto e testato: la calcola `eval e5a` → `results/e5b/agreement.csv`; da lanciare a giudizi completi)
 - [ ] Report: schede E5a ed E5b in `EXPERIMENTS.md`; aggiornare `CHALLENGES.md` con le sfide affrontate nella fase
 
 ## F8 — Demo

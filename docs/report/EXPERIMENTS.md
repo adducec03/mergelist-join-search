@@ -273,13 +273,42 @@
   sono i membri del gruppo, che conoscono il sistema.
 
 ## E5b — Efficacia (metrica automatica)
-- **Obiettivo:** stimare l'efficacia su un campione ampio senza giudizio manuale.
-- **Criterio di rilevanza:** Jaccard sui token degli header ≥ 0.5 (fissato prima di vedere i risultati).
-- **Dati e parametri:** 500 query casuali, seme 42, top-10.
-- **Metriche:** P@5, P@10, MAP; concordanza con E5a sulle 30 query comuni.
-- **Comando / commit / output:** _da compilare_ · `results/e5b/`
-- **Risultati:** _da compilare_
-- **Interpretazione:** _da compilare_
+- **Obiettivo:** stimare l'efficacia su un campione ampio senza giudizio manuale, e verificare se una regola
+  automatica sugli header può sostituire il giudizio umano di E5a.
+- **Ipotesi:** la regola premia le colonne con lo stesso header, cioè spesso le tabelle dello stesso template
+  (`Party`–`Party`, `Votes`–`Votes`), che in E5a sono giudicate non joinabili; e penalizza join veri con header
+  diversi (`Replaced by`–`Manager`). Ci si aspetta quindi una concordanza bassa con E5a.
+- **Criterio di rilevanza (fissato prima di vedere i risultati):** Jaccard sui token degli header ≥ 0,5.
+  Token = header in minuscolo, diviso su tutto ciò che non è lettera o cifra (`Height (m / ft)` → {height, m, ft}).
+  Header mancante (`column_<n>`, il nome dato dal Parser, o vuoto) = nessun token = mai rilevante.
+- **Dati e parametri:** indice `full`, top-10 di MergeList; colonne visitate in ordine casuale (seme 42), si prendono
+  le prime **500 con header** e **almeno un risultato** (senza header la regola non si applica; senza risultati non c'è
+  nulla da valutare). Le query saltate sono contate in `summary.csv`.
+- **Metriche:** P@5, P@10, MAP (anche per query testuali e numeriche/date); concordanza con E5a su tutti i 300
+  risultati giudicati: tabella di contingenza, accordo e kappa di Cohen.
+- **Comando:** `java -Xmx4g -jar mergelist/target/mergelist.jar eval e5b`; la concordanza è calcolata da `eval e5a`
+  (servono i giudizi completi).
+- **Commit:** _da compilare dopo il commit_
+- **Output:** `results/e5b/results.csv` (ogni risultato con Jaccard e giudizio), `per_query.csv`, `summary.csv`,
+  `agreement.csv`.
+- **Risultati** (`results/e5b/summary.csv`; 70 colonne saltate perché senza header, 37 senza risultati):
+
+  | Query | n | P@5 | P@10 | MAP |
+  |---|---|---|---|---|
+  | tutte | 500 | 0,523 | 0,493 | 0,608 |
+  | testuali | 401 | 0,587 | 0,542 | 0,681 |
+  | numeriche / date | 99 | 0,265 | 0,297 | 0,315 |
+
+  Dettaglio (`results/e5b/results.csv`): 4.723 risultati, 2.466 rilevanti per la regola, di cui 2.316 con header
+  identico a quello della query (Jaccard = 1). Header delle query più presenti tra i rilevanti: `party` (565),
+  `candidate` (254), `votes` (222).
+  Concordanza con E5a (`results/e5b/agreement.csv`): _da compilare quando i giudizi dei tre membri sono completi_.
+- **Interpretazione (provvisoria):** la regola giudica rilevante circa metà dei risultati, ma quasi sempre perché
+  l'header è identico: per lo più tabelle dello stesso template (elezioni: `party`, `candidate`, `votes`), che in E5a
+  risultano unionabili ma non joinabili. P@10 di E5b misura quindi la somiglianza di schema, non la joinabilità.
+  Da confermare con la concordanza.
+- **Limiti:** header spesso generici (`Name`, `Year`) o mancanti (7,2% delle tabelle senza header,
+  `results/stats/anomalies.csv`); soglia arbitraria (fissata prima); metrica proxy della rilevanza.
 
 ---
 
