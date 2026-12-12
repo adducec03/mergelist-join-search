@@ -75,6 +75,8 @@ Il programma si lancia dalla **radice del repository** (dove sta `config.propert
 ```bash
 mvn -f mergelist/pom.xml package               # compila, esegue i test, crea mergelist/target/mergelist.jar
 mvn -f mergelist/pom.xml test                  # solo i test
+mvn -f mergelist/pom.xml test -Dtest=ToyE1Test -Dsurefire.reportFormat=plain   # E1 sul dataset giocattolo; poi copiare
+                                               # mergelist/target/surefire-reports/it.mergelist.ToyE1Test.txt in results/e1/
 
 java -jar mergelist/target/mergelist.jar           # elenco dei comandi disponibili
 java -jar mergelist/target/mergelist.jar check     # mostra i percorsi e controlla che il dataset esista

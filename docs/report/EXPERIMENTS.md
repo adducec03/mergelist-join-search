@@ -59,10 +59,11 @@
   `Normalizer`; a parità di overlap vince il docId più basso. Nessun elemento casuale.
 - **Metriche:** esito di ciascun test (liste di `Tabella.colonna=overlap` uguali agli attesi, confronto con
   `assertEquals`). Per l'equivalenza tra i tre metodi: numero di colonne usate come query senza differenze (24 su 24).
-- **Comando / commit / output:** `mvn -f mergelist/pom.xml test -Dtest=ToyE1Test` · commit: _da compilare dopo il commit_ ·
-  output: console di Maven (`BUILD SUCCESS`); `mergelist/target/surefire-reports/` non è versionato, quindi per il report
-  copiare l'output in `results/e1/` _da fare_.
-- **Risultati:** 12 test eseguiti, 0 falliti, 0 errori, 0 ignorati, 2,1 s (esecuzione del 12/12/2026).
+- **Comando:** `mvn -f mergelist/pom.xml test -Dtest=ToyE1Test -Dsurefire.reportFormat=plain`, poi copia del report
+  `mergelist/target/surefire-reports/it.mergelist.ToyE1Test.txt` in `results/e1/` (la cartella `target/` non è versionata).
+- **Commit:** _da compilare dopo il commit_
+- **Output:** `results/e1/ToyE1Test.txt` (esito e tempo di ogni test).
+- **Risultati:** 12 test eseguiti, 0 falliti, 0 errori, 0 ignorati (`results/e1/ToyE1Test.txt`, esecuzione del 12/12/2026).
 
   | Test | Caso verificato | Esito |
   |---|---|---|
