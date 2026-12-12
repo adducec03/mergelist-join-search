@@ -1,0 +1,2 @@
+index,tables,columns_read,columns_indexed,seconds,size_mb
+test_0,10,16,16,1,0.0
