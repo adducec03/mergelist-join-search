@@ -92,6 +92,10 @@ java -jar mergelist/target/mergelist.jar eval e5a           # E5a: metriche dai 
 # Per misure di tempo affidabili: indici su disco interno (index.dir) e app pesanti chiuse.
 ```
 
+Scorciatoia: `./mergelist.sh <comando> [argomenti]` equivale a `java -Xmx4g -jar mergelist/target/mergelist.jar ...`
+e funziona da qualunque cartella (es. `./mergelist.sh demo`, `./mergelist.sh bench e3`). Su Windows (cmd):
+`mergelist.cmd <comando> [argomenti]`.
+
 ## File e cartelle
 
 - `teoria/`: materiale del corso (sola lettura).
