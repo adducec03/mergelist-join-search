@@ -48,6 +48,8 @@ public class Main {
                     index(config, args[1], args.length > 2 ? Long.parseLong(args[2]) : Long.MAX_VALUE);
                 }
                 case "index-stats" -> indexStats(config, args.length > 1 ? args[1] : "full");
+                case "demo" -> Demo.run(existingIndex(config, args.length > 1 ? args[1] : "full"), Demo.QUERIES,
+                        System.in, System.out, System.console() != null); // colors only in a real terminal
                 case "eval" -> eval(config, args.length > 1 ? args[1] : "");
                 case "bench" -> bench(config, args.length > 1 ? args[1] : "");
                 case "search" -> {
@@ -353,6 +355,7 @@ public class Main {
         System.out.println("  bench e4           E4: stesse 200 query su p10, p25, p50, full -> results/e4");
         System.out.println("  eval e5a-prepare   E5a: sceglie 30 query (indice full) e scrive results/e5a/judgments.csv da giudicare");
         System.out.println("  eval e5a           E5a: legge i giudizi compilati e calcola P@5, P@10, MAP -> results/e5a");
+        System.out.println("  demo [nome]        demo live sull'indice (default full): query preparate o id libero, MergeList vs Lucene");
         System.out.println("  search <nome> <tableId> <colonna> [k]");
         System.out.println("                     top-k colonne (default 10) con piu' valori in comune con la colonna indicata;");
         System.out.println("                     tableId tra virgolette, es. \"http://dbpedia.org/resource/...&ref=4_2\"");

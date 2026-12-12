@@ -157,7 +157,7 @@ Nessun pruning né early termination (è la definizione di MergeList).
 | `search <nome> <tableId> <colonna> [k]` | top-k con MergeList (k = 10 di default): overlap, pagina, header, tempo, costi | fatto |
 | `bench <e2\|e3\|e4>` | esperimenti di correttezza ed efficienza → `results/<esp>/` (codice in `eval`, una classe per esperimento) | e2, e3, e4 fatti |
 | `eval <e5a-prepare\|e5a\|e5b>` | efficacia: `e5a-prepare` sceglie le query e scrive il foglio dei giudizi, `e5a` calcola le metriche dal foglio compilato (classe `eval.E5aEffectiveness`) → `results/e5a/` | e5a fatto, e5b F7 |
-| `demo <nome>` | loop interattivo: tabella + colonna → top-k con overlap, header, pagina, tempo | F8 |
+| `demo [nome]` | demo live (classe `Demo`, indice `full` di default): menu di 5 query preparate (una per messaggio della presentazione) o id libero → query, top-10 con overlap, pagina, header e valori in comune; tempo e posting di MergeList, tempo di Lucene e controllo "stessi risultati"; riscaldamento all'avvio | F8 |
 
 I sottoinsiemi per E2 ed E4 non sono file separati: sono indici costruiti sulle prime `n` tabelle (`index p10 55027`).
 
