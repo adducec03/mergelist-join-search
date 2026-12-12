@@ -20,8 +20,6 @@ valutato su circa **550.000 tabelle di Wikipedia**.
 8. [Struttura del repository](#struttura-del-repository)
 9. [Valutazione sperimentale](#valutazione-sperimentale)
 10. [Test](#test)
-11. [Limiti e sviluppi futuri](#limiti-e-sviluppi-futuri)
-12. [Documentazione](#documentazione)
 
 ---
 
