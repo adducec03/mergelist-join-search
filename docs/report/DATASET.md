@@ -17,7 +17,7 @@
 
 ## Statistiche richieste dalla traccia
 
-Comando: `java -jar mergelist/target/mergelist.jar stats` (dataset completo, 1 min 43 s; 2 min 36 s dal disco USB con il conteggio delle anomalie), commit: _da compilare dopo il commit_.
+Comando: `java -jar mergelist/target/mergelist.jar stats` (dataset completo, 1 min 43 s; 2 min 36 s dal disco USB con il conteggio delle anomalie), commit: `d4f1c0c` (statistiche), `22f4855` (conteggio delle anomalie).
 
 | Statistica | Valore | Fonte |
 |---|---|---|
@@ -56,7 +56,7 @@ anomalo a **esattamente 100 valori**.*
 
 ### Frequenza dei valori (lunghezza delle posting list)
 
-Comando: `java -jar mergelist/target/mergelist.jar index-stats full` (indice completo, 3 s), commit: _da compilare dopo il commit_.
+Comando: `java -jar mergelist/target/mergelist.jar index-stats full` (indice completo, 3 s), commit: `692d49c`.
 La lunghezza della posting list di un valore (`docFreq` del termine, D11) è il numero di colonne che lo contengono,
 cioè quanti posting MergeList legge quando quel valore è nella query. Valori già normalizzati (`Normalizer`).
 

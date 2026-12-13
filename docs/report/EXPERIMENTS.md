@@ -61,7 +61,7 @@
   `assertEquals`). Per l'equivalenza tra i tre metodi: numero di colonne usate come query senza differenze (24 su 24).
 - **Comando:** `mvn -f mergelist/pom.xml test -Dtest=ToyE1Test -Dsurefire.reportFormat=plain`, poi copia del report
   `mergelist/target/surefire-reports/it.mergelist.ToyE1Test.txt` in `results/e1/` (la cartella `target/` non è versionata).
-- **Commit:** _da compilare dopo il commit_
+- **Commit:** `0a26d41`
 - **Output:** `results/e1/ToyE1Test.txt` (esito e tempo di ogni test).
 - **Risultati:** 12 test eseguiti, 0 falliti, 0 errori, 0 ignorati (`results/e1/ToyE1Test.txt`, esecuzione del 12/12/2026).
 
@@ -98,8 +98,8 @@
   Valori per query: da 1 a 108, mediana 6 (`results/e2/queries.csv`).
 - **Metriche:** coincidenza top-k (metrica ufficiale) e top-k identico; tempo medio per query, solo indicativo
   (nessun warm-up: le misure di efficienza sono in E3).
-- **Comando / commit / output:** `java -Xmx4g -jar mergelist/target/mergelist.jar bench e2` · commit: _da compilare
-  dopo il commit_ · `results/e2/queries.csv` (una riga per query), `results/e2/summary.csv`
+- **Comando / commit / output:** `java -Xmx4g -jar mergelist/target/mergelist.jar bench e2` · commit: `536f858`
+  (ultima esecuzione; prima versione `d7860ab`) · `results/e2/queries.csv` (una riga per query), `results/e2/summary.csv`
 - **Risultati:**
 
   | Query | Coincidenza top-10 | Top-10 identico | Tempo medio MergeList | Tempo medio brute force |
@@ -131,7 +131,7 @@
 - **Metriche:** latenza (media, p50, p95), posting letti e candidati (solo MergeList), coincidenza dei risultati con
   MergeList; tempo di indicizzazione e dimensione dell'indice.
 - **Comando / commit / output:** `java -Xmx4g -jar mergelist/target/mergelist.jar bench e3` (circa 7 min) · commit:
-  _da compilare dopo il commit_ · `results/e3/measures.csv` (una riga per query e metodo), `results/e3/summary.csv`,
+  `536f858` · `results/e3/measures.csv` (una riga per query e metodo), `results/e3/summary.csv`,
   `results/e3/summary_run1.csv` (primo dei due giri), `results/e3/latency_vs_query_size.png`,
   `results/e3/mergelist_latency_vs_postings.png`
 - **Risultati:**
@@ -211,7 +211,7 @@
   (media, p50, p95) di MergeList e Lucene; posting letti da MergeList.
 - **Comando / commit / output:** indici: `index p25 137568`, `index p50 275136` (più `p10` e `full` già costruiti) →
   `results/index/*.csv`; esperimento: `java -Xmx4g -jar mergelist/target/mergelist.jar bench e4` (circa 15 s) ·
-  commit: _da compilare dopo il commit_ · `results/e4/measures.csv`, `results/e4/summary.csv`,
+  commit: `aaa1a0b` · `results/e4/measures.csv`, `results/e4/summary.csv`,
   `results/e4/summary_run1.csv` (primo dei due giri), `results/e4/e4_indexing.png`, `results/e4/e4_latency.png`
 - **Risultati:**
 
@@ -287,7 +287,7 @@
   unanime; distribuzione delle categorie di falsi positivi. Posizioni mancanti di un top-10 più corto = non rilevanti.
 - **Comando:** `java -jar mergelist/target/mergelist.jar eval e5a-prepare` (una volta: crea `results/e5a/judgments.csv`,
   300 risultati; non sovrascrive un file esistente), poi, a giudizi compilati, `java -jar mergelist/target/mergelist.jar eval e5a`.
-- **Commit:** _da compilare dopo il commit_
+- **Commit:** `301ee10` (metriche; giudizi definitivi in `35635d8`)
 - **Output:** `results/e5a/judgments.csv` (giudizi), `per_query.csv`, `summary.csv`, `fp_categories.csv`; istruzioni per i giudici in `results/e5a/README.md`.
 - **Risultati** (`results/e5a/summary.csv`, giudizi del 13/12/2026, decisione a maggioranza su 300 risultati):
 
@@ -334,7 +334,7 @@
   risultati giudicati: tabella di contingenza, accordo e kappa di Cohen.
 - **Comando:** `java -Xmx4g -jar mergelist/target/mergelist.jar eval e5b`; la concordanza è calcolata da `eval e5a`
   (servono i giudizi completi).
-- **Commit:** _da compilare dopo il commit_
+- **Commit:** `5bdeba2` (E5b); `301ee10` (concordanza con E5a)
 - **Output:** `results/e5b/results.csv` (ogni risultato con Jaccard e giudizio), `per_query.csv`, `summary.csv`,
   `agreement.csv`.
 - **Risultati** (`results/e5b/summary.csv`; 70 colonne saltate perché senza header, 37 senza risultati):

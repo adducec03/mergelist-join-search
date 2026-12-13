@@ -21,7 +21,7 @@
 - [x] `Parser` (`it.mergelist.importer`): una riga del dataset → lista di `TableColumn`, ricostruita da `Coordinates` (`ParserTest`)
 - [x] `Normalizer` (`it.mergelist.importer`): NFKC, minuscolo, trim, spazi collassati, scarto dei valori nulli; accenti mantenuti (`NormalizerTest`, 6 test)
 - [x] Righe JSON non valide saltate e contate (in `Main.readStats`)
-- [ ] Report: aggiornare `docs/report/CHALLENGES.md` con le sfide affrontate nella fase; decisioni nuove in `DECISIONS.md`
+- [x] Report: aggiornare `docs/report/CHALLENGES.md` con le sfide affrontate nella fase; decisioni nuove in `DECISIONS.md` (C2, D13)
 
 ## F2 — Statistiche del dataset (SPEC §7.1)
 - [x] `DatasetStats` (`it.mergelist.stats`): n. tabelle, media righe, media colonne, media valori nulli per tabella — testato su dati di prova
@@ -34,14 +34,14 @@
 - [x] Comando `stats [n]`: legge il dataset riga per riga con il `Parser` → `results/stats/*.csv`, `results/figures/*.png` (dataset completo: 1 min 43 s)
 - [x] Grafici con XChart (`StatsCharts.write`): `rows_hist`, `cols_hist`, `distinct_hist` (punti, asse Y log; asse X log se i valori coprono > 2 ordini di grandezza) e `column_types` (barre) — provati su dati finti
 - [x] Anomalie: contatori nel `Parser` (`anomalies()`, `ParserTest`) + `results/stats/anomalies.csv` scritto da `stats` (`MainTest`); 78.061 tabelle con celle header fuori dalla riga 0 → D14
-- [x] Report: compilare `docs/report/DATASET.md` — statistiche richieste, tipi di colonna, frequenza dei valori, anomalie e implicazioni (restano solo gli hash dei commit e la data di download del dataset)
+- [x] Report: compilare `docs/report/DATASET.md` — statistiche richieste, tipi di colonna, frequenza dei valori, anomalie e implicazioni (resta solo la data di download del dataset; hash dei commit compilati)
 
 ## F3 — Indicizzazione
 - [x] `ColumnIndexer` (un documento per colonna: `id`, `table_id`, `header`, `page`, `values`) + test (`ColumnIndexerTest`, 4 test)
 - [x] Comando `index <nome> [n]` (prime `n` tabelle del dataset; tutte se omesso) → riepilogo in `results/index/<nome>.csv` (test in `MainTest`)
 - [x] Indicizzare il sottoinsieme 10% (`index p10 55027`): 234.545 colonne, 18 s, 88,5 MB (`results/index/p10.csv`)
 - [x] Indicizzare il dataset completo (`index full`): 2.342.919 colonne indicizzate su 2.378.526, 206 s, 672 MB (`results/index/full.csv`); n. termini → `index-stats`
-- [ ] Report: aggiornare `CHALLENGES.md` con le sfide affrontate nella fase; sezione Ambiente in `EXPERIMENTS.md`
+- [x] Report: aggiornare `CHALLENGES.md` con le sfide affrontate nella fase; sezione Ambiente in `EXPERIMENTS.md` (C2; Ambiente compilata)
 
 ## F4 — Ricerca
 - [x] `MergeListSearcher` (`it.mergelist.search`): valori della query letti dall'indice per id colonna, seekExact + PostingsEnum + set2count, esclusione della tabella, ordinamento deterministico, contatori di costo (`MergeListSearcherTest`, 6 test con l'esempio delle slide; provato sull'indice completo)
@@ -85,11 +85,11 @@
 - [ ] Prova completa della demo su indice completo
 
 ## F9 — Presentazione e consegna
-- [ ] Revisione finale di `docs/report/` (nessun `_da compilare_` rimasto, sintesi dei risultati compilata)
-- [ ] Slide: problema e MergeList (con esempio della teoria)
-- [ ] Slide: caratteristiche del dataset con grafici (da `report/DATASET.md`)
-- [ ] Slide: sfide tecniche e metodologiche (da `report/CHALLENGES.md`)
-- [ ] Slide: esperimenti E1–E5b, ognuno con obiettivo, metriche, risultati (da `report/EXPERIMENTS.md`)
-- [ ] Slide: limiti dell'overlap e sviluppi futuri (JOSIE, DesJoin)
+- [ ] Revisione finale di `docs/report/` (nessun `_da compilare_` rimasto, sintesi dei risultati compilata) — hash dei commit compilati; restano data di download (DATASET) e categorie dei falsi positivi (E5a)
+- [x] Slide: problema e MergeList (con esempio della teoria) — `docs/presentazione/MergeList_JoinableTableSearch.pptx` (`2dda162`)
+- [x] Slide: caratteristiche del dataset con grafici (da `report/DATASET.md`) — `docs/presentazione/MergeList_JoinableTableSearch.pptx` (`2dda162`)
+- [x] Slide: sfide tecniche e metodologiche (da `report/CHALLENGES.md`) — `docs/presentazione/MergeList_JoinableTableSearch.pptx` (`2dda162`)
+- [x] Slide: esperimenti E1–E5b, ognuno con obiettivo, metriche, risultati (da `report/EXPERIMENTS.md`) — `docs/presentazione/MergeList_JoinableTableSearch.pptx` (`2dda162`)
+- [ ] Slide: limiti dell'overlap e sviluppi futuri (JOSIE, DesJoin) — limiti nella slide 19 (conclusioni); sviluppi futuri (JOSIE, DesJoin) non ancora in slide
 - [ ] Prova della presentazione cronometrata (~20')
 - [ ] Inviare la relazione tramite il modulo entro le 18:00 del 13/12/2026
