@@ -1,0 +1,7 @@
+group,queries,p5,p10,map
+all,30,0.3000,0.2633,0.3994
+text,20,0.4500,0.3950,0.5991
+numeric_or_date,10,0.0000,0.0000,0.0000
+
+results_judged,300
+unanimous_share,0.6800

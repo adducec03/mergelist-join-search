@@ -147,7 +147,8 @@ I valori più frequenti vengono dai riquadri elettorali di Wikipedia; molte tabe
 campionati) sono generate dallo stesso template e condividono quasi tutti i valori di una colonna (`Party`, `League`,
 `Votes`). MergeList le mette in cima, ma sono istanze diverse dello stesso fenomeno: si impilano (UNION), non si
 uniscono (JOIN). In E5b il 94% dei risultati giudicati rilevanti dalla regola sugli header ha un header identico alla
-query, soprattutto `party`, `candidate`, `votes` (`results/e5b/results.csv`).
+query, soprattutto `party`, `candidate`, `votes` (`results/e5b/results.csv`). Il caso è ambiguo anche per le persone:
+in E5a i giudici si sono divisi 2 a 1 su queste tabelle (query 3 e 13, `results/e5a/judgments.csv`).
 
 **5. Colonne numeriche (16,12%) → join casuali.**
 Numeri, anni e date coincidono per caso tra tabelle che non c'entrano (`results/stats/column_types.csv`; categoria N di
