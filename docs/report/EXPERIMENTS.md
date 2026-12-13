@@ -289,8 +289,32 @@
   300 risultati; non sovrascrive un file esistente), poi, a giudizi compilati, `java -jar mergelist/target/mergelist.jar eval e5a`.
 - **Commit:** _da compilare dopo il commit_
 - **Output:** `results/e5a/judgments.csv` (giudizi), `per_query.csv`, `summary.csv`, `fp_categories.csv`; istruzioni per i giudici in `results/e5a/README.md`.
-- **Risultati:** _da compilare dopo i giudizi_
-- **Interpretazione:** _da compilare_
+- **Risultati** (`results/e5a/summary.csv`, giudizi del 13/12/2026, decisione a maggioranza su 300 risultati):
+
+  | Query | n | P@5 | P@10 | MAP |
+  |---|---|---|---|---|
+  | tutte | 30 | 0,300 | 0,263 | 0,399 |
+  | testuali | 20 | 0,450 | 0,395 | 0,599 |
+  | numeriche / date | 10 | 0,000 | 0,000 | 0,000 |
+
+  Risultati rilevanti per maggioranza: 79 su 300 (`results/e5b/agreement.csv`: 39 + 40); giudizio unanime sul 68%
+  dei risultati (`results/e5a/summary.csv`). Query con almeno un risultato rilevante: 12 su 30, tutte testuali
+  (`results/e5a/per_query.csv`). Categorie dei falsi positivi: la colonna `categoria_fp` non è stata compilata
+  (`results/e5a/fp_categories.csv` riporta 221 falsi positivi senza categoria): _da compilare_.
+- **Interpretazione:**
+  - **L'ipotesi è confermata sulle colonne numeriche:** nessuno dei 100 risultati delle 10 query numeriche o di date è
+    rilevante. L'overlap nasce da anni e numeri che coincidono per caso.
+  - **Sulle colonne testuali la precisione è media** (P@10 0,395): 8 query testuali su 20 non hanno nessun risultato
+    rilevante, mentre 5 hanno P@10 = 1 (`per_query.csv`). MAP (0,599) più alta di P@10: quando ci sono risultati
+    rilevanti, stanno spesso in cima.
+  - **Il caso delle tabelle dello stesso template divide i giudici.** Nelle query 3 (partiti, `Lingga`) e 13
+    (distretto elettorale di `Lethbridge`) tutti i risultati sono tabelle elettorali con gli stessi valori; due giudici
+    su tre li hanno considerati rilevanti, uno no (`judgments.csv`). Per maggioranza contano come rilevanti: la regola
+    "stesso template = tabelle unionabili, non joinabili", emersa durante il giudizio, non è stata applicata da tutti.
+    Sono 20 dei 96 risultati senza giudizio unanime.
+  - **Overlap alto non significa rilevante:** 23 dei 79 risultati rilevanti hanno overlap 1, e 23 dei 62 risultati
+    con overlap 1 sono rilevanti; dei 38 risultati con overlap 8 ne è rilevante uno solo (conteggi da `judgments.csv`).
+    Esempi: query 17 e 18 (allenatori, atlete di scherma), join veri con overlap 1–3.
 - **Limiti:** 30 query sono poche (risultati indicativi); "testuale" approssima "colonna di entità"; i giudici
   sono i membri del gruppo, che conoscono il sistema.
 
@@ -324,11 +348,22 @@
   Dettaglio (`results/e5b/results.csv`): 4.723 risultati, 2.466 rilevanti per la regola, di cui 2.316 con header
   identico a quello della query (Jaccard = 1). Header delle query più presenti tra i rilevanti: `party` (565),
   `candidate` (254), `votes` (222).
-  Concordanza con E5a (`results/e5b/agreement.csv`): _da compilare quando i giudizi dei tre membri sono completi_.
-- **Interpretazione (provvisoria):** la regola giudica rilevante circa metà dei risultati, ma quasi sempre perché
-  l'header è identico: per lo più tabelle dello stesso template (elezioni: `party`, `candidate`, `votes`), che in E5a
-  risultano unionabili ma non joinabili. P@10 di E5b misura quindi la somiglianza di schema, non la joinabilità.
-  Da confermare con la concordanza.
+  Concordanza con E5a sui 300 risultati giudicati (`results/e5b/agreement.csv`):
+
+  | | regola: rilevante | regola: non rilevante |
+  |---|---|---|
+  | **giudici: rilevante** | 39 | 40 |
+  | **giudici: non rilevante** | 90 | 131 |
+
+  Accordo 56,7%, kappa di Cohen 0,072.
+- **Interpretazione:** la regola giudica rilevante circa metà dei risultati, ma quasi sempre perché l'header è
+  identico: per lo più tabelle dello stesso template (elezioni: `party`, `candidate`, `votes`). Il confronto con i
+  giudici mostra che **non è un sostituto del giudizio umano**: kappa 0,07, cioè un accordo appena sopra il caso.
+  Dei 129 risultati che la regola considera rilevanti, i giudici ne confermano 39 (30%); dei 79 rilevanti per i
+  giudici, la regola ne trova 39 (49%). Gli errori vanno in entrambe le direzioni: header uguali su valori che
+  coincidono per caso (numeri, anni), e join veri con header diversi (`Replaced by`–`Manager`) o mancanti
+  (`column_1`). P@10 di E5b misura quindi la somiglianza di schema, non la joinabilità; i suoi valori assoluti
+  (0,49) sovrastimano la precisione giudicata in E5a (0,26).
 - **Limiti:** header spesso generici (`Name`, `Year`) o mancanti (7,2% delle tabelle senza header,
   `results/stats/anomalies.csv`); soglia arbitraria (fissata prima); metrica proxy della rilevanza.
 
@@ -338,9 +373,9 @@
 
 | Esperimento | Risultato chiave | Grafico |
 |---|---|---|
-| E1 | | |
-| E2 | | |
-| E3 | | |
-| E4 | | |
-| E5a | | |
-| E5b | | |
+| E1 | 12/12 test superati; MergeList = brute force = BooleanQuery su 24/24 query del toy | — |
+| E2 | 200/200 query con top-10 identico al brute force (indice `p10`) | — |
+| E3 | indice completo: p50 1,78 ms MergeList contro 1,01 ms Lucene, p95 38,68 contro 7,72 ms; latenza proporzionale ai posting letti | `results/e3/*.png` |
+| E4 | da 10% a 100%: posting letti ×11, latenza media MergeList ×6, Lucene ×2,4; indice lineare fino a 672 MB | `results/e4/*.png` |
+| E5a | P@10 0,263 (testuali 0,395, numeriche 0); MAP 0,399; giudizio unanime sul 68% dei risultati | — |
+| E5b | P@10 0,493 su 500 query, ma il 94% dei rilevanti ha header identico; accordo con E5a 56,7%, kappa 0,07 | — |

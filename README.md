@@ -239,8 +239,8 @@ Ogni esperimento ha obiettivo, ipotesi, parametri, metriche, comando, risultati 
 | **E2** Correttezza su dati reali | coincide con il brute force? | 200 query su 200 con top-10 identico (indice del 10%) | `results/e2/` |
 | **E3** Efficienza | quanto costa una query? | indice completo: MergeList 7,4 ms in media (p95 38,7 ms), Lucene 2,1 ms (p95 7,7 ms); brute force 775 ms sull'indice del 10% | `results/e3/` |
 | **E4** Scalabilità | come crescono i costi col data lake? | da 10% a 100% delle tabelle: posting letti ×11, latenza di MergeList ×6, di Lucene ×2,4; indice da 89 a 672 MB | `results/e4/` |
-| **E5a** Efficacia, giudizio manuale | i top-10 sono join sensati? | in corso | `results/e5a/` |
-| **E5b** Efficacia, metrica automatica | gli header dei risultati somigliano a quello della query? | P@10 = 0,49 su 500 query, ma il 94% dei risultati "rilevanti" ha un header identico (tabelle dello stesso template) | `results/e5b/` |
+| **E5a** Efficacia, giudizio manuale | i top-10 sono join sensati? | P@10 = 0,26 su 30 query (testuali 0,40, numeriche 0); MAP = 0,40 | `results/e5a/` |
+| **E5b** Efficacia, metrica automatica | gli header dei risultati somigliano a quello della query? | P@10 = 0,49 su 500 query, ma il 94% dei risultati "rilevanti" ha un header identico; accordo con i giudici di E5a 56,7%, kappa 0,07 | `results/e5b/` |
 
 Cosa emerge:
 - **MergeList è corretto ed efficiente per le query tipiche:** la mediana è di 1,8 ms, perché il 79% dei valori
