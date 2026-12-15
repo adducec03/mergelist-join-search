@@ -1,0 +1,8 @@
+metric,value
+results,300
+judges_1_rule_1,39
+judges_1_rule_0,40
+judges_0_rule_1,90
+judges_0_rule_0,131
+agreement,0.5667
+cohen_kappa,0.0718

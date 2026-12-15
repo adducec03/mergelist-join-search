@@ -1,0 +1,6 @@
+metric,value
+tables,550271
+columns,2378526
+mean_rows,17.0473
+mean_columns,4.3225
+mean_nulls_per_table,7.1494

@@ -1,0 +1,10 @@
+anomaly,count
+invalid_json_lines,0
+cells_without_coordinates,0
+cells_outside_max_dimensions,0
+tables_with_wrong_max_dimensions,562
+tables_without_header,39732
+header_cells_below_row_0,884710
+tables_with_header_cells_below_row_0,78061
+tables_without_data_cells,0
+columns_without_values,23146

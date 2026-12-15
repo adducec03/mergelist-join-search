@@ -1,0 +1,2 @@
+index,distinct_values,postings,mean_posting_length,median_posting_length,max_posting_length,singleton_values,singleton_share,top100_postings_share,top1000_postings_share
+full,9281621,25018142,2.70,1,341219,7318282,0.7885,0.1212,0.2071

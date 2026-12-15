@@ -1,0 +1,16 @@
+tableId,tableName,numberColumns
+http://dbpedia.org/resource/Toy_Cities?dbpv=2016-10&nif=table&ref=7_1,Toy_Cities,3
+http://dbpedia.org/resource/Toy_CitiesNear?dbpv=2016-10&nif=table&ref=7_2,Toy_CitiesNear,2
+http://dbpedia.org/resource/Toy_Cities5?dbpv=2016-10&nif=table&ref=7_3,Toy_Cities5,1
+http://dbpedia.org/resource/Toy_Capitals?dbpv=2016-10&nif=table&ref=7_4,Toy_Capitals,1
+http://dbpedia.org/resource/Toy_Fairs?dbpv=2016-10&nif=table&ref=7_5,Toy_Fairs,1
+http://dbpedia.org/resource/Toy_Municipalities?dbpv=2016-10&nif=table&ref=7_6,Toy_Municipalities,2
+http://dbpedia.org/resource/Toy_Messy?dbpv=2016-10&nif=table&ref=7_7,Toy_Messy,1
+http://dbpedia.org/resource/Toy_Fruit?dbpv=2016-10&nif=table&ref=7_8,Toy_Fruit,1
+http://dbpedia.org/resource/Toy_Years?dbpv=2016-10&nif=table&ref=7_9,Toy_Years,2
+http://dbpedia.org/resource/Toy_Sparse?dbpv=2016-10&nif=table&ref=7_10,Toy_Sparse,2
+http://dbpedia.org/resource/Toy_Regions?dbpv=2016-10&nif=table&ref=7_11,Toy_Regions,2
+http://dbpedia.org/resource/Toy_RegionsSmall?dbpv=2016-10&nif=table&ref=7_12,Toy_RegionsSmall,1
+http://dbpedia.org/resource/Toy_Ghost?dbpv=2016-10&nif=table&ref=7_13,Toy_Ghost,1
+http://dbpedia.org/resource/Toy_OneRow?dbpv=2016-10&nif=table&ref=7_14,Toy_OneRow,1
+http://dbpedia.org/resource/Toy_Languages?dbpv=2016-10&nif=table&ref=7_15,Toy_Languages,3

@@ -1,0 +1,21 @@
+rank,value,columns,type
+1,"turnout",341219,text
+2,"majority",233153,text
+3,"swing",111245,text
+4,"1",81232,numeric
+5,"conservative",74332,text
+6,"informal votes",67973,text
+7,"labour",67967,text
+8,"2",67738,numeric
+9,"total formal votes",66603,text
+10,"0",60776,numeric
+11,"3",56973,numeric
+12,"4",52532,numeric
+13,"liberal",49385,text
+14,"5",46117,numeric
+15,"6",43156,numeric
+16,"conservative hold",41982,text
+17,"1–1",41333,text
+18,"1–0",40533,text
+19,"2–1",39595,text
+20,"7",38509,numeric

@@ -1,0 +1,501 @@
+query_id,query_type,query_header,query_values,p5,p10,ap
+"http://dbpedia.org/resource/List_of_named_passenger_trains_of_Europe?dbpv=2016-10&nif=table&ref=8_2:0",text,"Train Name",19,0.2000,0.2000,0.6000
+"http://dbpedia.org/resource/Electoral_results_for_the_Division_of_Corangamite?dbpv=2016-10&nif=table&ref=2.5_4:3",numeric_or_date,"Votes",8,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Lingga_(state_constituency)?dbpv=2016-10&nif=table&ref=2_4:0",text,"Party",9,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Ipswich_Borough_Council_election,_2015?dbpv=2016-10&nif=table&ref=2.15_2:1",text,"Party",8,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Japan_national_football_team_results_(1970–79)?dbpv=2016-10&nif=table&ref=3_2:1",text,"Venue",3,0.2000,0.1000,0.2500
+"http://dbpedia.org/resource/S'Express?dbpv=2016-10&nif=table&ref=2.2_2:0",text,"Title",9,0.2000,0.3000,0.5694
+"http://dbpedia.org/resource/Jamie_Murray?dbpv=2016-10&nif=table&ref=3.2.1_2:2",text,"Partner",2,0.8000,0.8000,0.8755
+"http://dbpedia.org/resource/Watford_Borough_Council_election,_2010?dbpv=2016-10&nif=table&ref=1.3_11:3",numeric_or_date,"Votes",7,0.4000,0.6000,0.5161
+"http://dbpedia.org/resource/Nine_Inch_Nails_discography?dbpv=2016-10&nif=table&ref=1_2:5",numeric_or_date,"Peak chart positions",5,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/List_of_Lebanese_films_of_2014?dbpv=2016-10&nif=table&ref=1_2:2",text,"Genre(s)",2,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Northamptonshire_County_Council_election,_2009?dbpv=2016-10&nif=table&ref=2.2_5:3",numeric_or_date,"Votes",7,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Bow_River_pathway?dbpv=2016-10&nif=table&ref=1_2:0",text,"Recreation area",26,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/FIFA_World_Cup_Organisers?dbpv=2016-10&nif=table&ref=0_1:3",text,"Head of State of the host nation",21,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/2001_St._Louis_Cardinals_season?dbpv=2016-10&nif=table&ref=6_2:2",text,"League",6,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Jelle_Maas?dbpv=2016-10&nif=table&ref=1.1_2:0",numeric_or_date,"Year",4,1.0000,0.9000,0.9889
+"http://dbpedia.org/resource/Electoral_results_for_the_district_of_Camden?dbpv=2016-10&nif=table&ref=2.2_2:0",text,"Party",3,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/Electoral_results_for_the_district_of_Ipswich_West?dbpv=2016-10&nif=table&ref=2.6_2:0",text,"Party",3,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/Mike_Swick?dbpv=2016-10&nif=table&ref=6_3:2",text,"Location",14,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Finland_at_the_1920_Summer_Olympics?dbpv=2016-10&nif=table&ref=9.1_2:4",text,"Quarterfinals",8,0.0000,0.1000,0.1429
+"http://dbpedia.org/resource/2015–16_Croatian_Second_Football_League?dbpv=2016-10&nif=table&ref=1.2_2:3",text,"Replaced by",9,0.2000,0.3000,0.5167
+"http://dbpedia.org/resource/2012_Asian_Fencing_Championships?dbpv=2016-10&nif=table&ref=1.2_2:0",text,"Gold",6,0.6000,0.6000,0.5661
+"http://dbpedia.org/resource/Leicester_East_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=5.6_2:3",numeric_or_date,"Votes",5,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/1975–76_Birmingham_City_F.C._season?dbpv=2016-10&nif=table&ref=1.1_2:4",numeric_or_date,"L",4,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Monmouthshire_County_Council_election,_2004?dbpv=2016-10&nif=table&ref=2_41:2",text,"Candidate",6,0.4000,0.5000,0.5000
+"http://dbpedia.org/resource/Malaysia_at_the_2014_Commonwealth_Games?dbpv=2016-10&nif=table&ref=15_4:1",text,"Event",2,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Bowdon_(ward)?dbpv=2016-10&nif=table&ref=6_3:3",numeric_or_date,"Votes",6,0.8000,0.9000,0.9060
+"http://dbpedia.org/resource/List_of_active_United_States_Marine_Corps_aircraft_squadrons?dbpv=2016-10&nif=table&ref=4.8_2:1",text,"Aircraft",2,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/2008_Philippine_Collegiate_Championship?dbpv=2016-10&nif=table&ref=1.1_3:3",text,"Week ending",17,1.0000,0.7000,1.0000
+"http://dbpedia.org/resource/1985_in_paleontology?dbpv=2016-10&nif=table&ref=0.2_2:1",text,"Authors",15,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Robert_Urbanek?dbpv=2016-10&nif=table&ref=1_2:1",text,"Venue",9,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/1985–86_Aberdeen_F.C._season?dbpv=2016-10&nif=table&ref=2.5_2:2",text,"Aberdeen Scorer(s)",4,0.8000,0.4000,0.6792
+"http://dbpedia.org/resource/Indiana_High_School_Athletics_Conferences:_Ohio_River_Valley_–_Western_Indiana?dbpv=2016-10&nif=table&ref=3.8_2:2",text,"IHSAA Class",3,1.0000,0.9000,0.9765
+"http://dbpedia.org/resource/Joseph_Compton-Rickett?dbpv=2016-10&nif=table&ref=3.1_2:2",text,"Candidate",5,0.6000,0.7000,0.7250
+"http://dbpedia.org/resource/2016_U.S._Figure_Skating_Championships?dbpv=2016-10&nif=table&ref=6.4_2:3",text,"Ice dancing",5,0.6000,0.5000,0.5787
+"http://dbpedia.org/resource/North_Cornwall_District_Council_elections?dbpv=2016-10&nif=table&ref=3_2:2",text,"Candidate",3,0.4000,0.5000,0.5000
+"http://dbpedia.org/resource/Electoral_results_for_the_district_of_Moore?dbpv=2016-10&nif=table&ref=2.4_3:2",text,"Candidate",7,1.0000,0.8000,0.9294
+"http://dbpedia.org/resource/Caroline_Fournier?dbpv=2016-10&nif=table&ref=1_2:0",text,"Competition",8,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/1978–79_League_Cup?dbpv=2016-10&nif=table&ref=2.3_2:0",text,"Home Team",8,0.6000,0.5000,0.8143
+"http://dbpedia.org/resource/2012–13_Club_Tijuana_season?dbpv=2016-10&nif=table&ref=1.4.2_2:1",text,"2",3,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Ágnes_Szávay?dbpv=2016-10&nif=table&ref=3.2_3:2",text,"Opponents",8,0.4000,0.5000,0.5444
+"http://dbpedia.org/resource/Mariano_Zabaleta?dbpv=2016-10&nif=table&ref=4_2:12",text,"2007",5,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/United_States_House_of_Representatives_elections_in_California,_1964?dbpv=2016-10&nif=table&ref=3.26_2:0",text,"Party",6,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Linus_Svenning?dbpv=2016-10&nif=table&ref=1_2:0",text,"Single",2,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Kollegah_discography?dbpv=2016-10&nif=table&ref=2_2:0",text,"Album details",2,0.2000,0.1000,1.0000
+"http://dbpedia.org/resource/2013_Mersin_Cup?dbpv=2016-10&nif=table&ref=2.1_2:1",text,"Player",8,0.4000,0.5000,0.4413
+"http://dbpedia.org/resource/List_of_tallest_buildings_in_Memphis?dbpv=2016-10&nif=table&ref=1_2:2",numeric_or_date,"Height meters",19,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/2016_World_Touring_Car_Championship?dbpv=2016-10&nif=table&ref=3.3.2_2:24",numeric_or_date,"23x15px ARG",8,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Wes_Carr?dbpv=2016-10&nif=table&ref=5.1_2:1",numeric_or_date,"Peak chart positions",2,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Mitropa_Cup?dbpv=2016-10&nif=table&ref=4.1_2:0",text,"Club",53,0.4000,0.3000,0.3278
+"http://dbpedia.org/resource/Turnberry_(golf_course)?dbpv=2016-10&nif=table&ref=4_2:0",numeric_or_date,"Year",4,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/2012–13_Liverpool_F.C._season?dbpv=2016-10&nif=table&ref=2.3_2:1",text,"Name",9,1.0000,0.7000,1.0000
+"http://dbpedia.org/resource/Comparison_of_download_managers?dbpv=2016-10&nif=table&ref=1_2:1",text,"License / Price (USD)",17,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Huron_County,_Ohio?dbpv=2016-10&nif=table&ref=4_2:0",numeric_or_date,"Year",4,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Dean_Ashton?dbpv=2016-10&nif=table&ref=4.1_2:5",numeric_or_date,"League Cup",4,0.0000,0.2000,0.1964
+"http://dbpedia.org/resource/Kim_Soo-hyun?dbpv=2016-10&nif=table&ref=9_2:1",text,"Category",54,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/National_Register_of_Historic_Places_listings_in_Broward_County,_Florida?dbpv=2016-10&nif=table&ref=1_2:2",text,"City or town",11,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Broxbourne_Borough_Council_election,_2002?dbpv=2016-10&nif=table&ref=4_6:0",text,"Party",2,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/120-cell?dbpv=2016-10&nif=table&ref=5_3:0",text,"S",2,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Southern_Nights_(Glen_Campbell_album)?dbpv=2016-10&nif=table&ref=4.2_2:3",numeric_or_date,"Peak chart positions",2,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/List_of_oldest_buildings_and_structures_in_Toronto?dbpv=2016-10&nif=table&ref=1.10_2:1",text,"Builder",16,0.8000,0.4000,0.9500
+"http://dbpedia.org/resource/2005_Canadian_Olympic_Curling_Trials?dbpv=2016-10&nif=table&ref=1.1_2:2",text,"Second",10,0.8000,0.9000,0.9283
+"http://dbpedia.org/resource/List_of_Pro_Bowl_broadcasters?dbpv=2016-10&nif=table&ref=2_2:1",text,"Network",2,0.8000,0.6000,0.8357
+"http://dbpedia.org/resource/2016_in_amusement_parks?dbpv=2016-10&nif=table&ref=2.1.2_2:0",text,"Park",4,0.2000,0.1000,0.2500
+"http://dbpedia.org/resource/Results_of_the_Western_Australian_state_election,_1993_(Legislative_Assembly_M-Z)?dbpv=2016-10&nif=table&ref=1.5_2:0",text,"Party",3,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/List_of_Presidents_of_France?dbpv=2016-10&nif=table&ref=7.1_2:3",text,"Political Party",16,0.6000,0.5000,0.6454
+"http://dbpedia.org/resource/Madrid_Open_(tennis)?dbpv=2016-10&nif=table&ref=3.2.1_2:1",text,"Champion",8,0.2000,0.4000,0.5382
+"http://dbpedia.org/resource/Results_of_the_Queensland_state_election,_1992_(L-Z)?dbpv=2016-10&nif=table&ref=1.8_2:0",text,"Party",3,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/Opinion_polling_for_the_2015_United_Kingdom_general_election?dbpv=2016-10&nif=table&ref=3.2_2:6",text,"UKIP",28,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/2015_Los_Angeles_Kiss_season?dbpv=2016-10&nif=table&ref=2.1_2:0",text,"Kickoff",7,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/2011–12_Sporting_Clube_de_Portugal_season?dbpv=2016-10&nif=table&ref=2.2.1_2:2",text,"EU",2,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Camberwell_North_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=3.7_3:1",text,"Party",6,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/2015_French_F4_Championship?dbpv=2016-10&nif=table&ref=3.2_2:14",numeric_or_date,"MAG 23x15px",6,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Kim_Clijsters?dbpv=2016-10&nif=table&ref=10.1_2:2",text,"1998",1,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/2015_Malaysia_Super_League?dbpv=2016-10&nif=table&ref=3.4_2:5",text,"Former",8,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Electoral_results_for_the_district_of_Hawthorn?dbpv=2016-10&nif=table&ref=2.4_4:3",numeric_or_date,"Votes",9,0.8000,0.9000,0.9283
+"http://dbpedia.org/resource/List_of_shipwrecks_in_December_1943?dbpv=2016-10&nif=table&ref=0_1:5",numeric_or_date,"Sat",4,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Tennis_performance_timeline_comparison_(men)?dbpv=2016-10&nif=table&ref=5_2:1",text,"1985",9,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Kaspars_Gorkšs?dbpv=2016-10&nif=table&ref=3_2:4",numeric_or_date,"League Cup",3,0.0000,0.2000,0.1736
+"http://dbpedia.org/resource/West_Wiltshire_District_Council_election,_1999?dbpv=2016-10&nif=table&ref=2.4_2:0",text,"Party",2,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/List_of_VFL/AFL_records?dbpv=2016-10&nif=table&ref=1.6_3:0",text,"Club",5,0.6000,0.3000,0.4778
+"http://dbpedia.org/resource/Venues_of_the_2010_Winter_Olympics?dbpv=2016-10&nif=table&ref=1_2:2",text,"Sports",9,0.2000,0.3000,0.5556
+"http://dbpedia.org/resource/Italy_national_athletics_team?dbpv=2016-10&nif=table&ref=3_2:1",numeric_or_date,"Olympics",4,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Barnsley_Metropolitan_Borough_Council_election,_2012?dbpv=2016-10&nif=table&ref=2.18_2:2",text,"Candidate",6,0.8000,0.7000,0.8976
+"http://dbpedia.org/resource/Ryan_Cup?dbpv=2016-10&nif=table&ref=2_2:2",text,"Where Played",30,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Manuel_Negrete_Arias?dbpv=2016-10&nif=table&ref=2.1_2:0",text,"Venue",8,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Sutton_Coldfield_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=5.5_4:2",text,"Candidate",6,0.6000,0.6000,0.7736
+"http://dbpedia.org/resource/Manchester_City_Council_election,_1994?dbpv=2016-10&nif=table&ref=2.24_2:1",text,"Party",6,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Gymnastics_at_the_2008_Summer_Olympics_–_Women's_rhythmic_individual_all-around?dbpv=2016-10&nif=table&ref=1_3:5",text,"Clubs",21,0.2000,0.1000,0.5000
+"http://dbpedia.org/resource/Records_of_members_of_parliament_of_the_United_Kingdom?dbpv=2016-10&nif=table&ref=19.1_2:4",text,"MP's Seat",181,0.2000,0.1000,1.0000
+"http://dbpedia.org/resource/Newcastle-under-Lyme_Borough_Council_election,_2002?dbpv=2016-10&nif=table&ref=2_16:0",text,"Party",1,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/Míchel_Salgado?dbpv=2016-10&nif=table&ref=4.1_2:5",numeric_or_date,"League Cup",2,0.0000,0.2000,0.1556
+"http://dbpedia.org/resource/Michael_Lumb_(footballer)?dbpv=2016-10&nif=table&ref=1.6_2:3",numeric_or_date,"Cup",2,0.0000,0.2000,0.1556
+"http://dbpedia.org/resource/1991–92_Major_Soccer_League_season?dbpv=2016-10&nif=table&ref=1_2:2",text,"Arena",7,0.6000,0.5000,0.5200
+"http://dbpedia.org/resource/Texas_Legends?dbpv=2016-10&nif=table&ref=5_2:1",text,"Regular season",5,0.8000,0.6000,0.7514
+"http://dbpedia.org/resource/List_of_TV_Guide_covers_(2010s)?dbpv=2016-10&nif=table&ref=7_2:2",text,"Artist",24,0.6000,0.3000,1.0000
+"http://dbpedia.org/resource/Electoral_results_for_the_Division_of_Ballarat?dbpv=2016-10&nif=table&ref=2.2_3:2",text,"Candidate",10,1.0000,0.9000,1.0000
+"http://dbpedia.org/resource/Josh_Thompson_(footballer)?dbpv=2016-10&nif=table&ref=3_2:4",numeric_or_date,"FA Cup",1,0.0000,0.1000,0.1000
+"http://dbpedia.org/resource/2014–15_S.S.C._Napoli_season?dbpv=2016-10&nif=table&ref=4.5.1_2:4",text,"SPA",3,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/ISO_31-7?dbpv=2016-10&nif=table&ref=0_2:2",text,"Unit",4,0.2000,0.1000,0.3333
+"http://dbpedia.org/resource/Kentucky_Route_241?dbpv=2016-10&nif=table&ref=2_2:2",text,"Destinations",3,0.4000,0.2000,1.0000
+"http://dbpedia.org/resource/2004_FIA_GT_Magny-Cours_500km?dbpv=2016-10&nif=table&ref=1_2:3",text,"Tyre",3,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/1965–66_Copa_del_Generalísimo?dbpv=2016-10&nif=table&ref=2_2:0",text,"Team 1",16,0.6000,0.3000,0.7556
+"http://dbpedia.org/resource/Richmondshire_District_Council_election,_2003?dbpv=2016-10&nif=table&ref=3_24:2",text,"Candidate",5,0.2000,0.3000,0.3333
+"http://dbpedia.org/resource/PSL_Goalkeeper_of_the_Season?dbpv=2016-10&nif=table&ref=0_1:0",text,"Season",10,0.4000,0.5000,0.4213
+"http://dbpedia.org/resource/2014_IPC_Swimming_European_Championships_–_Men's_200_metre_individual_medley?dbpv=2016-10&nif=table&ref=1_2:2",text,"Silver",9,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Farnham_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=3.2_5:0",text,"Party",5,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/List_of_Methodist_churches?dbpv=2016-10&nif=table&ref=3_2:0",text,"Church",13,0.6000,0.4000,0.8929
+"http://dbpedia.org/resource/California_State_Assembly_election,_1994?dbpv=2016-10&nif=table&ref=2.66_2:1",text,"Candidate",6,0.4000,0.5000,0.5000
+"http://dbpedia.org/resource/List_of_New_York_Mets_Opening_Day_starting_pitchers?dbpv=2016-10&nif=table&ref=2_2:1",text,"Pitcher",55,0.4000,0.2000,0.4167
+"http://dbpedia.org/resource/List_of_Olympic_medalists_in_weightlifting?dbpv=2016-10&nif=table&ref=1.2.7_2:0",text,"Games",5,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/List_of_lighthouses_in_Trinidad_and_Tobago?dbpv=2016-10&nif=table&ref=1_2:3",numeric_or_date,"Range nml",9,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Aras_Özbiliz?dbpv=2016-10&nif=table&ref=6_2:0",text,"Venue",3,0.6000,0.8000,0.7261
+"http://dbpedia.org/resource/Oleg_Strizhakov?dbpv=2016-10&nif=table&ref=1_2:1",text,"Venue",4,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Manchester_Wythenshawe_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=3.3_5:0",text,"Party",2,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/United_States_House_of_Representatives_elections,_1822?dbpv=2016-10&nif=table&ref=3.17_2:0",text,"District",13,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/2013–14_IRB_Sevens_World_Series?dbpv=2016-10&nif=table&ref=4.9_2:0",text,"Winners",4,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/List_of_football_clubs_in_Hong_Kong?dbpv=2016-10&nif=table&ref=2.16_2:3",text,"Location",1,0.4000,0.2000,1.0000
+"http://dbpedia.org/resource/Glasgow_College_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=4.2_2:3",numeric_or_date,"Votes",5,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/2011–12_C.F._Pachuca_season?dbpv=2016-10&nif=table&ref=1.5.2_2:8",text,"9",3,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Liverpool_City_Council_election,_1909?dbpv=2016-10&nif=table&ref=2.16_2:3",numeric_or_date,"Votes",6,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/2012_Coke_Zero_400?dbpv=2016-10&nif=table&ref=2.2_2:2",text,"Manufacturer",4,0.6000,0.5000,0.6833
+"http://dbpedia.org/resource/Hull_City_Council_election,_2002?dbpv=2016-10&nif=table&ref=3_4:1",text,"Party",4,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/List_of_State_University_of_New_York_units?dbpv=2016-10&nif=table&ref=1_2:3",numeric_or_date,"Founded",14,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Terrebonne_(provincial_electoral_district)?dbpv=2016-10&nif=table&ref=2_6:0",text,"Party",5,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/List_of_countries_by_national_capital_and_largest_cities?dbpv=2016-10&nif=table&ref=3_2:1",text,"Territory of",10,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Salford_City_Council_election,_2007?dbpv=2016-10&nif=table&ref=2_12:1",text,"Party",7,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Melli_(Spanish_footballer)?dbpv=2016-10&nif=table&ref=4_2:2",text,"League",6,0.4000,0.4000,0.5438
+"http://dbpedia.org/resource/2016_Pirelli_World_Challenge?dbpv=2016-10&nif=table&ref=4.1.6_2:10",numeric_or_date,"UTA",16,0.2000,0.1000,0.3333
+"http://dbpedia.org/resource/United_States_House_of_Representatives_elections,_1972?dbpv=2016-10&nif=table&ref=5.42_2:2",numeric_or_date,"First elected",6,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Mid_Glamorganshire_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=5_5:2",text,"Candidate",5,0.8000,0.6000,0.8635
+"http://dbpedia.org/resource/2015_British_Touring_Car_Championship?dbpv=2016-10&nif=table&ref=5.5_2:13",numeric_or_date,"CRO",14,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/List_of_multiple-system_operators?dbpv=2016-10&nif=table&ref=1_2:0",text,"MSO Name",27,0.2000,0.1000,0.3333
+"http://dbpedia.org/resource/108th_Virginia_General_Assembly?dbpv=2016-10&nif=table&ref=3.2_2:2",text,"Party",2,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Breathe_Carolina_discography?dbpv=2016-10&nif=table&ref=5_2:0",text,"Song",15,0.2000,0.4000,0.3780
+"http://dbpedia.org/resource/1949–50_Indiana_Hoosiers_men's_basketball_team?dbpv=2016-10&nif=table&ref=1_2:0",text,"Name",20,0.8000,0.5000,0.9667
+"http://dbpedia.org/resource/NCAA_Beach_Volleyball_Championship?dbpv=2016-10&nif=table&ref=3.1_2:1",text,"Championships",2,0.0000,0.1000,0.1250
+"http://dbpedia.org/resource/Northbrook_(electoral_division)?dbpv=2016-10&nif=table&ref=2.2_2:3",numeric_or_date,"Votes",6,0.2000,0.3000,0.5536
+"http://dbpedia.org/resource/Belfast_Bloomfield_(Northern_Ireland_Parliament_constituency)?dbpv=2016-10&nif=table&ref=4_7:0",text,"Party",2,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/Salur_(Assembly_constituency)?dbpv=2016-10&nif=table&ref=4.1_2:3",numeric_or_date,"Votes",5,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/1993_WTA_Tour?dbpv=2016-10&nif=table&ref=1.7_2:3",text,"Semi finalists",7,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/List_of_Amtrak_rolling_stock?dbpv=2016-10&nif=table&ref=2.2_2:0",text,"Builder",3,0.4000,0.3000,0.5000
+"http://dbpedia.org/resource/Solicitor_General_of_Sri_Lanka?dbpv=2016-10&nif=table&ref=1_2:1",text,"Province",5,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/2015_FIFA_U-20_World_Cup?dbpv=2016-10&nif=table&ref=5_2:1",text,"Referee",21,0.2000,0.1000,1.0000
+"http://dbpedia.org/resource/2016_Selangor_FA_season?dbpv=2016-10&nif=table&ref=6.3.3_2:1",text,"2",3,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Detroit_Free_Press_Marathon?dbpv=2016-10&nif=table&ref=1_2:1",text,"Women's Winner",39,0.6000,0.3000,0.8056
+"http://dbpedia.org/resource/2013_Tim_Hortons_Brier?dbpv=2016-10&nif=table&ref=5.2_3:2",text,"23x15px Northern Ontario",5,0.4000,0.4000,0.6833
+"http://dbpedia.org/resource/Godsmack_discography?dbpv=2016-10&nif=table&ref=3_2:3",numeric_or_date,"Peak chart positions",11,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Pembrokeshire_County_Council_election,_2012?dbpv=2016-10&nif=table&ref=2.22_2:0",text,"Party",5,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Koo_Ja-cheol?dbpv=2016-10&nif=table&ref=3_2:6",numeric_or_date,"League Cup",2,0.0000,0.2000,0.1556
+"http://dbpedia.org/resource/Nozomi_Osako?dbpv=2016-10&nif=table&ref=1_2:1",text,"Club performance",3,1.0000,0.9000,0.9765
+"http://dbpedia.org/resource/Hitchin_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=3.7_3:1",text,"Party",7,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Arab_Capital_of_Culture?dbpv=2016-10&nif=table&ref=1_2:2",text,"Participating member",18,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/List_of_Copa_do_Brasil_winners?dbpv=2016-10&nif=table&ref=2_2:2",text,"Home team",53,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/2012_FIA_GT1_World_Championship?dbpv=2016-10&nif=table&ref=3.1_2:3",text,"Championship Race Winner",12,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/List_of_invasive_species_in_the_Everglades?dbpv=2016-10&nif=table&ref=2.4_2:3",text,"Method of introduction",6,0.2000,0.1000,1.0000
+"http://dbpedia.org/resource/Electoral_results_for_the_district_of_Northcote?dbpv=2016-10&nif=table&ref=2.4_2:2",text,"Candidate",6,0.8000,0.6000,0.8635
+"http://dbpedia.org/resource/Orson_Welles_radio_credits?dbpv=2016-10&nif=table&ref=12_2:1",text,"Series",19,0.2000,0.1000,1.0000
+"http://dbpedia.org/resource/AFC_Futsal_Championship?dbpv=2016-10&nif=table&ref=3.2_2:13",text,"23x15px 2014",7,0.0000,0.1000,0.1429
+"http://dbpedia.org/resource/East_Ayrshire_Council_election,_2003?dbpv=2016-10&nif=table&ref=2_25:0",text,"Party",2,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/Liverpool_City_Council_election,_1955?dbpv=2016-10&nif=table&ref=2.7_2:1",text,"Party",6,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/2008_Samsung_Super_League?dbpv=2016-10&nif=table&ref=2.2_2:1",text,"Team",10,0.2000,0.3000,0.2778
+"http://dbpedia.org/resource/John_Garamendi?dbpv=2016-10&nif=table&ref=8_6:0",text,"Party",3,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/Riverview_(electoral_district)?dbpv=2016-10&nif=table&ref=2_9:1",text,"Candidate",5,0.4000,0.5000,0.5000
+"http://dbpedia.org/resource/Pavel_Drozd?dbpv=2016-10&nif=table&ref=3_2:2",text,"Exhibition",1,0.2000,0.1000,1.0000
+"http://dbpedia.org/resource/Shooting_at_the_2010_South_American_Games_–_Men's_25m_rapid_fire_pistol?dbpv=2016-10&nif=table&ref=2.2_2:3",numeric_or_date,"Stage 1",16,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/List_of_ICF_Canoe_Sprint_World_Championships_medalists_in_men's_Canadian?dbpv=2016-10&nif=table&ref=13_2:1",text,"Gold",3,0.2000,0.1000,0.2000
+"http://dbpedia.org/resource/Rushmoor_Borough_Council_election,_2007?dbpv=2016-10&nif=table&ref=3_10:3",numeric_or_date,"Votes",6,0.0000,0.2000,0.2262
+"http://dbpedia.org/resource/List_of_awards_and_nominations_received_by_Jenni_Rivera?dbpv=2016-10&nif=table&ref=8_2:2",text,"Award",9,0.8000,0.8000,0.9318
+"http://dbpedia.org/resource/List_of_mobile_network_operators_of_the_Middle_East_and_Africa?dbpv=2016-10&nif=table&ref=26_2:2",text,"Ownership",4,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Visa_requirements_for_Cypriot_citizens?dbpv=2016-10&nif=table&ref=2_2:2",text,"Notes (excluding departure fees)",37,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Electoral_results_for_the_district_of_Cronulla?dbpv=2016-10&nif=table&ref=2.1_2:0",text,"Party",3,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/Sarah_Brightman_discography?dbpv=2016-10&nif=table&ref=3.3_2:9",numeric_or_date,"Chart positions",2,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/1945_NCAA_Men's_Basketball_All-Americans?dbpv=2016-10&nif=table&ref=2_2:0",text,"All-America Team",4,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Scott_Shafer?dbpv=2016-10&nif=table&ref=5_2:2",text,"Bowl/playoffs",1,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Electoral_results_for_the_district_of_Lockyer?dbpv=2016-10&nif=table&ref=2.2_4:1",text,"Party",9,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Archery_at_the_Pan_American_Games?dbpv=2016-10&nif=table&ref=2.2_2:0",text,"Gold",10,0.8000,0.4000,1.0000
+"http://dbpedia.org/resource/Heptagonal_tiling?dbpv=2016-10&nif=table&ref=2_3:0",text,"Symmetry: [7,3], (*732)",1,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Festival_da_Canção?dbpv=2016-10&nif=table&ref=3_2:2",text,"Artist",46,0.4000,0.4000,0.6000
+"http://dbpedia.org/resource/Illawarra_Baseball_League?dbpv=2016-10&nif=table&ref=1_2:1",text,"City",8,0.2000,0.1000,1.0000
+"http://dbpedia.org/resource/1974–75_European_Cup_(handball)?dbpv=2016-10&nif=table&ref=1.2_2:0",text,"Team 1",8,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/1970_Cleveland_Indians_season?dbpv=2016-10&nif=table&ref=5_2:3",text,"Manager",5,1.0000,0.8000,0.9160
+"http://dbpedia.org/resource/2012_Women's_Masters_Basel?dbpv=2016-10&nif=table&ref=1_2:2",text,"Second",24,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Macedonian_football_clubs_in_European_competitions?dbpv=2016-10&nif=table&ref=2_2:5",numeric_or_date,"UEFA Champions League (includes European Cup)",6,0.2000,0.1000,0.5000
+"http://dbpedia.org/resource/Vincent_Defrasne?dbpv=2016-10&nif=table&ref=1.3_2:1",text,"Location",3,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Daredevil_(TV_series)?dbpv=2016-10&nif=table&ref=6.2_2:1",text,"Category",19,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Makoto_Takimoto?dbpv=2016-10&nif=table&ref=3_3:0",text,"Opponent",11,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/1907–08_Birmingham_F.C._season?dbpv=2016-10&nif=table&ref=1.1_2:2",numeric_or_date,"W",6,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/SA-15_(ship)?dbpv=2016-10&nif=table&ref=3_2:0",text,"Ship name",19,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/DTU_Roadrunners?dbpv=2016-10&nif=table&ref=1.1_2:1",text,"Engine type",2,0.2000,0.1000,1.0000
+"http://dbpedia.org/resource/Bologna_Centrale_railway_station?dbpv=2016-10&nif=table&ref=3_2:1",text,"Trenitalia",9,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/List_of_Commissioners'_churches_in_the_English_Midlands?dbpv=2016-10&nif=table&ref=2_2:2",text,"Notes and refs.",84,1.0000,0.6000,0.9762
+"http://dbpedia.org/resource/Results_of_the_New_South_Wales_state_election,_1984_(Legislative_Assembly_L-Z)?dbpv=2016-10&nif=table&ref=1.6_2:2",text,"Candidate",7,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/1898_Washington_Senators_season?dbpv=2016-10&nif=table&ref=1.1_2:6",text,"Road",12,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/List_of_most_common_surnames_in_North_America?dbpv=2016-10&nif=table&ref=8_2:1",numeric_or_date,"White",97,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/1947_International_University_Games?dbpv=2016-10&nif=table&ref=1.1_2:0",text,"Gold",16,0.0000,0.1000,0.1000
+"http://dbpedia.org/resource/2008_Geylang_United_FC_season?dbpv=2016-10&nif=table&ref=4.1_2:0",text,"Home/Away",4,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Giona_Ostinelli?dbpv=2016-10&nif=table&ref=4.2_2:2",text,"Production Company & Network",10,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/List_of_Whose_Line_Is_It_Anyway?_(U.S._TV_series)_episodes?dbpv=2016-10&nif=table&ref=2.7_2:2",text,"Performer 3",1,0.2000,0.3000,0.3028
+"http://dbpedia.org/resource/Clubland_(band)?dbpv=2016-10&nif=table&ref=1.2_2:5",numeric_or_date,"Peak chart positions",3,0.0000,0.2000,0.1944
+"http://dbpedia.org/resource/2016_Touring_Car_Masters?dbpv=2016-10&nif=table&ref=4_2:7",numeric_or_date,"WIN 23x15px",20,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Brandon—Souris?dbpv=2016-10&nif=table&ref=4_6:2",numeric_or_date,"Votes",11,0.2000,0.2000,0.3750
+"http://dbpedia.org/resource/Unicode_font?dbpv=2016-10&nif=table&ref=6.4_2:21",numeric_or_date,"Microsoft Sans Serif",10,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/2010_Pan_Pacific_Swimming_Championships_–_Men's_50_metre_butterfly?dbpv=2016-10&nif=table&ref=2.3_2:2",text,"Notes",1,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Oleta_Adams_discography?dbpv=2016-10&nif=table&ref=2.1_2:8",numeric_or_date,"Peak chart positions",1,0.0000,0.2000,0.2262
+"http://dbpedia.org/resource/2000–01_NCAA_Division_I_men's_ice_hockey_rankings?dbpv=2016-10&nif=table&ref=2_2:7",text,"Week 8 Nov 27",16,0.4000,0.2000,1.0000
+"http://dbpedia.org/resource/Angus_District_Council_election,_1984?dbpv=2016-10&nif=table&ref=1_15:0",text,"Party",2,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/United_States_House_of_Representatives_elections_in_California,_1980?dbpv=2016-10&nif=table&ref=2.21_2:1",text,"Candidate",7,0.8000,0.6000,0.8635
+"http://dbpedia.org/resource/North,_Central_American_and_Caribbean_junior_records_in_athletics?dbpv=2016-10&nif=table&ref=2.2_2:0",text,"Event",18,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Triathlon_at_the_Asian_Games?dbpv=2016-10&nif=table&ref=1_2:3",text,"Host country",3,0.4000,0.6000,0.6605
+"http://dbpedia.org/resource/California's_7th_congressional_district?dbpv=2016-10&nif=table&ref=3.17_2:1",text,"Candidate",3,1.0000,0.9000,0.9889
+"http://dbpedia.org/resource/2007_Ford_World_Men's_Curling_Championship?dbpv=2016-10&nif=table&ref=5.4_3:3",numeric_or_date,"23x15px Germany",4,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Alvechurch_F.C.?dbpv=2016-10&nif=table&ref=4_2:0",text,"Season",48,0.8000,0.9000,0.7857
+"http://dbpedia.org/resource/Times_Celebex:_Bollywood_Stars'_Rating?dbpv=2016-10&nif=table&ref=4.2.1_2:2",text,"Third",7,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Lumières_Award_for_Best_Screenplay?dbpv=2016-10&nif=table&ref=1.1_2:1",text,"English title",4,0.8000,0.5000,0.9267
+"http://dbpedia.org/resource/Tom_Waits_discography?dbpv=2016-10&nif=table&ref=1.1.1_2:6",numeric_or_date,"Peak chart positions",5,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/List_of_World_Championships_in_Athletics_medalists_(women)?dbpv=2016-10&nif=table&ref=1.1_2:0",text,"Championships",15,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Jamie_Dornan?dbpv=2016-10&nif=table&ref=6_2:2",text,"Work",2,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/1990_Washington_Huskies_football_team?dbpv=2016-10&nif=table&ref=1_2:2",text,"Site",7,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Liverpool_City_Council_election,_1946?dbpv=2016-10&nif=table&ref=2.20_2:2",text,"Candidate",5,0.4000,0.4000,0.5821
+"http://dbpedia.org/resource/Results_of_the_Western_Australian_state_election,_1965_(Legislative_Assembly)?dbpv=2016-10&nif=table&ref=1.29_2:2",text,"Candidate",6,0.8000,0.6000,0.8635
+"http://dbpedia.org/resource/List_of_minor_planets:_288001–289000?dbpv=2016-10&nif=table&ref=6_2:3",text,"Discovery",9,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Manager_of_Opposition_Business_in_the_House_(Australia)?dbpv=2016-10&nif=table&ref=1_2:0",text,"Manager",19,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/List_of_Chinese_teas?dbpv=2016-10&nif=table&ref=1.1.2_2:3",text,"Type",6,0.2000,0.1000,1.0000
+"http://dbpedia.org/resource/Kalchini_(Vidhan_Sabha_constituency)?dbpv=2016-10&nif=table&ref=3_2:2",text,"Candidate",14,0.8000,0.9000,0.7857
+"http://dbpedia.org/resource/2016_AFC_Cup?dbpv=2016-10&nif=table&ref=6.6_2:1",text,"Qualification",1,0.6000,0.5000,0.6722
+"http://dbpedia.org/resource/List_of_minor_planets:_406001–407000?dbpv=2016-10&nif=table&ref=9_2:3",text,"Discovery",10,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/2012_FINA_World_Swimming_Championships_(25_m)_–_Men's_100_metre_backstroke?dbpv=2016-10&nif=table&ref=2.2_2:1",text,"Nationality",14,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Big_Time_Sensuality?dbpv=2016-10&nif=table&ref=6_2:0",text,"Publication",11,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Morris_Jones_(footballer)?dbpv=2016-10&nif=table&ref=2_2:1",text,"Season",6,0.8000,0.8000,0.8106
+"http://dbpedia.org/resource/The_X_Factor_(UK_series_5)?dbpv=2016-10&nif=table&ref=4.3.10_2:0",text,"First song",3,0.2000,0.3000,0.3063
+"http://dbpedia.org/resource/Oldest_buildings_in_Scotland?dbpv=2016-10&nif=table&ref=1.2_2:2",text,"Council area",7,0.8000,0.6000,0.8734
+"http://dbpedia.org/resource/2000_NCAA_Division_I_Men's_Ice_Hockey_Tournament?dbpv=2016-10&nif=table&ref=1_2:13",numeric_or_date,"East Regional – Albany",4,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/European_Parliament_election,_1987_(Portugal)?dbpv=2016-10&nif=table&ref=2_2:1",text,"European party",10,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/California_State_Assembly_election,_2004?dbpv=2016-10&nif=table&ref=2.68_2:2",numeric_or_date,"Votes",4,0.0000,0.1000,0.1429
+"http://dbpedia.org/resource/Electoral_results_for_the_Division_of_McMillan?dbpv=2016-10&nif=table&ref=2.3_3:2",text,"Candidate",13,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/International_cricket_in_2011–12?dbpv=2016-10&nif=table&ref=8.2.1_4:0",text,"Team 1",15,0.2000,0.1000,0.5000
+"http://dbpedia.org/resource/List_of_children_of_the_Presidents_of_the_United_States?dbpv=2016-10&nif=table&ref=3.1_2:2",text,"Spouse",3,0.4000,0.7000,0.5304
+"http://dbpedia.org/resource/Bootle_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=5.8_2:2",text,"Candidate",5,0.6000,0.5000,0.6787
+"http://dbpedia.org/resource/Hemsworth_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=5.7_2:3",numeric_or_date,"Votes",4,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/California_State_Route_190?dbpv=2016-10&nif=table&ref=3_2:3",text,"Notes",12,1.0000,0.8000,0.9472
+"http://dbpedia.org/resource/2007_Coupe_Internationale_de_Nice?dbpv=2016-10&nif=table&ref=1.1_2:2",numeric_or_date,"SP",18,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Leeds_South_East_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=3.2_4:3",numeric_or_date,"Votes",3,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Speed_skating_at_the_2013_Winter_Universiade?dbpv=2016-10&nif=table&ref=2_2:2",text,"Silver",5,0.0000,0.1000,0.1000
+"http://dbpedia.org/resource/Pradeshiya_Sabha?dbpv=2016-10&nif=table&ref=1.4_2:0",text,"Province",1,0.4000,0.5000,0.6639
+"http://dbpedia.org/resource/2004–05_S.L._Benfica_season?dbpv=2016-10&nif=table&ref=2.3.2_2:25",text,"26",3,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/1946_St._Louis_Cardinals_season?dbpv=2016-10&nif=table&ref=2.1_2:1",numeric_or_date,"W",8,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Indianapolis_City-County_Council_elections,_2011?dbpv=2016-10&nif=table&ref=1_8:3",numeric_or_date,"Votes",5,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Hemel_Hempstead_Town_F.C.?dbpv=2016-10&nif=table&ref=2_2:4",text,"FA Trophy",5,0.2000,0.4000,0.3798
+"http://dbpedia.org/resource/Sister_Hazel?dbpv=2016-10&nif=table&ref=7.3_2:4",numeric_or_date,"Chart positions",6,0.0000,0.1000,0.1667
+"http://dbpedia.org/resource/Restigouche-Chaleur?dbpv=2016-10&nif=table&ref=3.2_7:2",numeric_or_date,"Votes",9,0.4000,0.6000,0.5101
+"http://dbpedia.org/resource/Westmorland_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=4.2_4:1",text,"Party",5,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Comparison_of_antivirus_software?dbpv=2016-10&nif=table&ref=2.4_2:7",text,"Country of origin",4,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/List_of_wars_involving_Hungary?dbpv=2016-10&nif=table&ref=1.2_2:1",text,"Allies",18,0.2000,0.2000,0.2667
+"http://dbpedia.org/resource/Croydon_London_Borough_Council_election,_1968?dbpv=2016-10&nif=table&ref=3_17:3",text,"Votes",1,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Guildford_Borough_Council_election,_1987?dbpv=2016-10&nif=table&ref=1_12:2",numeric_or_date,"Votes",11,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Hackney_North_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=4.2_3:1",text,"Party",5,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Virginia_State_Route_30?dbpv=2016-10&nif=table&ref=2_2:1",text,"Location",9,0.2000,0.1000,1.0000
+"http://dbpedia.org/resource/Leeds_City_Council_election,_1950?dbpv=2016-10&nif=table&ref=2_12:3",numeric_or_date,"Votes",5,1.0000,0.9000,0.9889
+"http://dbpedia.org/resource/2014–15_CA_Osasuna_season?dbpv=2016-10&nif=table&ref=6.2.3_2:4",text,"5",3,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Hamlet_on_screen?dbpv=2016-10&nif=table&ref=6.2_2:0",text,"Title",14,0.4000,0.4000,0.3905
+"http://dbpedia.org/resource/Gateshead_East_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=4.5_3:1",text,"Party",5,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Howden_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=3.2_2:1",text,"Party",6,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/List_of_TVXQ_concert_tours?dbpv=2016-10&nif=table&ref=5.4_2:0",text,"City",6,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/City_of_Cardiff_Council_election,_2008?dbpv=2016-10&nif=table&ref=2.3_3:3",numeric_or_date,"Votes",18,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Wetheral_railway_station?dbpv=2016-10&nif=table&ref=3_3:4",text,"Following station",2,0.0000,0.1000,0.1111
+"http://dbpedia.org/resource/Washington_House_of_Representatives_election,_2014?dbpv=2016-10&nif=table&ref=4.3_15:0",text,"Party",5,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Volleyball_at_the_1968_Summer_Olympics_–_Men's_tournament?dbpv=2016-10&nif=table&ref=1_2:0",text,"Means of qualification",7,0.8000,0.9000,0.7857
+"http://dbpedia.org/resource/Glen_Scott?dbpv=2016-10&nif=table&ref=2.2_2:2",text,"Album/Single",82,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Marina_Lazarovska?dbpv=2016-10&nif=table&ref=2.1_2:0",text,"Edition",5,0.6000,0.3000,1.0000
+"http://dbpedia.org/resource/International_cricket_in_2005–06?dbpv=2016-10&nif=table&ref=2_2:0",numeric_or_date,"ICC Test Championship Table at 31 August",10,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Enfield_London_Borough_Council_election,_2014?dbpv=2016-10&nif=table&ref=3_14:2",text,"Candidate",12,1.0000,0.8000,0.9594
+"http://dbpedia.org/resource/List_of_shipwrecks_in_September_1943?dbpv=2016-10&nif=table&ref=6_2:0",text,"Ship",9,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Electoral_results_for_the_Division_of_Macquarie?dbpv=2016-10&nif=table&ref=2.7_5:3",numeric_or_date,"Votes",8,1.0000,0.8000,0.9750
+"http://dbpedia.org/resource/Playa_Limbo?dbpv=2016-10&nif=table&ref=3_2:0",text,"Award",1,0.2000,0.1000,0.3333
+"http://dbpedia.org/resource/Buckinghamshire_County_Council_election,_2013?dbpv=2016-10&nif=table&ref=3.1_16:0",text,"Party",2,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/Alabama_State_Route_287?dbpv=2016-10&nif=table&ref=2_2:2",text,"Notes",3,0.4000,0.5000,0.4610
+"http://dbpedia.org/resource/2015–16_New_Mexico_State_Aggies_men's_basketball_team?dbpv=2016-10&nif=table&ref=5_2:0",text,"Date Time, TV",35,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/California_State_Assembly_election,_1998?dbpv=2016-10&nif=table&ref=2.43_2:0",text,"Party",7,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Electoral_results_for_the_Division_of_Evans?dbpv=2016-10&nif=table&ref=2.2_2:1",text,"Party",9,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Erzincan_(electoral_district)?dbpv=2016-10&nif=table&ref=2.2_2:2",text,"Candidate",19,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Candidates_in_the_New_Zealand_general_election_2014_by_party?dbpv=2016-10&nif=table&ref=1.3_2:1",text,"Contesting electorate",59,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/ArmSCII?dbpv=2016-10&nif=table&ref=1.2_2:3",text,"x3",11,0.2000,0.1000,1.0000
+"http://dbpedia.org/resource/Apocryphon_Tour?dbpv=2016-10&nif=table&ref=3_2:1",text,"Country",18,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/National_Register_of_Historic_Places_listings_in_McKinley_County,_New_Mexico?dbpv=2016-10&nif=table&ref=1_2:1",text,"Location",28,0.8000,0.9000,0.8783
+"http://dbpedia.org/resource/Kid_Rock?dbpv=2016-10&nif=table&ref=11_5:0",text,"Association",9,0.4000,0.5000,0.6444
+"http://dbpedia.org/resource/Manchester_City_Council_election,_1973?dbpv=2016-10&nif=table&ref=2.27_2:1",text,"Party",6,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/2013–14_Ball_State_Cardinals_men's_basketball_team?dbpv=2016-10&nif=table&ref=3_2:2",text,"Site (Attendance) City, State",31,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Bothwell_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=3.2_2:2",text,"Candidate",5,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Barrow-in-Furness_Borough_Council_election,_2007?dbpv=2016-10&nif=table&ref=2_9:3",numeric_or_date,"Votes",7,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Carolyn_Bennett?dbpv=2016-10&nif=table&ref=5.1_2:1",text,"Candidate",8,0.6000,0.6000,0.7736
+"http://dbpedia.org/resource/List_of_minor_planets:_224001–225000?dbpv=2016-10&nif=table&ref=2_2:4",text,"Discoverer(s)",11,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/List_of_Asian_Games_medalists_in_taekwondo?dbpv=2016-10&nif=table&ref=2.8_2:1",text,"Gold",5,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Scott_Goodyear?dbpv=2016-10&nif=table&ref=1.1.4_2:1",text,"Chassis",8,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/International_Bowl?dbpv=2016-10&nif=table&ref=5_2:3",text,"Position",2,0.8000,0.6000,0.8708
+"http://dbpedia.org/resource/United_States_congressional_delegations_from_Ohio?dbpv=2016-10&nif=table&ref=1.2.14_2:21",text,"District",1,0.6000,0.3000,1.0000
+"http://dbpedia.org/resource/Olga_Kaniskina?dbpv=2016-10&nif=table&ref=2_2:1",text,"Venue",11,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Cirencester_by-election,_1892?dbpv=2016-10&nif=table&ref=0_1:0",text,"Party",2,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/List_of_awards_and_nominations_received_by_Grey's_Anatomy?dbpv=2016-10&nif=table&ref=7_2:2",text,"Role",4,0.4000,0.6000,0.4795
+"http://dbpedia.org/resource/2016_Wagner_Seahawks_football_team?dbpv=2016-10&nif=table&ref=1_2:1",text,"Site",6,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Netherlands_at_the_2012_Summer_Olympics?dbpv=2016-10&nif=table&ref=11_2:6",text,"Repechage",3,0.8000,0.5000,0.8100
+"http://dbpedia.org/resource/Captain_Universe?dbpv=2016-10&nif=table&ref=5_2:0",text,"Character",31,0.2000,0.1000,1.0000
+"http://dbpedia.org/resource/Political_party_strength_in_Texas?dbpv=2016-10&nif=table&ref=0_1:9",text,"Railroad Comm.",4,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/South_Dakota's_at-large_congressional_district?dbpv=2016-10&nif=table&ref=5_2:3",text,"Seat A",12,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/United_States_House_of_Representatives_elections_in_South_Carolina,_1984?dbpv=2016-10&nif=table&ref=4.1_2:1",text,"Party",7,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Europe_Top-12?dbpv=2016-10&nif=table&ref=3_2:0",text,"City",38,0.4000,0.6000,0.5418
+"http://dbpedia.org/resource/Wiltshire_Council_election,_2013?dbpv=2016-10&nif=table&ref=3.6_2:1",text,"Party",7,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/David_Howland?dbpv=2016-10&nif=table&ref=4_2:5",numeric_or_date,"League Cup",3,0.0000,0.2000,0.1964
+"http://dbpedia.org/resource/Prince_Edward_Island_general_election,_2007?dbpv=2016-10&nif=table&ref=1_2:1",text,"Party",6,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Glasgow_Cathcart_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=4.1_2:0",text,"Party",2,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/Kim_Hyung-keun?dbpv=2016-10&nif=table&ref=2_2:1",text,"Club performance",1,0.8000,0.7000,0.8955
+"http://dbpedia.org/resource/List_of_Oceanian_records_in_swimming?dbpv=2016-10&nif=table&ref=2_2:0",text,"Name",2,0.8000,0.4000,1.0000
+"http://dbpedia.org/resource/Danny_Simpson_(early_footballer)?dbpv=2016-10&nif=table&ref=2_2:2",text,"Division",2,0.6000,0.8000,0.6636
+"http://dbpedia.org/resource/Nobuhiro_Ishizaki?dbpv=2016-10&nif=table&ref=1_2:4",numeric_or_date,"JSL",2,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Electoral_results_for_the_district_of_Burdekin?dbpv=2016-10&nif=table&ref=2.6_3:3",numeric_or_date,"Votes",10,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Courtney_Cameron?dbpv=2016-10&nif=table&ref=2_2:0",text,"Club",3,1.0000,0.8000,1.0000
+"http://dbpedia.org/resource/List_of_best-selling_books?dbpv=2016-10&nif=table&ref=2.4_2:2",text,"Approximate sales",11,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/1977_World_Rally_Championship?dbpv=2016-10&nif=table&ref=2_2:1",numeric_or_date,"Event",5,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Crawley_Borough_Council_election,_2011?dbpv=2016-10&nif=table&ref=2_7:0",text,"Party",1,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/Results_of_the_New_South_Wales_state_election,_1978_(Legislative_Assembly_L-Z)?dbpv=2016-10&nif=table&ref=1.14_2:2",text,"Candidate",7,1.0000,0.8000,0.9861
+"http://dbpedia.org/resource/South_American_Rugby_Championship?dbpv=2016-10&nif=table&ref=3.3.1_5:0",numeric_or_date,"Year",3,0.8000,0.8000,0.9318
+"http://dbpedia.org/resource/Birmingham_Sparkbrook_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=4.2_2:3",numeric_or_date,"Votes",6,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/United_States_District_Court_for_the_District_of_Arizona?dbpv=2016-10&nif=table&ref=4_2:0",text,"Judge",21,0.6000,0.3000,1.0000
+"http://dbpedia.org/resource/List_of_AMD_Opteron_microprocessors?dbpv=2016-10&nif=table&ref=1.1.2_2:2",text,"Mult",6,1.0000,0.8000,0.9750
+"http://dbpedia.org/resource/2016–17_TCU_Horned_Frogs_men's_basketball_team?dbpv=2016-10&nif=table&ref=5_2:2",text,"Site (Attendance) City, State",13,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Electoral_results_for_the_district_of_Cottesloe?dbpv=2016-10&nif=table&ref=2.2_3:3",numeric_or_date,"Votes",10,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Rafinha_(footballer,_born_1987)?dbpv=2016-10&nif=table&ref=1_2:2",numeric_or_date,"Cup",1,0.0000,0.1000,0.1000
+"http://dbpedia.org/resource/2009_PBA_Fiesta_Conference_Finals?dbpv=2016-10&nif=table&ref=1.1_2:0",text,"San Miguel",3,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Midnight_Star?dbpv=2016-10&nif=table&ref=3.1_2:7",text,"Record label",2,0.6000,0.5000,0.5454
+"http://dbpedia.org/resource/Jillian_Janson?dbpv=2016-10&nif=table&ref=4_2:1",text,"Category",14,0.2000,0.2000,0.2778
+"http://dbpedia.org/resource/List_of_Places_of_Scenic_Beauty_of_Japan_(Toyama)?dbpv=2016-10&nif=table&ref=1_2:1",text,"Municipality",3,0.6000,0.4000,0.5528
+"http://dbpedia.org/resource/List_of_San_Francisco_Giants_no-hitters?dbpv=2016-10&nif=table&ref=1_3:5",text,"Notes",16,0.8000,0.4000,1.0000
+"http://dbpedia.org/resource/Guillermo_García-López?dbpv=2016-10&nif=table&ref=5_3:10",text,"2013",5,0.0000,0.1000,0.1250
+"http://dbpedia.org/resource/Daniele_Verde?dbpv=2016-10&nif=table&ref=3.1_2:6",numeric_or_date,"Coppa Italia",1,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Results_of_the_Queensland_state_election,_1977_(M-Z)?dbpv=2016-10&nif=table&ref=1.14_2:1",text,"Party",6,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/List_of_Brazilian_football_champions?dbpv=2016-10&nif=table&ref=4.1_2:2",text,"Years Runner-up",21,0.2000,0.1000,0.5000
+"http://dbpedia.org/resource/Members_of_the_Queensland_Legislative_Assembly,_1923–1926?dbpv=2016-10&nif=table&ref=0_1:1",text,"Party",4,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Animafest_Zagreb?dbpv=2016-10&nif=table&ref=1.2_2:0",text,"English title",6,0.6000,0.4000,0.6083
+"http://dbpedia.org/resource/2012_Campeonato_Brasileiro_Série_A?dbpv=2016-10&nif=table&ref=2.3_2:3",text,"Replaced by",19,0.2000,0.2000,0.2111
+"http://dbpedia.org/resource/Årdal_FK?dbpv=2016-10&nif=table&ref=1.1_2:0",numeric_or_date,"Season",10,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Statewide_opinion_polling_for_the_Republican_Party_presidential_primaries,_March_2012?dbpv=2016-10&nif=table&ref=1.11_2:1",text,"2nd",5,0.6000,0.6000,0.6772
+"http://dbpedia.org/resource/East_Riding_of_Yorkshire_Council_elections?dbpv=2016-10&nif=table&ref=3.1_3:1",text,"Party",7,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Malta_national_football_team?dbpv=2016-10&nif=table&ref=5.1_2:6",numeric_or_date,"FIFA World Cup record",13,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/2015_US_Open_–_Men's_Singles?dbpv=2016-10&nif=table&ref=4_2:2",text,"Europe (79)",26,0.2000,0.1000,0.2500
+"http://dbpedia.org/resource/Union_of_North_African_Football_Federations?dbpv=2016-10&nif=table&ref=3_2:2",text,"Women's team",5,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Portuguese_legislative_election,_2009?dbpv=2016-10&nif=table&ref=3.1.1_2:4",numeric_or_date,"BE",24,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Amos_Kirui?dbpv=2016-10&nif=table&ref=1_2:0",text,"Event",4,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Banff_and_Buchan_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=3.2_3:0",text,"Party",2,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/1999_Asian_Weightlifting_Championships?dbpv=2016-10&nif=table&ref=1.2_2:3",text,"Bronze",11,0.4000,0.3000,0.8095
+"http://dbpedia.org/resource/LM-700?dbpv=2016-10&nif=table&ref=1_2:2",text,"Launch",4,0.2000,0.1000,1.0000
+"http://dbpedia.org/resource/Denmark_Open?dbpv=2016-10&nif=table&ref=3_2:0",text,"Year",69,0.4000,0.2000,1.0000
+"http://dbpedia.org/resource/United_States_House_of_Representatives_elections_in_California,_2002?dbpv=2016-10&nif=table&ref=2.50_2:1",text,"Candidate",7,1.0000,0.8000,0.9594
+"http://dbpedia.org/resource/USA_Climbing?dbpv=2016-10&nif=table&ref=6.2.1_2:0",text,"Gold",2,0.4000,0.2000,0.8333
+"http://dbpedia.org/resource/2016_U.S._Figure_Skating_Championships?dbpv=2016-10&nif=table&ref=4.2_2:4",numeric_or_date,"FS",12,0.0000,0.2000,0.1556
+"http://dbpedia.org/resource/1988–89_Courage_League?dbpv=2016-10&nif=table&ref=1_2:2",text,"City/Area",12,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Electoral_results_for_the_district_of_Woodridge?dbpv=2016-10&nif=table&ref=2.3_3:0",text,"Party",3,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/2010–11_Philadelphia_Flyers_season?dbpv=2016-10&nif=table&ref=7.2.3_2:0",text,"Player",7,0.4000,0.3000,0.6095
+"http://dbpedia.org/resource/Sangam_Vihar_(Delhi_Assembly_constituency)?dbpv=2016-10&nif=table&ref=3.3_2:2",text,"Candidate",19,0.6000,0.5000,0.6787
+"http://dbpedia.org/resource/Spatial_Cultural-Historical_Units_of_Great_Importance_(Serbia)?dbpv=2016-10&nif=table&ref=0_1:0",text,"Name",20,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Jordan_EJ11?dbpv=2016-10&nif=table&ref=2.1_2:18",text,"14",3,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/1951_Lancashire_Cup?dbpv=2016-10&nif=table&ref=2.2_2:2",text,"Venue",7,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Camden_Town_with_Primrose_Hill_(ward)?dbpv=2016-10&nif=table&ref=2.4_2:0",text,"Party",1,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/Walsall_Metropolitan_Borough_Council_election,_2004?dbpv=2016-10&nif=table&ref=3_16:1",text,"Party",7,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Black_Reel_Award_for_Outstanding_Actor,_TV_Movie_or_Limited_Series?dbpv=2016-10&nif=table&ref=1.2_2:2",text,"Film",24,0.8000,0.5000,0.8600
+"http://dbpedia.org/resource/Satellite_Award_for_Best_Cinematography?dbpv=2016-10&nif=table&ref=1.3_2:1",text,"Winners and nominees",38,0.4000,0.2000,0.5833
+"http://dbpedia.org/resource/List_of_Category_A_listed_buildings_in_Fife?dbpv=2016-10&nif=table&ref=1_2:2",text,"Notes",195,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/The_Motorola_Television_Hour?dbpv=2016-10&nif=table&ref=1_2:0",text,"Title",16,0.4000,0.6000,0.6370
+"http://dbpedia.org/resource/Bristol_City_Council_election,_1990?dbpv=2016-10&nif=table&ref=1.1_2:2",numeric_or_date,"Votes",6,0.6000,0.8000,0.7032
+"http://dbpedia.org/resource/South_Ayrshire_Council_election,_2007?dbpv=2016-10&nif=table&ref=1.1_2:1",numeric_or_date,"Cllrs",6,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Rotherham_by-election,_1994?dbpv=2016-10&nif=table&ref=1_3:0",text,"Party",2,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/2005–06_Birmingham_City_F.C._season?dbpv=2016-10&nif=table&ref=2.2_2:2",numeric_or_date,"W",5,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/United_States_House_of_Representatives_elections,_1938?dbpv=2016-10&nif=table&ref=2.23_2:2",numeric_or_date,"First elected",6,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Emeryson?dbpv=2016-10&nif=table&ref=1.1_2:11",text,"7",3,0.4000,0.3000,0.8095
+"http://dbpedia.org/resource/Electoral_results_for_the_Division_of_Wakefield?dbpv=2016-10&nif=table&ref=2.8_2:1",text,"Party",6,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Navarone_Foor?dbpv=2016-10&nif=table&ref=3_2:3",numeric_or_date,"KNVB Cup",4,0.0000,0.1000,0.1667
+"http://dbpedia.org/resource/1967_Florida_Gators_football_team?dbpv=2016-10&nif=table&ref=1_2:3",text,"TV",1,0.4000,0.3000,0.7778
+"http://dbpedia.org/resource/Peter_Gelderblom?dbpv=2016-10&nif=table&ref=1.1_2:8",numeric_or_date,"Peak chart positions",1,0.0000,0.1000,0.1111
+"http://dbpedia.org/resource/Results_of_the_Queensland_state_election,_1920_(A-K)?dbpv=2016-10&nif=table&ref=1.12_2:1",text,"Party",6,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Mannara_Chopra?dbpv=2016-10&nif=table&ref=3_3:2",text,"Notes",2,1.0000,0.8000,0.9160
+"http://dbpedia.org/resource/Adi_Adilović?dbpv=2016-10&nif=table&ref=1_2:1",text,"Season",10,1.0000,0.9000,1.0000
+"http://dbpedia.org/resource/Shooting_at_the_2015_European_Games?dbpv=2016-10&nif=table&ref=2.2_2:1",text,"Silver",6,0.2000,0.1000,1.0000
+"http://dbpedia.org/resource/Kilmarnock_and_Loudoun_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=3.2_2:1",text,"Party",9,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Golden_Sun_(series)?dbpv=2016-10&nif=table&ref=6_2:2",numeric_or_date,"Game Rankings",3,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/2010_Mid-American_Conference_football_season?dbpv=2016-10&nif=table&ref=6.3_2:2",text,"Site",11,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/2005_Houston_Astros_season?dbpv=2016-10&nif=table&ref=2.2.1_2:4",numeric_or_date,"GB",5,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/WUVC-DT?dbpv=2016-10&nif=table&ref=2.1_2:2",text,"Aspect",2,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/North_West_Norfolk_by-election,_1912?dbpv=2016-10&nif=table&ref=6_3:0",text,"Party",2,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/2014_European_Cup?dbpv=2016-10&nif=table&ref=2.3_2:0",text,"Player",31,0.8000,0.5000,0.9029
+"http://dbpedia.org/resource/Military_of_Burkina_Faso?dbpv=2016-10&nif=table&ref=2.1.1_2:2",text,"Variant",2,1.0000,0.9000,0.9765
+"http://dbpedia.org/resource/1931_French_Grand_Prix?dbpv=2016-10&nif=table&ref=1_2:2",text,"Car",11,0.6000,0.4000,0.5667
+"http://dbpedia.org/resource/Tore_André_Flo?dbpv=2016-10&nif=table&ref=4_2:7",numeric_or_date,"Continental",6,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/South_Dakota_Highway_73?dbpv=2016-10&nif=table&ref=2_2:2",text,"Destinations",17,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Cycling_at_the_1924_Summer_Olympics?dbpv=2016-10&nif=table&ref=1.2_2:1",text,"Silver",4,0.2000,0.1000,1.0000
+"http://dbpedia.org/resource/2011–12_Southeastern_Conference_men's_basketball_season?dbpv=2016-10&nif=table&ref=4.5_2:2",text,"Team",10,0.8000,0.7000,0.8560
+"http://dbpedia.org/resource/2010_Buffalo_Bills_season?dbpv=2016-10&nif=table&ref=1.1_2:0",text,"Player",9,0.2000,0.4000,0.3780
+"http://dbpedia.org/resource/2014_Gamba_Osaka_season?dbpv=2016-10&nif=table&ref=4_2:6",numeric_or_date,"J. League Cup",5,0.0000,0.1000,0.1111
+"http://dbpedia.org/resource/2012_Detroit_Tigers_season?dbpv=2016-10&nif=table&ref=4.2_3:1",numeric_or_date,"W",10,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/List_of_Pixar_awards_and_nominations_(feature_films)?dbpv=2016-10&nif=table&ref=1.14_2:1",numeric_or_date,"Date of ceremony",14,0.6000,0.8000,0.8386
+"http://dbpedia.org/resource/Tamworth_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=5.1_3:1",text,"Party",8,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Tunbridge_Wells_Borough_Council_election,_2002?dbpv=2016-10&nif=table&ref=1.1_2:1",text,"Party",4,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Burdur_(electoral_district)?dbpv=2016-10&nif=table&ref=3.1_2:2",text,"Candidate",7,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Truncated_order-4_pentagonal_tiling?dbpv=2016-10&nif=table&ref=3_3:1",text,"Symmetry: [5,4], (*542)",5,1.0000,0.9000,1.0000
+"http://dbpedia.org/resource/List_of_NHL_playoff_series?dbpv=2016-10&nif=table&ref=32_2:2",text,"Team",11,0.8000,0.9000,0.9283
+"http://dbpedia.org/resource/List_of_people_from_Miramichi,_New_Brunswick?dbpv=2016-10&nif=table&ref=0_1:0",text,"Name",39,0.6000,0.4000,0.6500
+"http://dbpedia.org/resource/Coki_Ramírez?dbpv=2016-10&nif=table&ref=4.1_2:1",text,"Channel",7,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Sheffield_City_Council_election,_1982?dbpv=2016-10&nif=table&ref=2_4:0",text,"Party",2,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/Balaclava_by-election,_1929?dbpv=2016-10&nif=table&ref=1_2:1",text,"Party",6,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/National_Register_of_Historic_Places_listings_in_Vernon_County,_Wisconsin?dbpv=2016-10&nif=table&ref=1_2:0",text,"Name on the Register",22,1.0000,0.8000,0.9750
+"http://dbpedia.org/resource/Solar_analog?dbpv=2016-10&nif=table&ref=1.3_2:2",text,"J2000 Coordinates",16,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Indianapolis_Motor_Speedway_race_results?dbpv=2016-10&nif=table&ref=6.8_2:1",text,"Winning Team",18,0.6000,0.8000,0.7032
+"http://dbpedia.org/resource/Birkdale_(ward)?dbpv=2016-10&nif=table&ref=2.1_4:2",text,"Candidate",8,1.0000,0.7000,0.9478
+"http://dbpedia.org/resource/2012_IFK_Göteborg_season?dbpv=2016-10&nif=table&ref=4.2.3_2:5",text,"6",3,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Unser_Mund_sei_voll_Lachens,_BWV_110?dbpv=2016-10&nif=table&ref=4_2:1",text,"Soloists",13,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/W._C._Fields?dbpv=2016-10&nif=table&ref=13_2:1",text,"Role",38,0.8000,0.8000,0.8240
+"http://dbpedia.org/resource/The_Smashing_Pumpkins_discography?dbpv=2016-10&nif=table&ref=1.4_2:7",numeric_or_date,"Peak chart positions",2,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Thiruvananthapuram_(Lok_Sabha_constituency)?dbpv=2016-10&nif=table&ref=4.3_2:1",text,"Party",6,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Rowing_at_the_2002_Asian_Games?dbpv=2016-10&nif=table&ref=1.2_2:1",text,"Silver",6,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/List_of_flag_bearers_for_Serbia_at_the_Olympics?dbpv=2016-10&nif=table&ref=2_2:2",text,"Sport",4,1.0000,0.8000,1.0000
+"http://dbpedia.org/resource/1930–31_Brentford_F.C._season?dbpv=2016-10&nif=table&ref=4_2:3",text,"Notes",3,0.6000,0.3000,1.0000
+"http://dbpedia.org/resource/Barking_and_Dagenham_London_Borough_Council_election,_2002?dbpv=2016-10&nif=table&ref=2_10:1",text,"Party",4,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/List_of_MPs_who_lost_their_seat_in_the_Canadian_general_election,_2015?dbpv=2016-10&nif=table&ref=0_1:3",text,"Defeated by",120,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/List_of_NFL_quarterbacks_who_have_passed_for_400_or_more_yards_in_a_game?dbpv=2016-10&nif=table&ref=1_2:2",text,"Opponent",74,0.0000,0.1000,0.1000
+"http://dbpedia.org/resource/List_of_mobile_network_operators_of_the_Asia_Pacific_region?dbpv=2016-10&nif=table&ref=8_2:0",text,"Operator",3,0.4000,0.4000,0.4750
+"http://dbpedia.org/resource/Harborough_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=5.6_2:3",numeric_or_date,"Votes",5,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/List_of_literary_descriptions_of_cities_(before_1550)?dbpv=2016-10&nif=table&ref=1_2:2",text,"City",28,0.8000,0.8000,0.7481
+"http://dbpedia.org/resource/Walsall_Metropolitan_Borough_Council_election,_2010?dbpv=2016-10&nif=table&ref=2_16:2",text,"Candidate",8,1.0000,0.9000,0.9889
+"http://dbpedia.org/resource/List_of_college_athletic_programs_in_Kansas?dbpv=2016-10&nif=table&ref=1.1_2:2",text,"City",3,0.2000,0.3000,0.2869
+"http://dbpedia.org/resource/2010_ITU_World_Championship_Series?dbpv=2016-10&nif=table&ref=2.2.2_2:0",text,"Gold",7,0.6000,0.4000,0.7292
+"http://dbpedia.org/resource/2015_Philadelphia_Eagles_season?dbpv=2016-10&nif=table&ref=2.1_2:1",text,"Player",19,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/1983_Copa_de_la_Liga?dbpv=2016-10&nif=table&ref=2_2:2",text,"Team 2",7,0.6000,0.4000,0.6679
+"http://dbpedia.org/resource/2015_ITF_Men's_Circuit?dbpv=2016-10&nif=table&ref=2.2_2:12",text,"March",13,0.6000,0.3000,0.8667
+"http://dbpedia.org/resource/Craig_Woodman?dbpv=2016-10&nif=table&ref=2_2:0",text,"Club",6,0.4000,0.3000,0.8095
+"http://dbpedia.org/resource/Operator_Please?dbpv=2016-10&nif=table&ref=2.1_2:2",numeric_or_date,"Triple J Hottest 100",2,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Luke_Rowe?dbpv=2016-10&nif=table&ref=2.3_2:0",text,"Omloop Het Nieuwsblad",4,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Blaydon_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=4.2_2:3",numeric_or_date,"Votes",7,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/List_of_2016_Summer_Olympics_medal_winners?dbpv=2016-10&nif=table&ref=3_2:2",text,"Bronze",5,0.6000,0.3000,1.0000
+"http://dbpedia.org/resource/List_of_United_States_post_office_murals?dbpv=2016-10&nif=table&ref=53_2:0",text,"Location",5,0.2000,0.1000,0.5000
+"http://dbpedia.org/resource/2005–06_Hong_Kong_First_Division_League?dbpv=2016-10&nif=table&ref=3.2_2:1",text,"Club",4,0.0000,0.1000,0.1429
+"http://dbpedia.org/resource/1987_IAAF_World_Indoor_Championships_–_Men's_long_jump?dbpv=2016-10&nif=table&ref=1_2:2",text,"Notes",2,0.0000,0.1000,0.1000
+"http://dbpedia.org/resource/G.D._Sourense?dbpv=2016-10&nif=table&ref=1_2:0",text,"Season",16,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/List_of_minor_planets:_471001–472000?dbpv=2016-10&nif=table&ref=8_2:2",numeric_or_date,"Discovery",87,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/United_States_Virgin_Islands's_at-large_congressional_district?dbpv=2016-10&nif=table&ref=2_2:2",text,"Candidate",5,0.8000,0.4000,0.8875
+"http://dbpedia.org/resource/Juan_Sebastián_Cabal?dbpv=2016-10&nif=table&ref=5_2:5",text,"2015",3,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Homegrown_Music_Festival_(New_Zealand)?dbpv=2016-10&nif=table&ref=5.1_2:5",text,"Redbull amphitheatre stage",4,0.2000,0.1000,0.3333
+"http://dbpedia.org/resource/List_of_international_cricketers_from_Tasmania?dbpv=2016-10&nif=table&ref=1_3:4",text,"Apps",14,0.4000,0.5000,0.4189
+"http://dbpedia.org/resource/2015_Pacific_hurricane_season?dbpv=2016-10&nif=table&ref=1_2:2",numeric_or_date,"Hurricanes",8,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/2006_FIFA_World_Cup_qualification_(UEFA)?dbpv=2016-10&nif=table&ref=2.1_2:4",text,"Group 5",3,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/2002_Pan_Pacific_Swimming_Championships_–_Women's_4_×_200_metre_freestyle_relay?dbpv=2016-10&nif=table&ref=2.2_2:1",text,"Nationality",8,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/2011_UCI_Para-cycling_Track_World_Championships?dbpv=2016-10&nif=table&ref=2_2:3",text,"Bronze",22,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Results_of_the_Victorian_state_election,_1943_(Legislative_Assembly_A-J)?dbpv=2016-10&nif=table&ref=1.12_2:3",numeric_or_date,"Votes",7,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Athletics_at_the_1991_Mediterranean_Games_–_Results?dbpv=2016-10&nif=table&ref=1.17_2:2",text,"Notes",1,0.0000,0.1000,0.1250
+"http://dbpedia.org/resource/2008_Little_League_World_Series_qualification?dbpv=2016-10&nif=table&ref=2.3_3:0",text,"Country",4,0.4000,0.3000,0.5556
+"http://dbpedia.org/resource/Electoral_results_for_the_Division_of_Robertson?dbpv=2016-10&nif=table&ref=2.9_2:2",text,"Candidate",7,0.8000,0.7000,0.8976
+"http://dbpedia.org/resource/1987–88_Alpha_Ethniki?dbpv=2016-10&nif=table&ref=2_2:5",text,"ETH",9,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Results_of_the_Western_Australian_state_election,_1936_(Legislative_Assembly)?dbpv=2016-10&nif=table&ref=1.26_2:2",text,"Candidate",6,1.0000,0.7000,0.9478
+"http://dbpedia.org/resource/Alex_Čejka?dbpv=2016-10&nif=table&ref=2.2_2:1",text,"Tournament",4,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/2014_FIBA_Basketball_World_Cup_Group_D?dbpv=2016-10&nif=table&ref=1_2:0",text,"Team",6,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Results_of_the_Queensland_state_election,_1992_(A-K)?dbpv=2016-10&nif=table&ref=1.28_2:3",numeric_or_date,"Votes",9,0.8000,0.9000,0.9283
+"http://dbpedia.org/resource/2004_Asian_Indoor_Athletics_Championships_–_Results?dbpv=2016-10&nif=table&ref=1.14_2:0",text,"Name",7,0.6000,0.4000,0.6361
+"http://dbpedia.org/resource/Faversham_(UK_Parliament_constituency)?dbpv=2016-10&nif=table&ref=3.4_2:2",text,"Candidate",5,0.6000,0.5000,0.6787
+"http://dbpedia.org/resource/Swimming_at_the_2011_World_Aquatics_Championships_–_Men's_100_metre_breaststroke?dbpv=2016-10&nif=table&ref=2.2.2_2:1",text,"Nationality",7,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/The_Black_Sorrows_discography?dbpv=2016-10&nif=table&ref=2_2:1",numeric_or_date,"Chart positions",15,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Gino_Soccio?dbpv=2016-10&nif=table&ref=1_4:4",numeric_or_date,"Chart positions",1,0.2000,0.1000,0.5000
+"http://dbpedia.org/resource/List_of_minor_planets:_320001–321000?dbpv=2016-10&nif=table&ref=5_2:3",text,"Discovery",14,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/List_of_Tamil_films_of_2000?dbpv=2016-10&nif=table&ref=1_2:1",text,"Director",64,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/List_of_Massachusetts_Bay_Transportation_Authority_yards?dbpv=2016-10&nif=table&ref=1.3_2:1",text,"Location",17,0.0000,0.2000,0.1944
+"http://dbpedia.org/resource/Electoral_results_for_the_Division_of_Canning?dbpv=2016-10&nif=table&ref=2.7_5:0",text,"Party",3,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/Truncated_tetrapentagonal_tiling?dbpv=2016-10&nif=table&ref=2_2:5",text,"Compact hyperbolic",2,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/List_of_Members_of_the_United_States_House_of_Representatives_in_the_79th_Congress_by_seniority?dbpv=2016-10&nif=table&ref=2_2:0",text,"Delegate",5,1.0000,0.7000,1.0000
+"http://dbpedia.org/resource/2010–11_Missouri_State_Bears_basketball_team?dbpv=2016-10&nif=table&ref=2_2:2",text,"Site (Attendance) City, State",37,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Craven_District_Council_election,_2006?dbpv=2016-10&nif=table&ref=3_10:2",text,"Candidate",5,0.8000,0.6000,0.8635
+"http://dbpedia.org/resource/Sports_in_Houston?dbpv=2016-10&nif=table&ref=2_2:0",text,"Club",35,0.2000,0.1000,1.0000
+"http://dbpedia.org/resource/2006–07_Segunda_División?dbpv=2016-10&nif=table&ref=3_2:10",text,"Lor",9,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Basil_Houldsworth?dbpv=2016-10&nif=table&ref=3_2:1",text,"Party",5,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/UEFA_Euro_2016_Group_D?dbpv=2016-10&nif=table&ref=1_2:5",numeric_or_date,"FIFA Rankings June 2016",4,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/10,000_metres_at_the_World_Championships_in_Athletics?dbpv=2016-10&nif=table&ref=3.2_2:2",text,"Silver",12,0.4000,0.2000,1.0000
+"http://dbpedia.org/resource/Tai_Phake_language?dbpv=2016-10&nif=table&ref=1_2:0",text,"Translation of Tai name",9,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/2012_European_Le_Mans_Series?dbpv=2016-10&nif=table&ref=3_2:0",text,"Entrant/Team",19,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Philippe_Clement?dbpv=2016-10&nif=table&ref=1_2:0",text,"club",4,0.2000,0.5000,0.3706
+"http://dbpedia.org/resource/Thiruvananthapuram_(Lok_Sabha_constituency)?dbpv=2016-10&nif=table&ref=4.7_2:0",text,"Party",2,0.8000,0.7000,0.8163
+"http://dbpedia.org/resource/TobyMac_discography?dbpv=2016-10&nif=table&ref=6.2_2:0",text,"Artist",36,0.8000,0.9000,0.9283
+"http://dbpedia.org/resource/David_Seville?dbpv=2016-10&nif=table&ref=2.1_2:0",text,"Title",4,0.6000,0.7000,0.7973
+"http://dbpedia.org/resource/Billy_King_(footballer,_born_1994)?dbpv=2016-10&nif=table&ref=3_2:0",text,"Club",3,0.6000,0.7000,0.7376
+"http://dbpedia.org/resource/Cuba_at_the_2004_Summer_Olympics?dbpv=2016-10&nif=table&ref=11_3:7",text,"Repechage 3",4,0.2000,0.1000,0.2000
+"http://dbpedia.org/resource/Pierre_de_Coubertin_medal?dbpv=2016-10&nif=table&ref=1_2:2",text,"Event",14,0.0000,0.2000,0.1556
+"http://dbpedia.org/resource/2016_CAF_Champions_League_group_stage?dbpv=2016-10&nif=table&ref=4.1_2:5",text,"MIM",3,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Sektenmuzik?dbpv=2016-10&nif=table&ref=3.1_2:1",text,"Artist",9,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/Jesper_Blomqvist?dbpv=2016-10&nif=table&ref=4_2:3",numeric_or_date,"Europe",4,0.0000,0.0000,0.0000
+"http://dbpedia.org/resource/IAAF_World_Cross_Country_Championships?dbpv=2016-10&nif=table&ref=3.9_2:3",text,"Bronze",38,0.8000,0.7000,0.7546
+"http://dbpedia.org/resource/Billiards_and_snooker_at_the_Southeast_Asian_Games?dbpv=2016-10&nif=table&ref=1.1.2_2:1",text,"Location",3,0.4000,0.7000,0.5304
+"http://dbpedia.org/resource/Civilian_casualties_in_the_Second_Intifada?dbpv=2016-10&nif=table&ref=1_2:2",text,"Responsible party",73,0.2000,0.1000,1.0000
+"http://dbpedia.org/resource/Metro_Manila_Film_Festival_Award_for_Best_Screenplay?dbpv=2016-10&nif=table&ref=2_2:0",text,"Scriptwriter",4,0.2000,0.1000,1.0000
+"http://dbpedia.org/resource/Electoral_results_for_the_district_of_Bundaberg?dbpv=2016-10&nif=table&ref=2.4_4:1",text,"Party",7,1.0000,1.0000,1.0000
+"http://dbpedia.org/resource/Hungary_at_the_2010_Summer_Youth_Olympics?dbpv=2016-10&nif=table&ref=19_2:1",text,"Event",1,1.0000,0.7000,1.0000
+"http://dbpedia.org/resource/1979_Montreal_Expos_season?dbpv=2016-10&nif=table&ref=5_2:3",text,"Manager",5,0.8000,0.7000,0.8857
+"http://dbpedia.org/resource/Liverpool_City_Council_election,_1963?dbpv=2016-10&nif=table&ref=2.16_2:2",text,"Candidate",7,1.0000,0.8000,0.9594
+"http://dbpedia.org/resource/High_Peak_Borough_Council_election,_1979?dbpv=2016-10&nif=table&ref=2_7:2",text,"Candidate",6,0.6000,0.5000,0.6787
+"http://dbpedia.org/resource/List_of_newspapers_in_Luxembourg?dbpv=2016-10&nif=table&ref=1_2:1",text,"Frequency",3,0.0000,0.1000,0.1667
+"http://dbpedia.org/resource/List_of_MAAC_Defensive_Player_of_the_Year?dbpv=2016-10&nif=table&ref=1_2:2",text,"Position",1,1.0000,0.7000,0.9617
+"http://dbpedia.org/resource/Athletics_at_the_2016_Summer_Olympics_–_Men's_200_metres?dbpv=2016-10&nif=table&ref=5.1.1_2:0",text,"Name",8,0.8000,0.8000,0.9207
+"http://dbpedia.org/resource/Ealing_Half_Marathon?dbpv=2016-10&nif=table&ref=1_2:3",text,"Time (h:m:s)",5,0.4000,0.5000,0.6639
